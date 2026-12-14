@@ -285,3 +285,18 @@ a:hover {
 .prose ul {
   padding-left: 1.25rem;
 }
+
+/* Print: used by the health check "Save as PDF" button. */
+@media print {
+  .site-header,
+  .site-footer,
+  .cta-band,
+  .ticker,
+  .btn,
+  .btn-row {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+}

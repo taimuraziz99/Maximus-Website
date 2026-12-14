@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { HealthCheck } from '../components/ui/health-check';
+import { site } from '../data/site';
+---
+<Base
+  title="Procurement health check"
+  description="How fragmented is your purchasing? Eight questions, about two minutes, and a score out of 100 with the one area to fix first. Free, and no email needed to see your score."
+  headerTone="inverse"
+>
+  <PageHero
+    eyebrow="Procurement health check"
+    title="How fragmented is your purchasing?"
+    lede="Eight questions, about two minutes. You get a score out of 100 and the one area to fix first, straight away. Built on published procurement research from BCG, Roland Berger, APQC and Deloitte."
+  />
+  <section class="section">
+    <div class="container">
+      <HealthCheck accessKey={site.web3formsKey} variant="page" client:load />
+    </div>
+  </section>
+  <CtaBand />
+</Base>

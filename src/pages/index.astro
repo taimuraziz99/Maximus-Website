@@ -6,6 +6,9 @@ import { ClientWall } from '../components/ui/client-wall';
 import { VendorCollapse } from '../components/ui/vendor-collapse';
 import { ArcadeOpens } from '../components/ui/arcade-opens';
 import { ProofAtScale } from '../components/ui/proof-at-scale';
+import { HealthCheck } from '../components/ui/health-check';
+import { UniformStory } from '../components/ui/uniform-story';
+import { BenefitLoops } from '../components/ui/benefit-loops';
 import CtaBand from '../components/CtaBand.astro';
 import DeliveredTicker from '../components/DeliveredTicker.astro';
 import { site, stats, clients } from '../data/site';
@@ -65,9 +68,28 @@ const featured = caseStudies[0];
     </div>
   </section>
 
+  <section class="section" aria-labelledby="uniform-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">One order, up close</span>
+        <h2 id="uniform-title">What one uniform order looks like today.</h2>
+        <p class="lede">120 staff uniforms before term starts. Here is how that usually goes, pieced together from how institutions describe it to us, and what the same order looks like through one door.</p>
+      </div>
+      <UniformStory client:visible />
+    </div>
+  </section>
+
   <ArcadeOpens client:visible />
 
-  {/* Slot reserved for the Procurement health check (inline section, 6 to 8 research-backed questions). Question set in progress. */}
+  <section class="section" aria-labelledby="benefits-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">What changes</span>
+        <h2 id="benefits-title">What changes when there is one door.</h2>
+      </div>
+      <BenefitLoops client:visible />
+    </div>
+  </section>
 
   <section class="section" aria-labelledby="pillars-title">
     <div class="container">
@@ -95,6 +117,12 @@ const featured = caseStudies[0];
         <p class="lede">Every number below is one real order, not a lifetime total.</p>
       </div>
       <ProofAtScale client:visible />
+    </div>
+  </section>
+
+  <section class="section section--surface" aria-label="Procurement health check">
+    <div class="container">
+      <HealthCheck accessKey={site.web3formsKey} variant="band" client:visible />
     </div>
   </section>
 
