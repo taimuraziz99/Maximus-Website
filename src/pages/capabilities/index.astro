@@ -16,7 +16,7 @@ import { pageCategories, hubOnlyCategories } from '../../data/categories';
       <div class="section-head">
         <h2>Core categories</h2>
       </div>
-      <div class="grid grid--3">
+      <div class="layout-grid grid--3">
         {pageCategories.map((c) => (
           <a class="cap-card" href={`/capabilities/${c.slug}/`} id={c.slug}>
             <span class="keystone" aria-hidden="true"></span>

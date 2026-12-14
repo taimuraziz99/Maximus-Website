@@ -1,0 +1,33 @@
+@import 'tailwindcss';
+
+/* Tailwind theme mapped to Arcade v1.0 brand tokens, so 21st.dev and shadcn
+   components pick up the brand automatically (bg-primary, text-accent, etc.). */
+@theme inline {
+  --font-sans: var(--mx-font);
+
+  --color-lapis: var(--mx-lapis);
+  --color-limestone: var(--mx-limestone);
+  --color-terracotta: var(--mx-terracotta);
+  --color-brick: var(--mx-brick);
+  --color-basalt: var(--mx-basalt);
+  --color-sky: var(--mx-sky);
+  --color-arch-shade: var(--mx-arch-shade);
+
+  /* shadcn semantic names */
+  --color-background: var(--mx-limestone);
+  --color-foreground: var(--mx-basalt);
+  --color-primary: var(--mx-terracotta);
+  --color-primary-foreground: var(--mx-limestone);
+  --color-secondary: var(--mx-lapis);
+  --color-secondary-foreground: var(--mx-limestone);
+  --color-muted: var(--color-surface);
+  --color-muted-foreground: var(--color-text-muted);
+  --color-accent: var(--mx-sky);
+  --color-accent-foreground: var(--mx-basalt);
+  --color-border: var(--color-line);
+  --color-input: #B9AE9A;
+  --color-ring: var(--mx-terracotta);
+
+  --radius-md: 0px;
+  --radius-lg: 0px;
+}

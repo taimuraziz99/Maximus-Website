@@ -1,11 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
-import ArchFrame from '../components/ArchFrame.astro';
 import Arcade from '../components/Arcade.astro';
-import ClientLogos from '../components/ClientLogos.astro';
+import { Hero } from '../components/ui/animated-hero';
+import { ClientWall } from '../components/ui/client-wall';
+import { VendorCollapse } from '../components/ui/vendor-collapse';
+import { ArcadeOpens } from '../components/ui/arcade-opens';
+import { ProofAtScale } from '../components/ui/proof-at-scale';
 import CtaBand from '../components/CtaBand.astro';
-import { site, stats } from '../data/site';
-import { categories } from '../data/categories';
+import { site, stats, clients } from '../data/site';
 import { caseStudies } from '../data/caseStudies';
 
 const pillars = [
@@ -25,23 +27,8 @@ const steps = [
 const featured = caseStudies[0];
 ---
 <Base title={site.name} headerTone="inverse">
-  <section class="hero section--inverse">
-    <div class="container hero__grid">
-      <div class="hero__copy">
-        <span class="eyebrow">Procurement, done properly</span>
-        <h1>One way in for everything you buy.</h1>
-        <p class="lede">
-          Maximus is Pakistan's single-window procurement partner for universities, schools, hospitals, hotels and corporates. We replace your 6 to 10 vendors with one accountable relationship: one PO, one point of contact, one invoice.
-        </p>
-        <div class="btn-row">
-          <a href="/request-a-quote/" class="btn btn--primary">Request a quote</a>
-          <a href="/how-we-work/" class="btn btn--ghost">How it works</a>
-        </div>
-      </div>
-      <div class="hero__visual">
-        <ArchFrame tone="lapis" />
-      </div>
-    </div>
+  <Hero quoteHref="/request-a-quote/" callHref={site.whatsappHref} client:load />
+  <section class="section--inverse stats-strip">
     <div class="container">
       <dl class="proof">
         {stats.map((s) => (
@@ -54,41 +41,28 @@ const featured = caseStudies[0];
     </div>
   </section>
 
-  <ClientLogos />
+  <section class="section clients" aria-labelledby="clients-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Selected clients</span>
+        <h2 id="clients-title">Trusted by institutions that do not take vendor selection lightly.</h2>
+      </div>
+      <ClientWall clients={clients} client:visible />
+    </div>
+  </section>
 
   <section class="section section--surface" aria-labelledby="problem-title">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Why it matters</span>
         <h2 id="problem-title">Most institutions run 6 to 10 vendors for non-core buying.</h2>
-        <p class="lede">Separate POs, separate timelines, separate tax paperwork and separate finance follow-ups. Maximus replaces all of it with one.</p>
+        <p class="lede">Separate POs, separate invoices, separate tax paperwork, separate follow-ups. Set your own numbers and watch what one partner does to them.</p>
       </div>
-      <div class="compare">
-        <div class="compare__col">
-          <h3>The typical landscape</h3>
-          <ul>
-            <li>A vendor for uniforms</li>
-            <li>A vendor for branded gifting</li>
-            <li>A vendor for printing and books</li>
-            <li>A vendor for consumables and stationery</li>
-            <li>A vendor for IT equipment</li>
-            <li>A vendor for custom merchandise</li>
-          </ul>
-        </div>
-        <div class="compare__col compare__col--maximus">
-          <h3>With Maximus</h3>
-          <ul class="check-list">
-            <li>One supplier relationship</li>
-            <li>One PO process</li>
-            <li>One point of accountability</li>
-            <li>One quality standard across every category</li>
-            <li>Unified tax compliance and documentation</li>
-            <li>Predictable cost structure</li>
-          </ul>
-        </div>
-      </div>
+      <VendorCollapse client:visible />
     </div>
   </section>
+
+  <ArcadeOpens client:visible />
 
   <section class="section" aria-labelledby="pillars-title">
     <div class="container">
@@ -96,7 +70,7 @@ const featured = caseStudies[0];
         <span class="eyebrow">How we operate</span>
         <h2 id="pillars-title">Four things buyers can hold us to.</h2>
       </div>
-      <div class="grid grid--4">
+      <div class="layout-grid grid--4">
         {pillars.map((p) => (
           <div class="card pillar">
             <span class="keystone" aria-hidden="true"></span>
@@ -108,25 +82,14 @@ const featured = caseStudies[0];
     </div>
   </section>
 
-  <section class="section section--inverse" aria-labelledby="cap-title">
+  <section class="section section--inverse" aria-labelledby="scale-title">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Capabilities</span>
-        <h2 id="cap-title">Twelve categories. Built around what institutions actually buy.</h2>
+        <span class="eyebrow">Proof at scale</span>
+        <h2 id="scale-title">Big numbers, delivered by a lean team.</h2>
+        <p class="lede">Five years, PKR 700 million in fulfilled orders, and not one academic-year delivery missed.</p>
       </div>
-      <ul class="cap-grid">
-        {categories.map((c) => (
-          <li>
-            <a href={c.page ? `/capabilities/${c.slug}/` : `/capabilities/#${c.slug}`}>
-              <h3>{c.name}</h3>
-              <p>{c.short}</p>
-            </a>
-          </li>
-        ))}
-      </ul>
-      <div class="btn-row">
-        <a href="/capabilities/" class="btn btn--ghost">See all capabilities</a>
-      </div>
+      <ProofAtScale client:visible />
     </div>
   </section>
 
@@ -150,25 +113,7 @@ const featured = caseStudies[0];
     </div>
   </section>
 
-  <section class="section section--surface" aria-labelledby="beyond-title">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Beyond fulfilment</span>
-        <h2 id="beyond-title">A vendor delivers what you order. A procurement partner reduces what you need to order.</h2>
-        <p class="lede">Measurable savings, documented quarterly, so the value of the work is visible to your CFO and leadership.</p>
-      </div>
-      <div class="grid grid--3">
-        <div class="card"><h3>Forecasting and bulk pre-buying</h3><p>For recurring categories we forecast annual demand and buy when supplier capacity is high and materials are cheapest.</p></div>
-        <div class="card"><h3>Volume aggregation</h3><p>Spend spread over many vendors never hits the best price tiers. Consolidated, it does, and the savings come back to you.</p></div>
-        <div class="card"><h3>Quarterly spend reports</h3><p>Where your money goes by category, which unit costs have crept up and where consolidation would pay off.</p></div>
-      </div>
-      <div class="btn-row">
-        <a href="/how-we-work/" class="btn btn--ghost">All six cost levers</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="steps-title">
+  <section class="section section--surface" aria-labelledby="steps-title">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">How to start</span>
@@ -184,6 +129,9 @@ const featured = caseStudies[0];
           </li>
         ))}
       </ol>
+      <div class="btn-row">
+        <a href="/order-journey/" class="btn btn--ghost">Follow an order from request to delivery</a>
+      </div>
     </div>
   </section>
 
@@ -191,6 +139,9 @@ const featured = caseStudies[0];
 </Base>
 
 <style>
+  .stats-strip {
+    padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
   .hero {
     padding-top: clamp(2rem, 5vw, 4rem);
     padding-bottom: clamp(2.5rem, 5vw, 4rem);
@@ -215,7 +166,7 @@ const featured = caseStudies[0];
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 1.5rem;
-    margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+    margin: 0;
     padding-top: 2rem;
     border-top: 1px solid var(--color-inverse-line);
   }

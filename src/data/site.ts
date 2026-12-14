@@ -28,6 +28,7 @@ export const site = {
 
 export const nav = [
   { label: 'How we work', href: '/how-we-work/' },
+  { label: 'Order journey', href: '/order-journey/' },
   { label: 'Capabilities', href: '/capabilities/' },
   { label: 'Industries', href: '/industries/' },
   { label: 'Case studies', href: '/case-studies/' },
