@@ -22,7 +22,7 @@ const jsonLd = {
 };
 ---
 <Base title={study.title} description={study.summary} jsonLd={jsonLd} headerTone="inverse">
-  <PageHero eyebrow={`Case study: ${study.client}`} title={study.headline} lede={study.summary} />
+  <PageHero eyebrow={`Customer story: ${study.client}`} title={study.headline} lede={study.summary} />
 
   <section class="metrics-wrap">
     <div class="container">
@@ -61,10 +61,10 @@ const jsonLd = {
     <section class="section section--surface">
       <div class="container next">
         <div>
-          <span class="eyebrow">Next case study</span>
+          <span class="eyebrow">Next customer story</span>
           <h2>{other.headline}</h2>
         </div>
-        <a href={`/case-studies/${other.slug}/`} class="btn btn--ghost">Read about {other.client}</a>
+        <a href={`/customer-stories/${other.slug}/`} class="btn btn--ghost">Read about {other.client}</a>
       </div>
     </section>
   )}

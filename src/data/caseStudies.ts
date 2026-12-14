@@ -21,19 +21,20 @@ export const caseStudies: CaseStudy[] = [
       "One of Pakistan's largest private education networks, with 100+ campuses serving hundreds of thousands of students.",
     logo: '/logos/punjab-colleges.webp',
     title: 'Institutional book printing for Punjab Group of Colleges',
-    headline: '500,000 books a year. 35 campuses. Zero missed term starts.',
+    headline: '212 tonnes of paper. 410,497 textbooks. One order.',
     summary:
-      'A PKR 180M textbook program across two academic years, self-financed, with consistent paper, binding and finish on every copy.',
+      'Paper was most of the cost, so the job was won or lost on paper buying. Four mills priced, 12,008 reams bought and 93 million pages tracked through printing and binding, self-financed.',
     category: 'printing-publishing',
     metrics: [
-      { value: '500,000+', label: 'books printed a year' },
-      { value: 'PKR 180M', label: 'total program value' },
-      { value: '35', label: 'campuses in 13 cities' },
-      { value: '0', label: 'delivery failures' },
+      { value: '410,497', label: 'books in a single order' },
+      { value: '93M', label: 'pages printed and bound' },
+      { value: '12,008', label: 'reams of paper bought' },
+      { value: '4', label: 'paper mills priced against each other' },
     ],
     challenge:
-      'Printing, editing and digital typesetting for 12 intermediate textbooks across the FSc and FA curriculum, then delivering them to 35 campuses in 13 cities before term starts. Academic calendars do not move. If books are not in students’ hands on day one, the whole campus network feels it.',
+      'Printing, editing and digital typesetting for intermediate textbooks across the FSc and FA curriculum, delivered before term starts. Academic calendars do not move. And with paper making up most of the cost, every rupee saved or lost on paper buying showed up directly in the price per book.',
     delivered: [
+      'Paper priced across four mills, with 12,008 reams bought and tracked',
       'Coordination of multi-press production runs to meet academic-year deadlines',
       'Consistent paper grade, binding quality and finish across every unit',
       'Multi-location distribution across the campus network',
@@ -42,7 +43,7 @@ export const caseStudies: CaseStudy[] = [
       'Self-financed execution, with no advance required from the client',
     ],
     result:
-      'A PKR 180M program executed across two academic years. 500,000+ books a year delivered to 35 campuses in 13 cities, with zero delivery failures and zero academic-year disruptions.',
+      '410,497 books and 93 million pages printed, bound and delivered in a single order, self-financed, with the same paper and finish on every copy and no academic-year disruption.',
   },
   {
     slug: 'university-of-central-punjab',

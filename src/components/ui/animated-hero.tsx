@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { MoveRight, PhoneCall } from 'lucide-react';
+import { MessageCircle, MoveRight } from 'lucide-react';
 import { WebGLShader } from '@/components/ui/web-gl-shader';
 
 /**
@@ -14,10 +14,10 @@ const words = ['everything you buy.', 'textbooks.', 'uniforms.', 'corporate gift
 
 interface Props {
   quoteHref: string;
-  callHref: string;
+  talkHref: string;
 }
 
-export function Hero({ quoteHref, callHref }: Props) {
+export function Hero({ quoteHref, talkHref }: Props) {
   const [index, setIndex] = useState(0);
   const reduce = useReducedMotion();
 
@@ -33,7 +33,7 @@ export function Hero({ quoteHref, callHref }: Props) {
       <div className="container relative pb-28 pt-14 md:pb-40 md:pt-24">
         <span className="eyebrow">Single-window procurement, Pakistan</span>
         <h1 className="m-0 max-w-[14ch] text-[clamp(2rem,8.6vw,5.75rem)] leading-[1.02] text-limestone">
-          <span className="block">One way in for</span>
+          <span className="block">One PO for</span>
           <span className="relative block h-[1.1em] overflow-hidden" aria-live="off">
             <span className="sr-only">{words[0]}</span>
             {words.map((w, i) => (
@@ -55,15 +55,15 @@ export function Hero({ quoteHref, callHref }: Props) {
           </span>
         </h1>
         <p className="lede mt-6">
-          Maximus replaces the 6 to 10 vendors your institution juggles with one accountable partner. One PO, one point of
-          contact, one invoice, across twelve categories.
+          Maximus takes the long tail of your buying off your desk. The uniforms, gifts, print runs and event kits that eat
+          admin time out of all proportion to their spend, run by one partner. One PO, one point of contact, one invoice.
         </p>
         <div className="btn-row">
           <a href={quoteHref} className="btn btn--primary">
             Build an RFQ <MoveRight className="h-5 w-5" aria-hidden="true" />
           </a>
-          <a href={callHref} className="btn btn--ghost">
-            WhatsApp the founder <PhoneCall className="h-4 w-4" aria-hidden="true" />
+          <a href={talkHref} className="btn btn--ghost">
+            Start a conversation <MessageCircle className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>
       </div>

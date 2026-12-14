@@ -5,7 +5,7 @@ interface Props {
 }
 const { study } = Astro.props;
 ---
-<a class="case-card" href={`/case-studies/${study.slug}/`}>
+<a class="case-card" href={`/customer-stories/${study.slug}/`}>
   <span class="eyebrow">{study.client}</span>
   <h3>{study.headline}</h3>
   <p>{study.summary}</p>
@@ -17,7 +17,7 @@ const { study } = Astro.props;
       </div>
     ))}
   </dl>
-  <span class="case-card__more">Read the case study <span aria-hidden="true">&rarr;</span></span>
+  <span class="case-card__more">Read the story <span aria-hidden="true">&rarr;</span></span>
 </a>
 
 <style>

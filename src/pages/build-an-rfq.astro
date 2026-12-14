@@ -19,7 +19,7 @@ const cats = categories.map(({ slug, name, short }) => ({ slug, name, short }));
       <noscript>
         <p>This builder needs JavaScript. You can also email your requirement to <a href={`mailto:${site.email}`}>{site.email}</a> or call {site.phoneDisplay}.</p>
       </noscript>
-      <p class="rfq-alt">Prefer to talk it through? <a href={site.whatsappHref} rel="noopener">WhatsApp the founder</a>, call <a href={site.phoneHref}>{site.phoneDisplay}</a> or email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      <p class="rfq-alt">Prefer to talk it through? <a href={site.whatsappHref} rel="noopener">Start a conversation on WhatsApp</a>, call <a href={site.phoneHref}>{site.phoneDisplay}</a> or email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
     </div>
   </section>
 </Base>
@@ -34,6 +34,11 @@ const cats = categories.map(({ slug, name, short }) => ({ slug, name, short }));
   }
   .rfq-body {
     padding-bottom: var(--space-section);
+  }
+  @media (max-width: 1023px) {
+    .rfq-body {
+      padding-bottom: calc(var(--space-section) + 5rem);
+    }
   }
   .rfq-alt {
     margin-top: 3rem;

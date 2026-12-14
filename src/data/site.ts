@@ -3,7 +3,7 @@ export const site = {
   name: 'Maximus',
   legalName: 'Maximus',
   url: 'https://maximuspk.com',
-  tagline: 'One way in for everything you buy.',
+  tagline: 'One PO for everything you buy.',
   description:
     "Maximus is Pakistan's single-window procurement partner for universities, schools, hospitals, hotels and corporates. One vendor, one PO, one point of contact across twelve categories.",
   email: 'hello@maximuspk.com',
@@ -31,14 +31,14 @@ export const nav = [
   { label: 'Order journey', href: '/order-journey/' },
   { label: 'Capabilities', href: '/capabilities/' },
   { label: 'Industries', href: '/industries/' },
-  { label: 'Case studies', href: '/case-studies/' },
+  { label: 'Customer stories', href: '/customer-stories/' },
   { label: 'About', href: '/about/' },
 ];
 
 export const stats = [
-  { value: 'PKR 700M+', label: 'delivered since 2021' },
-  { value: 'PKR 180M', label: 'largest single program' },
-  { value: '250+', label: 'orders across 12 categories' },
+  { value: '410,000+', label: 'books printed and bound in one order' },
+  { value: '155,000', label: 'branded bags to 11 cities' },
+  { value: '100+', label: 'orders delivered since 2021' },
   { value: '50+', label: 'pre-qualified suppliers' },
 ];
 

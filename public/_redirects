@@ -10,7 +10,7 @@
 /index.php/contact/              /contact/         301
 /index.php/contact               /contact/         301
 /corporate/contact/              /contact/         301
-/corporate/blog/                 /case-studies/    301
+/corporate/blog/                 /customer-stories/    301
 /index.php/author/*              /                 301
 /wp-admin/*                      /                 301
 /wp-login.php                    /                 301
@@ -18,3 +18,5 @@
 /index.php                       /                 301
 /request-a-quote/                /build-an-rfq/    301
 /request-a-quote                 /build-an-rfq/    301
+/case-studies/*                  /customer-stories/:splat    301
+/case-studies                    /customer-stories/    301

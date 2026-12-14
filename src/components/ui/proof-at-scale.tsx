@@ -12,11 +12,11 @@ interface Stat {
 }
 
 const stats: Stat[] = [
-  { to: 700, prefix: 'PKR ', suffix: 'M+', label: 'delivered since 2021', note: 'Across 250+ orders' },
-  { to: 180, prefix: 'PKR ', suffix: 'M', label: 'largest single program', note: 'On time, to spec' },
-  { to: 500000, suffix: '+', label: 'books printed a year', note: 'For one college network' },
-  { to: 35, label: 'campuses served on one program', note: 'In 13 cities' },
-  { to: 50, suffix: '+', label: 'pre-qualified suppliers', note: 'Ready on day one' },
+  { to: 410497, label: 'books in a single order', note: '93 million pages, printed and bound' },
+  { to: 650000, label: 'exam answer sheets', note: 'Serial-numbered, for one university' },
+  { to: 155000, label: 'branded bags, 11 cities', note: 'The first 16,770 reached 10 campuses in 4 days' },
+  { to: 131800, label: 'branded items on one PO', note: '15 different products' },
+  { to: 4, suffix: ' years', label: 'of monthly supply', note: 'One head office, one invoice a month' },
 ];
 
 const fmt = (n: number) => Math.round(n).toLocaleString('en-US');

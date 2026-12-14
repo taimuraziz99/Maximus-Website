@@ -12,7 +12,7 @@ import { site, stats, clients } from '../data/site';
 import { caseStudies } from '../data/caseStudies';
 
 const pillars = [
-  { title: 'Scale-proven', body: 'Comfortable with multi-million rupee single orders. Our largest single program was PKR 180M.' },
+  { title: 'Scale-proven', body: 'Comfortable with very large single orders. Our largest was 410,497 books, printed, bound and delivered.' },
   { title: 'Self-financed', body: 'We fund large orders ourselves. No advance required from your side.' },
   { title: '50+ suppliers, ready', body: 'Pre-qualified and pre-negotiated, so there is no scramble for vendors on every new order.' },
   { title: 'Audit-ready', body: 'FBR Active Filer, with full tax documentation on every order.' },
@@ -28,7 +28,7 @@ const steps = [
 const featured = caseStudies[0];
 ---
 <Base title={site.name} headerTone="inverse">
-  <Hero quoteHref="/build-an-rfq/" callHref={site.whatsappHref} client:load />
+  <Hero quoteHref="/build-an-rfq/" talkHref="/contact/" client:load />
   <section class="section--inverse stats-strip">
     <div class="container">
       <dl class="proof">
@@ -58,8 +58,8 @@ const featured = caseStudies[0];
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Why it matters</span>
-        <h2 id="problem-title">Most institutions run 6 to 10 vendors for non-core buying.</h2>
-        <p class="lede">Separate POs, separate invoices, separate tax paperwork, separate follow-ups. Set your own numbers and watch what one partner does to them.</p>
+        <h2 id="problem-title">Most of your suppliers handle a sliver of your spend.</h2>
+        <p class="lede">You keep your strategic suppliers. The long tail is the problem: dozens of small, occasional suppliers, and every one of them still needs a PO, an invoice, a tax file and a follow-up. Set your own numbers and watch what one partner does to them.</p>
       </div>
       <VendorCollapse client:visible />
     </div>
@@ -92,7 +92,7 @@ const featured = caseStudies[0];
       <div class="section-head">
         <span class="eyebrow">Proof at scale</span>
         <h2 id="scale-title">Big numbers, delivered by a lean team.</h2>
-        <p class="lede">Five years, PKR 700 million in fulfilled orders, and not one academic-year delivery missed.</p>
+        <p class="lede">Every number below is one real order, not a lifetime total.</p>
       </div>
       <ProofAtScale client:visible />
     </div>
@@ -101,18 +101,18 @@ const featured = caseStudies[0];
   <section class="section feature" aria-labelledby="feature-title">
     <div class="container feature__grid">
       <div>
-        <span class="eyebrow">Case study</span>
+        <span class="eyebrow">Customer story</span>
         <h2 id="feature-title">{featured.headline}</h2>
         <p class="lede">
-          For Punjab Group of Colleges, Maximus ran a PKR 180M textbook printing program across two academic years, self-financed, with consistent paper, binding and finish on every copy.
+          Paper was most of the cost, so the job was won on paper buying. Maximus priced four mills, bought 12,008 reams and tracked 93 million pages through printing and binding, self-financed, with the same paper and finish on every copy.
         </p>
         <div class="btn-row">
-          <a href={`/case-studies/${featured.slug}/`} class="btn btn--primary">Read the case study</a>
-          <a href="/case-studies/" class="btn btn--ghost">All case studies</a>
+          <a href={`/customer-stories/${featured.slug}/`} class="btn btn--primary">Read the story</a>
+          <a href="/customer-stories/" class="btn btn--ghost">All customer stories</a>
         </div>
       </div>
       <div class="feature__poster" aria-hidden="true">
-        <p>500,000 books.<br />35 campuses.<br />One order.</p>
+        <p>410,497 books.<br />93 million pages.<br />One order.</p>
         <Arcade count={4} color="var(--mx-terracotta)" />
       </div>
     </div>

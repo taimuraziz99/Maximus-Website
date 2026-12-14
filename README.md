@@ -53,6 +53,16 @@ To use real photos, pass `src` to `<ArchFrame>`. Photos are shown black and whit
 
 Quote and contact forms post to [Web3Forms](https://web3forms.com) (free, 250 submissions a month). Create an access key for hello@maximuspk.com and put it in `web3formsKey` in `src/data/site.ts`. The key is public by design.
 
+### RFQ attachments
+
+Web3Forms only accepts files on its paid plan, so the RFQ builder uploads attachments to Cloudflare R2 instead (free up to 10 GB) and puts download links in the RFQ email. The code is in `functions/api/`. To switch it on:
+
+1. In Cloudflare, create an R2 bucket called `maximus-rfq-files`.
+2. In the Pages project, go to Settings, Bindings, add an R2 binding named `RFQ_FILES` pointing to that bucket, and redeploy.
+3. Optional: add a lifecycle rule on the bucket to delete files after 180 days.
+
+Until the binding exists, the builder tells the buyer their files did not upload and asks them to email them with their RFQ reference.
+
 ## Writing rules
 
 - No em-dashes or en-dashes anywhere in copy.
