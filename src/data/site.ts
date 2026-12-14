@@ -51,4 +51,6 @@ export const clients = [
   { name: 'Shalamar Hospital', logo: '/logos/shalamar.webp' },
   { name: 'Four Points by Sheraton', logo: '/logos/four-points.webp' },
   { name: 'Al-Fatah', logo: '/logos/al-fatah.webp' },
+  { name: 'Stylo', logo: '/logos/stylo.webp' },
+  { name: 'Noon Academy', logo: '/logos/noon.webp' },
 ];

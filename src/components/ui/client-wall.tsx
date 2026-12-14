@@ -37,7 +37,7 @@ export function ClientWall({ clients }: { clients: Client[] }) {
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'center center'] });
   return (
-    <ul ref={ref} className="m-0 grid grid-cols-2 gap-4 p-0 sm:grid-cols-4 md:gap-8">
+    <ul ref={ref} className="m-0 grid grid-cols-2 gap-4 p-0 sm:grid-cols-3 md:grid-cols-5 md:gap-6">
       {clients.map((c, i) => (
         <Tile key={c.name} c={c} i={i} progress={scrollYProgress} reduce={reduce} />
       ))}
