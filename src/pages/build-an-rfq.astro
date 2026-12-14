@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import { RfqBuilder } from '../components/ui/rfq-builder';
+import { site } from '../data/site';
+import { categories } from '../data/categories';
+const cats = categories.map(({ slug, name, short }) => ({ slug, name, short }));
+---
+<Base title="Build an RFQ" description="Build your request for quotation in four steps: pick categories, add quantities and specs, set timing and delivery, and send. One RFQ covers all twelve categories.">
+  <section class="section rfq-hero">
+    <div class="container">
+      <span class="eyebrow">Build an RFQ</span>
+      <h1>Build your order, one arch at a time.</h1>
+      <p class="lede">Four short steps. Rough numbers are fine. Everything you add lands on one RFQ, one PO and one invoice, and you hear back within {site.rfqTurnaround}.</p>
+    </div>
+  </section>
+  <section class="rfq-body">
+    <div class="container">
+      <RfqBuilder categories={cats} accessKey={site.web3formsKey} redirect="/thank-you/" turnaround={site.rfqTurnaround} client:load />
+      <noscript>
+        <p>This builder needs JavaScript. You can also email your requirement to <a href={`mailto:${site.email}`}>{site.email}</a> or call {site.phoneDisplay}.</p>
+      </noscript>
+      <p class="rfq-alt">Prefer to talk it through? <a href={site.whatsappHref} rel="noopener">WhatsApp the founder</a>, call <a href={site.phoneHref}>{site.phoneDisplay}</a> or email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .rfq-hero {
+    padding-bottom: clamp(2rem, 4vw, 3rem);
+  }
+  .rfq-hero h1 {
+    font-size: clamp(2.375rem, 5vw, 3.75rem);
+    max-width: 18ch;
+  }
+  .rfq-body {
+    padding-bottom: var(--space-section);
+  }
+  .rfq-alt {
+    margin-top: 3rem;
+    color: var(--color-text-muted);
+    font-size: 0.9375rem;
+  }
+</style>

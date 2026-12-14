@@ -60,7 +60,7 @@ export function Hero({ quoteHref, callHref }: Props) {
         </p>
         <div className="btn-row">
           <a href={quoteHref} className="btn btn--primary">
-            Request a quote <MoveRight className="h-5 w-5" aria-hidden="true" />
+            Build an RFQ <MoveRight className="h-5 w-5" aria-hidden="true" />
           </a>
           <a href={callHref} className="btn btn--ghost">
             WhatsApp the founder <PhoneCall className="h-4 w-4" aria-hidden="true" />
