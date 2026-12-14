@@ -1,0 +1,267 @@
+---
+import { site } from '../data/site';
+import { categories } from '../data/categories';
+interface Props {
+  variant?: 'full' | 'short';
+}
+const { variant = 'full' } = Astro.props;
+const full = variant === 'full';
+const redirect = new URL('/thank-you/', site.url).href;
+---
+<form class="rfq" action="https://api.web3forms.com/submit" method="POST" data-rfq>
+  <input type="hidden" name="access_key" value={site.web3formsKey} />
+  <input type="hidden" name="subject" value={full ? 'New RFQ from maximuspk.com' : 'New contact request from maximuspk.com'} />
+  <input type="hidden" name="from_name" value="Maximus website" />
+  <input type="hidden" name="redirect" value={redirect} />
+  <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+  <div class="rfq__grid">
+    <div class="field">
+      <label for={`name-${variant}`}>Full name <span aria-hidden="true">*</span></label>
+      <input id={`name-${variant}`} name="name" type="text" autocomplete="name" required />
+    </div>
+    {full && (
+      <div class="field">
+        <label for="org">Organisation <span aria-hidden="true">*</span></label>
+        <input id="org" name="organisation" type="text" autocomplete="organization" required />
+      </div>
+    )}
+    {full && (
+      <div class="field">
+        <label for="role">Role</label>
+        <input id="role" name="role" type="text" autocomplete="organization-title" />
+      </div>
+    )}
+    {full && (
+      <div class="field">
+        <label for="email">Work email <span aria-hidden="true">*</span></label>
+        <input id="email" name="email" type="email" autocomplete="email" required />
+      </div>
+    )}
+    <div class="field">
+      <label for={`phone-${variant}`}>Phone or WhatsApp <span aria-hidden="true">*</span></label>
+      <input id={`phone-${variant}`} name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="03xx xxxxxxx" required />
+    </div>
+    {full && (
+      <div class="field">
+        <label for="city">City</label>
+        <select id="city" name="city">
+          <option value="">Select a city</option>
+          <option>Lahore</option>
+          <option>Karachi</option>
+          <option>Islamabad</option>
+          <option>Faisalabad</option>
+          <option>Multan</option>
+          <option>Other</option>
+        </select>
+      </div>
+    )}
+  </div>
+
+  {full && (
+    <fieldset class="field field--full">
+      <legend>Categories needed <span aria-hidden="true">*</span></legend>
+      <div class="chips">
+        {categories.map((c) => (
+          <label class="chip">
+            <input type="checkbox" name="categories" value={c.name} data-slug={c.slug} />
+            <span>{c.name}</span>
+          </label>
+        ))}
+      </div>
+      <p class="field__error" hidden data-cat-error>Pick at least one category.</p>
+    </fieldset>
+  )}
+
+  <div class="field field--full">
+    <label for={`msg-${variant}`}>{full ? 'What do you need?' : 'How can we help?'}</label>
+    <textarea id={`msg-${variant}`} name="message" rows={full ? 6 : 4} placeholder={full ? 'Items, specs, quantities, branding, delivery locations. A rough list is fine.' : ''}></textarea>
+  </div>
+
+  {full && (
+    <div class="rfq__grid">
+      <div class="field">
+        <label for="budget">Approximate budget</label>
+        <select id="budget" name="budget">
+          <option value="">Select a range</option>
+          <option>Under PKR 1M</option>
+          <option>PKR 1M to 5M</option>
+          <option>PKR 5M to 25M</option>
+          <option>Over PKR 25M</option>
+          <option>Not sure yet</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="needed">Needed by</label>
+        <input id="needed" name="needed_by" type="date" />
+      </div>
+      <div class="field">
+        <label for="freq">One-off or recurring?</label>
+        <select id="freq" name="frequency">
+          <option value="">Select</option>
+          <option>One-off</option>
+          <option>Recurring</option>
+          <option>Not sure</option>
+        </select>
+      </div>
+    </div>
+  )}
+
+  <div class="rfq__submit">
+    <button type="submit" class="btn btn--primary">{full ? 'Send my request' : 'Send'}</button>
+    <p class="rfq__note">
+      {full ? (
+        <>Have a spec sheet or BOQ? Email it to <a href={`mailto:${site.email}`}>{site.email}</a> after sending this form. </>
+      ) : null}
+      We reply within {site.rfqTurnaround}. See our <a href="/privacy/">privacy policy</a>.
+    </p>
+  </div>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form[data-rfq]').forEach((form) => {
+    const pre = new URLSearchParams(location.search).get('category');
+    if (pre) {
+      const box = form.querySelector<HTMLInputElement>(`input[data-slug="${CSS.escape(pre)}"]`);
+      if (box) box.checked = true;
+    }
+    form.addEventListener('submit', (e) => {
+      const boxes = form.querySelectorAll<HTMLInputElement>('input[name="categories"]');
+      const err = form.querySelector<HTMLElement>('[data-cat-error]');
+      if (boxes.length && ![...boxes].some((b) => b.checked)) {
+        e.preventDefault();
+        if (err) err.hidden = false;
+        boxes[0].focus();
+        return;
+      }
+      // Web3Forms takes one value per field name, so join the selected categories.
+      if (boxes.length) {
+        const joined = [...boxes].filter((b) => b.checked).map((b) => b.value).join(', ');
+        boxes.forEach((b) => (b.name = 'categories_item'));
+        let hidden = form.querySelector<HTMLInputElement>('input[name="categories"]');
+        if (!hidden) {
+          hidden = document.createElement('input');
+          hidden.type = 'hidden';
+          hidden.name = 'categories';
+          form.appendChild(hidden);
+        }
+        hidden.value = joined;
+      }
+      const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Sending...';
+      }
+    });
+  });
+</script>
+
+<style>
+  .rfq {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .rfq__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1.25rem 1.5rem;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    min-width: 0;
+  }
+  fieldset.field {
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  label,
+  legend {
+    font-weight: var(--mx-weight-ui);
+    font-size: 0.9375rem;
+    color: var(--mx-basalt);
+  }
+  legend {
+    margin-bottom: 0.6rem;
+  }
+  label span,
+  legend span {
+    color: var(--mx-brick);
+  }
+  input:not([type='checkbox']),
+  select,
+  textarea {
+    font: inherit;
+    font-size: 1rem;
+    color: var(--mx-basalt);
+    background: #FBF8F2;
+    border: 1.5px solid #B9AE9A;
+    border-radius: 0;
+    padding: 0.8rem 0.9rem;
+    min-height: 3.125rem;
+    width: 100%;
+  }
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: 3px solid var(--mx-lapis-40);
+    outline-offset: 0;
+    border-color: var(--mx-lapis);
+  }
+  textarea {
+    resize: vertical;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .chip {
+    position: relative;
+    cursor: pointer;
+  }
+  .chip input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    cursor: pointer;
+  }
+  .chip span {
+    display: inline-block;
+    padding: 0.55rem 1rem;
+    border: 1.5px solid #B9AE9A;
+    border-radius: var(--mx-radius-pill);
+    font-size: 0.9375rem;
+    font-weight: var(--mx-weight-ui);
+    background: #FBF8F2;
+    transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+  }
+  .chip input:checked + span {
+    background: var(--mx-lapis);
+    border-color: var(--mx-lapis);
+    color: var(--mx-limestone);
+  }
+  .chip input:focus-visible + span {
+    outline: 3px solid var(--mx-terracotta);
+    outline-offset: 2px;
+  }
+  .field__error {
+    color: var(--mx-brick);
+    font-weight: var(--mx-weight-ui);
+    margin: 0.5rem 0 0;
+  }
+  .rfq__submit {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+  }
+  .rfq__note {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    margin: 0;
+    max-width: 30rem;
+  }
+</style>

@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import RfqForm from '../components/RfqForm.astro';
+import { site } from '../data/site';
+---
+<Base title="Request a quote" description="Send Maximus your procurement requirement. One form for all twelve categories, and a reply within 1 to 3 working days.">
+  <section class="section rfq-page">
+    <div class="container rfq-page__grid">
+      <aside>
+        <span class="eyebrow">Request a quote</span>
+        <h1>Tell us what you need.</h1>
+        <p class="lede">Share as much or as little as you have. A rough list is fine; we will help shape the spec. We reply within {site.rfqTurnaround}, depending on how detailed the request is.</p>
+        <ul class="check-list">
+          <li>Every category on one request</li>
+          <li>Samples before any production commitment</li>
+          <li>No advance required on large orders</li>
+          <li>Direct line to the founder</li>
+        </ul>
+        <p class="rfq-page__alt">Prefer to talk? Call <a href={site.phoneHref}>{site.phoneDisplay}</a>, <a href={site.whatsappHref} rel="noopener">WhatsApp us</a> or email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      </aside>
+      <div class="card">
+        <RfqForm />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .rfq-page__grid {
+    display: grid;
+    grid-template-columns: 1fr 1.7fr;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+  .rfq-page h1 {
+    font-size: clamp(2.375rem, 5vw, 3.75rem);
+  }
+  .rfq-page .check-list {
+    margin: 2rem 0;
+  }
+  .rfq-page__alt {
+    color: var(--color-text-muted);
+    font-size: 0.9375rem;
+  }
+  aside {
+    position: sticky;
+    top: 2rem;
+  }
+  @media (max-width: 56rem) {
+    .rfq-page__grid {
+      grid-template-columns: 1fr;
+    }
+    aside {
+      position: static;
+    }
+  }
+</style>

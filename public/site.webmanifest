@@ -1,0 +1,11 @@
+{
+  "name": "Maximus",
+  "short_name": "Maximus",
+  "icons": [
+    { "src": "/maximus-app-icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/maximus-app-icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "theme_color": "#1E3A8F",
+  "background_color": "#EFE7D8",
+  "display": "browser"
+}

@@ -1,0 +1,72 @@
+---
+import type { CaseStudy } from '../data/caseStudies';
+interface Props {
+  study: CaseStudy;
+}
+const { study } = Astro.props;
+---
+<a class="case-card" href={`/case-studies/${study.slug}/`}>
+  <span class="eyebrow">{study.client}</span>
+  <h3>{study.headline}</h3>
+  <p>{study.summary}</p>
+  <dl>
+    {study.metrics.slice(0, 2).map((m) => (
+      <div>
+        <dt>{m.label}</dt>
+        <dd>{m.value}</dd>
+      </div>
+    ))}
+  </dl>
+  <span class="case-card__more">Read the case study <span aria-hidden="true">&rarr;</span></span>
+</a>
+
+<style>
+  .case-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    text-decoration: none;
+    color: var(--color-text);
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .case-card:hover {
+    border-color: var(--mx-lapis);
+    transform: translateY(-2px);
+  }
+  .case-card h3 {
+    font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+  }
+  .case-card p {
+    color: var(--color-text-muted);
+  }
+  dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1rem 0 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-line);
+  }
+  dl div {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  dd {
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: var(--mx-weight-head);
+    color: var(--mx-lapis);
+    letter-spacing: var(--mx-tracking-head);
+  }
+  dt {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+  }
+  .case-card__more {
+    margin-top: auto;
+    font-weight: var(--mx-weight-head);
+    color: var(--mx-brick);
+  }
+</style>

@@ -1,0 +1,111 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const industries = [
+  {
+    id: 'education',
+    name: 'Education',
+    lede: 'Universities, college networks and school systems.',
+    body: 'Academic calendars do not move, so neither do we. Textbooks, uniforms, stationery, classroom and hostel furniture and convocation collateral, timed to term starts across every campus.',
+    buys: ['Textbooks and printed material', 'School and staff uniforms', 'Branded collateral and convocation gifts', 'Classroom and hostel furniture', 'Monthly stationery and consumables'],
+    proof: { text: 'Punjab Group of Colleges and University of Central Punjab', href: '/case-studies/' },
+  },
+  {
+    id: 'healthcare',
+    name: 'Healthcare',
+    lede: 'Hospitals and healthcare groups.',
+    body: 'Uniforms for every department, patient bedding and amenity kits, PPE and monthly consumables, with documentation that stands up to audit.',
+    buys: ['Hospital and staff uniforms', 'Patient bedding and linens', 'Amenity and welcome kits', 'PPE and first-aid supplies', 'Janitorial and pantry supplies'],
+  },
+  {
+    id: 'hospitality',
+    name: 'Hospitality',
+    lede: 'Hotels and hospitality groups.',
+    body: 'Guest amenities, linens, staff uniforms, branded collateral and event supplies, sourced to brand standard and delivered on a schedule that matches occupancy.',
+    buys: ['Guest amenity kits', 'Towels and linens', 'Front-of-house and back-of-house uniforms', 'Branded print and signage', 'Event and banqueting supplies'],
+  },
+  {
+    id: 'corporate-retail',
+    name: 'Corporate and retail',
+    lede: 'Corporates, retailers and multi-branch businesses.',
+    body: 'Corporate gifting, dealer programs, POS rollouts, packaging, IT equipment and office supplies across every branch, on one PO.',
+    buys: ['Corporate and dealer gifting', 'Retail POS and branch branding', 'Packaging at scale', 'IT equipment and devices', 'Office supplies on monthly programs'],
+  },
+];
+---
+<Base title="Industries" description="Single-window procurement for education, healthcare, hospitality and corporate and retail organisations in Pakistan." headerTone="inverse">
+  <PageHero eyebrow="Industries" title="Built for institutions that cannot miss a date." lede="Our clients are colleges, universities, hospitals, hotels and retailers: organisations with many sites, many departments and zero tolerance for a missed delivery." />
+
+  <nav class="ind-nav container" aria-label="Industries on this page">
+    {industries.map((i) => <a href={`#${i.id}`}>{i.name}</a>)}
+  </nav>
+
+  {industries.map((ind, idx) => (
+    <section class:list={['section', { 'section--surface': idx % 2 === 1 }]} id={ind.id}>
+      <div class="container ind">
+        <div>
+          <span class="eyebrow">{ind.lede}</span>
+          <h2>{ind.name}</h2>
+          <p class="lede">{ind.body}</p>
+          {ind.proof && <p class="ind__proof">Proof: <a href={ind.proof.href}>{ind.proof.text}</a></p>}
+          <a href="/request-a-quote/" class="btn btn--primary">Request a quote</a>
+        </div>
+        <div class="card">
+          <h3>What we typically supply</h3>
+          <ul class="check-list">
+            {ind.buys.map((b) => <li>{b}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <CtaBand />
+</Base>
+
+<style>
+  .ind-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-block: 2rem 0;
+  }
+  .ind-nav a {
+    padding: 0.55rem 1.1rem;
+    border: 1.5px solid var(--mx-lapis);
+    border-radius: var(--mx-radius-pill);
+    color: var(--mx-lapis);
+    font-weight: var(--mx-weight-ui);
+    text-decoration: none;
+  }
+  .ind-nav a:hover {
+    background: var(--mx-lapis);
+    color: var(--mx-limestone);
+  }
+  .ind {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: start;
+  }
+  section[id] {
+    scroll-margin-top: 1rem;
+  }
+  .ind .lede {
+    margin-bottom: 1.5rem;
+  }
+  .ind__proof {
+    font-weight: var(--mx-weight-ui);
+    margin-bottom: 2rem;
+  }
+  .ind h3 {
+    margin-bottom: 1.25rem;
+  }
+  @media (max-width: 48rem) {
+    .ind {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

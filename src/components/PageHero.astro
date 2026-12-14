@@ -1,0 +1,43 @@
+---
+import Arcade from './Arcade.astro';
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lede?: string;
+  arches?: boolean;
+}
+const { eyebrow, title, lede, arches = true } = Astro.props;
+---
+<section class="page-hero section--inverse">
+  <div class="container page-hero__inner">
+    {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+    <h1>{title}</h1>
+    {lede && <p class="lede">{lede}</p>}
+    <slot />
+  </div>
+  {arches && <Arcade count={9} keystoneAt={6} class="page-hero__arcade" />}
+</section>
+
+<style>
+  .page-hero {
+    position: relative;
+    padding-top: clamp(3rem, 7vw, 6rem);
+    overflow: hidden;
+  }
+  .page-hero__inner {
+    position: relative;
+    z-index: 1;
+    padding-bottom: clamp(2rem, 4vw, 3rem);
+  }
+  .page-hero h1 {
+    max-width: 52rem;
+    font-size: clamp(2.375rem, 5.4vw, 4.25rem);
+  }
+  .page-hero :global(.page-hero__arcade) {
+    width: 100%;
+    max-width: 75rem;
+    margin-inline: auto;
+    height: clamp(4rem, 10vw, 8rem);
+    margin-bottom: -2px;
+  }
+</style>

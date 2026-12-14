@@ -1,0 +1,12 @@
+---
+// Always the drawn wordmark from the brand kit. Never retype it in a font.
+interface Props {
+  variant?: 'primary' | 'reversed';
+  width?: number;
+  class?: string;
+}
+const { variant = 'primary', width = 150, class: cls } = Astro.props;
+const src = variant === 'reversed' ? '/brand/maximus-logo-reversed-limestone.svg' : '/brand/maximus-logo-primary-lapis.svg';
+const height = Math.round((width * 86.3744) / 476.8544);
+---
+<img src={src} alt="Maximus" width={width} height={height} class={cls} />

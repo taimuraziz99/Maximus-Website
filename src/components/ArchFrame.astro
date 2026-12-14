@@ -1,0 +1,74 @@
+---
+// Arch-cropped frame. Pass `src` for a photo (rendered black and white, per brand rules).
+// Without a photo it shows the arcade pattern, so the layout is ready for real photography.
+interface Props {
+  src?: string;
+  alt?: string;
+  tone?: 'lapis' | 'limestone' | 'terracotta';
+  class?: string;
+}
+const { src, alt = '', tone = 'lapis', class: cls } = Astro.props;
+---
+<div class:list={['arch-frame', `arch-frame--${tone}`, cls]}>
+  {src ? (
+    <img src={src} alt={alt} loading="lazy" decoding="async" />
+  ) : (
+    <div class="arch-frame__pattern" aria-hidden="true">
+      {Array.from({ length: 12 }, (_, i) => <span class:list={[{ k: i === 4 }]} />)}
+    </div>
+  )}
+</div>
+
+<style>
+  .arch-frame {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border-radius: 9999px 9999px 0 0;
+    overflow: hidden;
+  }
+  .arch-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.05);
+  }
+  .arch-frame--lapis {
+    background: var(--mx-arch-shade);
+  }
+  .arch-frame--limestone {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+  }
+  .arch-frame--terracotta {
+    background: var(--mx-terracotta);
+  }
+  .arch-frame__pattern {
+    position: absolute;
+    inset: 22% 10% 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7% 6%;
+    align-content: end;
+  }
+  .arch-frame__pattern span {
+    aspect-ratio: 1 / 1.45;
+    border-radius: 999px 999px 0 0;
+    background: var(--mx-lapis);
+  }
+  .arch-frame--lapis .arch-frame__pattern span {
+    background: var(--mx-lapis);
+  }
+  .arch-frame--lapis .arch-frame__pattern span.k,
+  .arch-frame--limestone .arch-frame__pattern span.k {
+    background: var(--mx-terracotta);
+  }
+  .arch-frame--limestone .arch-frame__pattern span {
+    background: var(--mx-lapis-20);
+  }
+  .arch-frame--terracotta .arch-frame__pattern span {
+    background: var(--mx-limestone);
+  }
+  .arch-frame--terracotta .arch-frame__pattern span.k {
+    background: var(--mx-lapis);
+  }
+</style>

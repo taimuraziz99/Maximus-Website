@@ -1,0 +1,108 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { pageCategories, hubOnlyCategories } from '../../data/categories';
+---
+<Base title="Capabilities" description="Twelve procurement categories under one PO: printing, corporate gifting, uniforms, consumables, packaging, IT equipment, furniture and more." headerTone="inverse">
+  <PageHero
+    eyebrow="Capabilities"
+    title="Twelve categories. One relationship."
+    lede="Built around what large institutions actually buy. Order one category or all twelve: the PO, the point of contact and the paperwork stay the same."
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Core categories</h2>
+      </div>
+      <div class="grid grid--3">
+        {pageCategories.map((c) => (
+          <a class="cap-card" href={`/capabilities/${c.slug}/`} id={c.slug}>
+            <span class="keystone" aria-hidden="true"></span>
+            <h3>{c.name}</h3>
+            <p>{c.short}</p>
+            <span class="cap-card__more">Explore <span aria-hidden="true">&rarr;</span></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="container">
+      <div class="section-head">
+        <h2>Also on one PO</h2>
+        <p class="lede">The same network, quality checks and consolidated invoicing apply here too.</p>
+      </div>
+      <div class="more">
+        {hubOnlyCategories.map((c) => (
+          <article class="more__item" id={c.slug}>
+            <h3>{c.name}</h3>
+            <p>{c.short}</p>
+            <ul class="check-list">
+              {c.items.map((i) => <li>{i}</li>)}
+            </ul>
+            <a href={`/request-a-quote/?category=${c.slug}`}>Request a quote for this category</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Need something not listed?" body="If your institution buys it, our network of 50+ pre-qualified suppliers can probably source it. Ask us." />
+</Base>
+
+<style>
+  .cap-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    padding: 2rem;
+    text-decoration: none;
+    color: var(--color-text);
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .cap-card:hover {
+    border-color: var(--mx-lapis);
+    transform: translateY(-2px);
+  }
+  .cap-card .keystone {
+    font-size: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+  .cap-card p {
+    color: var(--color-text-muted);
+  }
+  .cap-card__more {
+    margin-top: auto;
+    font-weight: var(--mx-weight-head);
+    color: var(--mx-brick);
+  }
+  .more {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 0;
+    border-top: 1px solid var(--color-line);
+    border-left: 1px solid var(--color-line);
+  }
+  .more__item {
+    padding: 2rem;
+    border-right: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--color-line);
+    scroll-margin-top: 2rem;
+  }
+  .more__item p {
+    color: var(--color-text-muted);
+  }
+  .more__item .check-list {
+    margin: 1.25rem 0 1.5rem;
+    font-size: 0.9375rem;
+    gap: 0.5rem;
+  }
+  .more__item a {
+    font-weight: var(--mx-weight-ui);
+    font-size: 0.9375rem;
+  }
+</style>

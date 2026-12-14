@@ -1,0 +1,171 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const levers = [
+  { title: 'Demand forecasting and bulk pre-buying', body: 'For recurring categories (uniforms at the start of the academic year, gifting at Eid, stationery every month) we forecast your annual demand and buy when supplier capacity is high and raw materials are cheapest. The savings show up in your invoices, not in our margin.' },
+  { title: 'Volume aggregation across categories', body: 'Spend spread across 6 to 10 vendors never reaches the volume thresholds for the best pricing tiers. We consolidate it, hit those thresholds and pass the savings back. Bulk economics on small orders.' },
+  { title: 'Specification standardisation', body: 'We help your team cut SKU variety where it adds no value: one uniform spec across departments instead of three, standard notebook sizes, common gift items across regions. Less complexity, more volume per item, lower unit cost.' },
+  { title: 'Spend analytics and insights', body: 'Quarterly reports show where your spend goes by category, which unit costs have crept up, where consumption is rising and where consolidation would pay off. Most clients see this analysis for the first time with us.' },
+  { title: 'Tail-spend management', body: 'Most procurement effort goes on dozens of small orders that cost a fortune in admin. We absorb that long tail into consolidated invoicing so your team can focus on strategic spend.' },
+  { title: 'Cost avoidance, made visible', body: 'Price hikes that did not happen, stock-outs that did not disrupt operations and compliance penalties that never arrived do not show up on a P&L. We document them in your quarterly review so leadership can see the value.' },
+];
+
+const steps = [
+  { n: '01', title: 'Discovery call', time: '30 minutes', body: 'We learn your current procurement landscape, priority categories, pain points and timing.' },
+  { n: '02', title: 'Tailored proposal', time: 'Within 7 days', body: 'A specific program for your needs in one or two priority categories. Real numbers, real timelines, real samples.' },
+  { n: '03', title: 'Pilot order', time: '2 to 4 weeks', body: 'A small first order to prove execution before you scale. Low commitment, high signal.' },
+  { n: '04', title: 'Scale and expand', time: 'Month 2 onwards', body: 'Once trust is established, we expand into multi-category supply or higher-volume programs.' },
+];
+---
+<Base title="How we work" description="The single-window procurement model: one vendor, one PO, one point of contact, plus six ways Maximus actively lowers what you spend." headerTone="inverse">
+  <PageHero
+    eyebrow="How we work"
+    title="One relationship instead of ten."
+    lede="Maximus consolidates complex, multi-category procurement into a single relationship: one vendor, one PO, one point of contact and one set of tax documentation. You get the buying power of consolidated volume without managing a supplier base."
+  />
+
+  <section class="section">
+    <div class="container model">
+      <div>
+        <span class="eyebrow">The single-window model</span>
+        <h2>Everything your institution buys, through one door.</h2>
+        <p class="lede">Behind that door sit 50+ pre-qualified suppliers and manufacturers across twelve categories, with pre-negotiated rate cards and proven track records. We manage them. You manage one relationship.</p>
+      </div>
+      <ul class="model__list">
+        <li><strong>One PO process</strong><span>Raise one purchase order for any mix of categories.</span></li>
+        <li><strong>One point of accountability</strong><span>The founder is on every account, from the first call to day 100.</span></li>
+        <li><strong>One quality standard</strong><span>Dedicated QC on every order, regardless of size. We reject what does not meet spec before it reaches you.</span></li>
+        <li><strong>One set of paperwork</strong><span>FBR Active Filer, fully documented and audit-ready.</span></li>
+        <li><strong>Self-financed execution</strong><span>We fund large orders ourselves. No advance required.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Beyond fulfilment</span>
+        <h2>Six ways we lower what you spend.</h2>
+        <p class="lede">A vendor delivers what you order. A procurement partner reduces what you need to order, finds savings you did not know existed and gives you the data to decide better. Measurable savings, documented quarterly.</p>
+      </div>
+      <div class="grid grid--3">
+        {levers.map((l, i) => (
+          <div class="card lever">
+            <span class="lever__n">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{l.title}</h3>
+            <p>{l.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--inverse">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">From first call to first order</span>
+        <h2>A low-risk way to start.</h2>
+      </div>
+      <ol class="steps">
+        {steps.map((s) => (
+          <li>
+            <span class="steps__n">{s.n}</span>
+            <h3>{s.title}</h3>
+            <span class="steps__time">{s.time}</span>
+            <p>{s.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <CtaBand title="Start with a 30-minute discovery call." />
+</Base>
+
+<style>
+  .model {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: start;
+  }
+  .model__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--color-line);
+  }
+  .model__list li {
+    display: grid;
+    gap: 0.25rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .model__list strong {
+    color: var(--mx-lapis);
+    font-weight: var(--mx-weight-head);
+    font-size: 1.125rem;
+  }
+  .model__list span {
+    color: var(--color-text-muted);
+  }
+  .lever__n {
+    display: block;
+    font-weight: var(--mx-weight-head);
+    color: var(--mx-brick);
+    margin-bottom: 1rem;
+  }
+  .lever p {
+    color: var(--color-text-muted);
+    margin: 0;
+  }
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+  .steps li {
+    border-top: 3px solid var(--mx-terracotta);
+    padding-top: 1.25rem;
+  }
+  .steps__n {
+    display: block;
+    font-weight: var(--mx-weight-head);
+    color: var(--mx-sky);
+    margin-bottom: 0.75rem;
+  }
+  .steps h3 {
+    margin-bottom: 0.25rem;
+  }
+  .steps__time {
+    display: block;
+    font-weight: var(--mx-weight-ui);
+    font-size: 0.9375rem;
+    color: var(--mx-sky);
+    margin-bottom: 0.75rem;
+  }
+  .steps p {
+    color: var(--color-inverse-muted);
+    margin: 0;
+  }
+  @media (max-width: 64rem) {
+    .steps {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 48rem) {
+    .model {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 30rem) {
+    .steps {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

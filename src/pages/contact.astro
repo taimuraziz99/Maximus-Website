@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import RfqForm from '../components/RfqForm.astro';
+import { site } from '../data/site';
+---
+<Base title="Contact" description="Call, WhatsApp or email Maximus, or visit us in Gulberg III, Lahore." headerTone="inverse">
+  <PageHero eyebrow="Contact" title="Talk to us." lede="The person you speak to is the person accountable for your order." />
+  <section class="section">
+    <div class="container contact__grid">
+      <div>
+        <dl class="contact__list">
+          <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+          <div><dt>Phone</dt><dd><a href={site.phoneHref}>{site.phoneDisplay}</a></dd></div>
+          <div><dt>WhatsApp</dt><dd><a href={site.whatsappHref} rel="noopener">Message us on WhatsApp</a></dd></div>
+          <div><dt>Office</dt><dd>{site.address.street}<br />{site.address.city}, Pakistan<br /><a href={site.mapsHref} rel="noopener">Open in Google Maps</a></dd></div>
+        </dl>
+        <p class="contact__rfq">Have a specific requirement? The <a href="/request-a-quote/">quote request form</a> gets you a faster, more accurate answer.</p>
+      </div>
+      <div class="card">
+        <h2 class="contact__h">Ask for a call back</h2>
+        <RfqForm variant="short" />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contact__grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+  .contact__list {
+    margin: 0;
+    display: grid;
+    gap: 1.75rem;
+  }
+  .contact__list dt {
+    font-size: 0.8125rem;
+    font-weight: var(--mx-weight-head);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mx-brick);
+    margin-bottom: 0.35rem;
+  }
+  .contact__list dd {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: var(--mx-weight-ui);
+    color: var(--mx-lapis);
+  }
+  .contact__list a {
+    color: var(--mx-lapis);
+  }
+  .contact__rfq {
+    margin-top: 2.5rem;
+    color: var(--color-text-muted);
+  }
+  .contact__h {
+    font-size: 1.75rem;
+  }
+  @media (max-width: 56rem) {
+    .contact__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

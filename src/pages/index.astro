@@ -1,0 +1,393 @@
+---
+import Base from '../layouts/Base.astro';
+import ArchFrame from '../components/ArchFrame.astro';
+import Arcade from '../components/Arcade.astro';
+import ClientLogos from '../components/ClientLogos.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site, stats } from '../data/site';
+import { categories } from '../data/categories';
+import { caseStudies } from '../data/caseStudies';
+
+const pillars = [
+  { title: 'Scale-proven', body: 'Comfortable with multi-million rupee single orders. Our largest single program was PKR 180M.' },
+  { title: 'Self-financed', body: 'We fund large orders ourselves. No advance required from your side.' },
+  { title: '50+ suppliers, ready', body: 'Pre-qualified and pre-negotiated, so there is no scramble for vendors on every new order.' },
+  { title: 'Audit-ready', body: 'FBR Active Filer, with full tax documentation on every order.' },
+];
+
+const steps = [
+  { n: '01', title: 'Discovery call', time: '30 minutes', body: 'Your current procurement, priority categories, pain points and timing.' },
+  { n: '02', title: 'Tailored proposal', time: 'Within 7 days', body: 'A specific program for one or two priority categories. Real numbers, timelines and samples.' },
+  { n: '03', title: 'Pilot order', time: '2 to 4 weeks', body: 'A small first order so you see exactly how we work before you commit volume.' },
+  { n: '04', title: 'Scale and expand', time: 'Month 2 onwards', body: 'Multi-category supply or higher-volume programs once trust is earned.' },
+];
+
+const featured = caseStudies[0];
+---
+<Base title={site.name} headerTone="inverse">
+  <section class="hero section--inverse">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <span class="eyebrow">Procurement, done properly</span>
+        <h1>One way in for everything you buy.</h1>
+        <p class="lede">
+          Maximus is Pakistan's single-window procurement partner for universities, schools, hospitals, hotels and corporates. We replace your 6 to 10 vendors with one accountable relationship: one PO, one point of contact, one invoice.
+        </p>
+        <div class="btn-row">
+          <a href="/request-a-quote/" class="btn btn--primary">Request a quote</a>
+          <a href="/how-we-work/" class="btn btn--ghost">How it works</a>
+        </div>
+      </div>
+      <div class="hero__visual">
+        <ArchFrame tone="lapis" />
+      </div>
+    </div>
+    <div class="container">
+      <dl class="proof">
+        {stats.map((s) => (
+          <div>
+            <dt>{s.label}</dt>
+            <dd>{s.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <ClientLogos />
+
+  <section class="section section--surface" aria-labelledby="problem-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Why it matters</span>
+        <h2 id="problem-title">Most institutions run 6 to 10 vendors for non-core buying.</h2>
+        <p class="lede">Separate POs, separate timelines, separate tax paperwork and separate finance follow-ups. Maximus replaces all of it with one.</p>
+      </div>
+      <div class="compare">
+        <div class="compare__col">
+          <h3>The typical landscape</h3>
+          <ul>
+            <li>A vendor for uniforms</li>
+            <li>A vendor for branded gifting</li>
+            <li>A vendor for printing and books</li>
+            <li>A vendor for consumables and stationery</li>
+            <li>A vendor for IT equipment</li>
+            <li>A vendor for custom merchandise</li>
+          </ul>
+        </div>
+        <div class="compare__col compare__col--maximus">
+          <h3>With Maximus</h3>
+          <ul class="check-list">
+            <li>One supplier relationship</li>
+            <li>One PO process</li>
+            <li>One point of accountability</li>
+            <li>One quality standard across every category</li>
+            <li>Unified tax compliance and documentation</li>
+            <li>Predictable cost structure</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="pillars-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">How we operate</span>
+        <h2 id="pillars-title">Four things buyers can hold us to.</h2>
+      </div>
+      <div class="grid grid--4">
+        {pillars.map((p) => (
+          <div class="card pillar">
+            <span class="keystone" aria-hidden="true"></span>
+            <h3>{p.title}</h3>
+            <p>{p.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--inverse" aria-labelledby="cap-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Capabilities</span>
+        <h2 id="cap-title">Twelve categories. Built around what institutions actually buy.</h2>
+      </div>
+      <ul class="cap-grid">
+        {categories.map((c) => (
+          <li>
+            <a href={c.page ? `/capabilities/${c.slug}/` : `/capabilities/#${c.slug}`}>
+              <h3>{c.name}</h3>
+              <p>{c.short}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="btn-row">
+        <a href="/capabilities/" class="btn btn--ghost">See all capabilities</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section feature" aria-labelledby="feature-title">
+    <div class="container feature__grid">
+      <div>
+        <span class="eyebrow">Case study</span>
+        <h2 id="feature-title">{featured.headline}</h2>
+        <p class="lede">
+          For Punjab Group of Colleges, Maximus ran a PKR 180M textbook printing program across two academic years, self-financed, with consistent paper, binding and finish on every copy.
+        </p>
+        <div class="btn-row">
+          <a href={`/case-studies/${featured.slug}/`} class="btn btn--primary">Read the case study</a>
+          <a href="/case-studies/" class="btn btn--ghost">All case studies</a>
+        </div>
+      </div>
+      <div class="feature__poster" aria-hidden="true">
+        <p>500,000 books.<br />35 campuses.<br />One order.</p>
+        <Arcade count={4} color="var(--mx-terracotta)" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface" aria-labelledby="beyond-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Beyond fulfilment</span>
+        <h2 id="beyond-title">A vendor delivers what you order. A procurement partner reduces what you need to order.</h2>
+        <p class="lede">Measurable savings, documented quarterly, so the value of the work is visible to your CFO and leadership.</p>
+      </div>
+      <div class="grid grid--3">
+        <div class="card"><h3>Forecasting and bulk pre-buying</h3><p>For recurring categories we forecast annual demand and buy when supplier capacity is high and materials are cheapest.</p></div>
+        <div class="card"><h3>Volume aggregation</h3><p>Spend spread over many vendors never hits the best price tiers. Consolidated, it does, and the savings come back to you.</p></div>
+        <div class="card"><h3>Quarterly spend reports</h3><p>Where your money goes by category, which unit costs have crept up and where consolidation would pay off.</p></div>
+      </div>
+      <div class="btn-row">
+        <a href="/how-we-work/" class="btn btn--ghost">All six cost levers</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="steps-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">How to start</span>
+        <h2 id="steps-title">A low-risk path from first call to first order.</h2>
+      </div>
+      <ol class="steps">
+        {steps.map((s) => (
+          <li>
+            <span class="steps__n">{s.n}</span>
+            <h3>{s.title}</h3>
+            <span class="steps__time">{s.time}</span>
+            <p>{s.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .hero {
+    padding-top: clamp(2rem, 5vw, 4rem);
+    padding-bottom: clamp(2.5rem, 5vw, 4rem);
+    overflow: hidden;
+  }
+  .hero__grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: end;
+  }
+  .hero h1 {
+    font-size: clamp(2.75rem, 6.6vw, 5.25rem);
+    max-width: 12ch;
+  }
+  .hero__visual {
+    max-width: 26rem;
+    justify-self: end;
+    width: 100%;
+  }
+  .proof {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-inverse-line);
+  }
+  .proof div {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .proof dd {
+    margin: 0;
+    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+    font-weight: var(--mx-weight-head);
+    letter-spacing: var(--mx-tracking-head);
+    line-height: 1.1;
+  }
+  .proof dt {
+    color: var(--color-inverse-muted);
+    font-size: 0.9375rem;
+  }
+
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--color-line);
+  }
+  .compare__col {
+    padding: clamp(1.5rem, 4vw, 3rem);
+  }
+  .compare__col h3 {
+    margin-bottom: 1.5rem;
+  }
+  .compare__col ul:not(.check-list) {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.75rem;
+    color: var(--color-text-muted);
+  }
+  .compare__col ul:not(.check-list) li {
+    text-decoration: line-through;
+    text-decoration-color: var(--mx-terracotta-60);
+  }
+  .compare__col--maximus {
+    background: var(--mx-lapis);
+    color: var(--mx-limestone);
+  }
+  .compare__col--maximus h3 {
+    color: var(--mx-limestone);
+  }
+
+  .pillar .keystone {
+    font-size: 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .pillar p {
+    color: var(--color-text-muted);
+    margin: 0;
+  }
+
+  .cap-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    border-top: 1px solid var(--color-inverse-line);
+    border-left: 1px solid var(--color-inverse-line);
+  }
+  .cap-grid li {
+    border-right: 1px solid var(--color-inverse-line);
+    border-bottom: 1px solid var(--color-inverse-line);
+  }
+  .cap-grid a {
+    display: block;
+    height: 100%;
+    padding: 1.5rem;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+  }
+  .cap-grid a:hover {
+    background: var(--mx-arch-shade);
+  }
+  .cap-grid h3 {
+    font-size: 1.125rem;
+    margin-bottom: 0.5rem;
+  }
+  .cap-grid p {
+    color: var(--color-inverse-muted);
+    font-size: 0.9375rem;
+    margin: 0;
+  }
+
+  .feature__grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+  }
+  .feature__poster {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.5rem, 3vw, 2.5rem) 0;
+    aspect-ratio: 4 / 5;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .feature__poster p {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: var(--mx-weight-head);
+    letter-spacing: var(--mx-tracking-head);
+    line-height: 1.1;
+    color: var(--mx-lapis);
+  }
+  .feature__poster :global(svg) {
+    width: 100%;
+    height: auto;
+  }
+
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+  .steps li {
+    border-top: 3px solid var(--mx-lapis);
+    padding-top: 1.25rem;
+  }
+  .steps__n {
+    display: block;
+    font-weight: var(--mx-weight-head);
+    color: var(--mx-brick);
+    margin-bottom: 0.75rem;
+  }
+  .steps h3 {
+    margin-bottom: 0.25rem;
+  }
+  .steps__time {
+    display: block;
+    font-weight: var(--mx-weight-ui);
+    font-size: 0.9375rem;
+    color: var(--mx-lapis-80);
+    margin-bottom: 0.75rem;
+  }
+  .steps p {
+    color: var(--color-text-muted);
+    margin: 0;
+  }
+
+  @media (max-width: 64rem) {
+    .proof,
+    .steps {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 48rem) {
+    .hero__grid,
+    .feature__grid,
+    .compare {
+      grid-template-columns: 1fr;
+    }
+    .hero__visual {
+      justify-self: start;
+      max-width: 16rem;
+    }
+  }
+  @media (max-width: 30rem) {
+    .steps {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
