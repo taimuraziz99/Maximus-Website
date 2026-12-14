@@ -7,6 +7,7 @@ import { VendorCollapse } from '../components/ui/vendor-collapse';
 import { ArcadeOpens } from '../components/ui/arcade-opens';
 import { ProofAtScale } from '../components/ui/proof-at-scale';
 import CtaBand from '../components/CtaBand.astro';
+import DeliveredTicker from '../components/DeliveredTicker.astro';
 import { site, stats, clients } from '../data/site';
 import { caseStudies } from '../data/caseStudies';
 
@@ -41,6 +42,8 @@ const featured = caseStudies[0];
     </div>
   </section>
 
+  <DeliveredTicker />
+
   <section class="section clients" aria-labelledby="clients-title">
     <div class="container">
       <div class="section-head">
@@ -63,6 +66,8 @@ const featured = caseStudies[0];
   </section>
 
   <ArcadeOpens client:visible />
+
+  {/* Slot reserved for the Procurement health check (inline section, 6 to 8 research-backed questions). Question set in progress. */}
 
   <section class="section" aria-labelledby="pillars-title">
     <div class="container">

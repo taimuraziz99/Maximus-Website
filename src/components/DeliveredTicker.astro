@@ -1,0 +1,119 @@
+---
+// "Recently delivered": anonymised real orders, deliberately undated.
+// Only add entries that are real and that the client would recognise as theirs.
+const items = [
+  { what: '500,000 textbooks', who: 'for a national college network' },
+  { what: '12 FSc and FA titles', who: 'edited, typeset and printed' },
+  { what: '35 campuses in 13 cities', who: 'delivered before term start' },
+  { what: '5,000 branded notebooks', who: 'for a Lahore university' },
+  { what: '5,000 gift bags in 3 variants', who: 'for a Lahore university' },
+  { what: '5,000 branded wall clocks', who: 'for a Lahore university' },
+  { what: '5,000 branded mugs', who: 'for a Lahore university' },
+  { what: '5,000 branded pens', who: 'for a Lahore university' },
+  { what: '60,000+ branded units', who: 'sampled, checked and delivered together' },
+];
+---
+<section class="ticker" aria-label="Recently delivered">
+  <span class="ticker__label">Recently delivered</span>
+  <div class="ticker__viewport">
+    <ul class="ticker__track">
+      {[0, 1].map((copy) =>
+        items.map((i) => (
+          <li aria-hidden={copy === 1 ? 'true' : undefined}>
+            <span class="keystone" aria-hidden="true"></span>
+            <strong>{i.what}</strong> <span>{i.who}</span>
+          </li>
+        )),
+      )}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .ticker {
+    display: flex;
+    align-items: stretch;
+    background: var(--mx-limestone);
+    border-bottom: 1px solid var(--color-line);
+    overflow: hidden;
+  }
+  .ticker__label {
+    flex: none;
+    display: flex;
+    align-items: center;
+    padding: 0 1.25rem 0 var(--gutter);
+    background: var(--mx-lapis);
+    color: var(--mx-limestone);
+    font-size: 0.8125rem;
+    font-weight: var(--mx-weight-head);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 1;
+  }
+  .ticker__label::after {
+    content: '';
+    position: absolute;
+    right: -1.25rem;
+    top: 0;
+    bottom: 0;
+    width: 1.25rem;
+    background: linear-gradient(90deg, var(--mx-limestone), transparent);
+  }
+  .ticker__viewport {
+    overflow: hidden;
+    flex: 1;
+  }
+  .ticker__track {
+    display: flex;
+    width: max-content;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    animation: ticker 60s linear infinite;
+  }
+  .ticker:hover .ticker__track,
+  .ticker:focus-within .ticker__track {
+    animation-play-state: paused;
+  }
+  .ticker li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 1.1rem 2.25rem 1.1rem 0;
+    white-space: nowrap;
+    font-size: 1rem;
+  }
+  .ticker strong {
+    color: var(--mx-lapis);
+    font-weight: var(--mx-weight-head);
+  }
+  .ticker li span:last-child {
+    color: var(--color-text-muted);
+  }
+  .ticker .keystone {
+    font-size: 0.9rem;
+  }
+  @keyframes ticker {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ticker__viewport {
+      overflow-x: auto;
+    }
+    .ticker__track {
+      animation: none;
+    }
+  }
+  @media (max-width: 36rem) {
+    .ticker__label {
+      font-size: 0.6875rem;
+      padding-right: 0.9rem;
+    }
+    .ticker li {
+      font-size: 0.9375rem;
+    }
+  }
+</style>
