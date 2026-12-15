@@ -23,7 +23,7 @@ export const site = {
   // Set to the public path of the rebranded capability statement PDF (in /public) to show download buttons.
   capabilityPdf: '' as string,
   // Web3Forms access key (free, from web3forms.com). Forms post to hello@ once this is set.
-  web3formsKey: 'YOUR_WEB3FORMS_ACCESS_KEY',
+  web3formsKey: 'b7ed8ba3-c5c2-4414-b7d3-16a54fec0172',
 };
 
 export const nav = [
