@@ -1,0 +1,173 @@
+---
+import Logo from './Logo.astro';
+import { nav } from '../data/site';
+interface Props {
+  tone?: 'inverse' | 'light';
+}
+const { tone = 'light' } = Astro.props;
+const path = Astro.url.pathname;
+---
+<header class:list={['site-header', `site-header--${tone}`]}>
+  <div class="container site-header__inner">
+    <a href="/" class="site-header__logo" aria-label="Maximus home">
+      {tone === 'inverse' ? (
+        <Logo variant="reversed" width={148} />
+      ) : (
+        <>
+          <Logo variant="primary" width={148} class="logo-light" />
+          <Logo variant="reversed" width={148} class="logo-open" />
+        </>
+      )}
+    </a>
+    <nav aria-label="Main" class="site-nav" id="site-nav">
+      <ul>
+        {nav.map((item) => (
+          <li>
+            <a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+      <a href="/build-an-rfq/" class="btn btn--primary site-nav__cta">Build an RFQ</a>
+    </nav>
+    <button class="site-header__toggle" aria-controls="site-nav" aria-expanded="false">
+      <span class="visually-hidden">Menu</span>
+      <span class="bar"></span><span class="bar"></span>
+    </button>
+  </div>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.site-header__toggle');
+  const header = document.querySelector('.site-header');
+  btn?.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    header?.classList.toggle('is-open', !open);
+    document.body.style.overflow = open ? '' : 'hidden';
+  });
+</script>
+
+<style>
+  .site-header {
+    position: relative;
+    z-index: 50;
+  }
+  .site-header--inverse {
+    background: var(--color-inverse-bg);
+    color: var(--color-inverse-text);
+  }
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    min-height: 5.5rem;
+  }
+  .site-header__logo {
+    display: block;
+    flex: none;
+  }
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+  .site-nav ul {
+    display: flex;
+    gap: 1.75rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .site-nav ul a {
+    color: inherit;
+    text-decoration: none;
+    font-weight: var(--mx-weight-ui);
+    font-size: 0.9875rem;
+    padding-block: 0.5rem;
+    border-bottom: 2px solid transparent;
+  }
+  .site-nav ul a:hover,
+  .site-nav ul a[aria-current='page'] {
+    border-bottom-color: var(--mx-terracotta);
+  }
+  .site-nav__cta {
+    min-height: 2.875rem;
+    padding: 0.6rem 1.4rem;
+  }
+  .site-header__toggle {
+    display: none;
+    width: 3rem;
+    height: 3rem;
+    border: 0;
+    border-radius: var(--mx-radius-pill);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .bar {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: currentColor;
+    transition: transform 0.2s ease;
+  }
+  .site-header--light {
+    color: var(--mx-lapis);
+  }
+  .site-header__logo :global(.logo-open) {
+    display: none;
+  }
+
+  @media (max-width: 64rem) {
+    .site-header__toggle {
+      display: inline-flex;
+    }
+    .site-nav {
+      display: none;
+      position: fixed;
+      inset: 5.5rem 0 0;
+      background: var(--mx-lapis);
+      color: var(--mx-limestone);
+      flex-direction: column;
+      align-items: stretch;
+      padding: 2rem var(--gutter);
+      gap: 2rem;
+      overflow-y: auto;
+    }
+    .is-open .site-nav {
+      display: flex;
+    }
+    .is-open.site-header--light {
+      background: var(--mx-lapis);
+      color: var(--mx-limestone);
+    }
+    .is-open .site-header__logo :global(.logo-light) {
+      display: none;
+    }
+    .is-open .site-header__logo :global(.logo-open) {
+      display: block;
+    }
+    .site-nav ul {
+      flex-direction: column;
+      gap: 0;
+    }
+    .site-nav ul a {
+      display: block;
+      font-size: 1.5rem;
+      font-weight: var(--mx-weight-head);
+      padding: 0.9rem 0;
+      border-bottom: 1px solid var(--color-inverse-line);
+    }
+    .is-open .bar:first-of-type {
+      transform: translateY(4px) rotate(45deg);
+    }
+    .is-open .bar:last-of-type {
+      transform: translateY(-4px) rotate(-45deg);
+    }
+  }
+</style>

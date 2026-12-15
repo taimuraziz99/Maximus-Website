@@ -1,0 +1,127 @@
+---
+// "Recently delivered": anonymised real orders, deliberately undated.
+// Only add entries that are real and that the client would recognise as theirs.
+const items = [
+  { what: '410,497 textbooks', who: 'printed and bound, a Punjab education group' },
+  { what: '155,000 branded tote bags', who: 'to 11 cities, a national college network' },
+  { what: '10,000 winter jackets', who: 'for flood-hit families, a Lahore foundation' },
+  { what: '650,000 exam answer sheets', who: 'serial-numbered, a Lahore university' },
+  { what: '105,000 bilingual exam e-sheets', who: 'a school network' },
+  { what: '20,000 branded mugs', who: 'in printed gift boxes, a college group' },
+  { what: '75 smart TVs', who: 'supplied, wall-mounted and installed, an ed-tech academy' },
+  { what: '8,000 branded wall clocks', who: 'boxed, a college group' },
+  { what: '150 family tents', who: 'for a Balochistan flood relief drive' },
+  { what: '4,000 welcome kits and 18,000 prospectuses', who: 'a Lahore university' },
+  { what: '4,000 branded power banks, earbuds and bottles', who: 'for store openings, a fashion retailer' },
+  { what: '15,000 branded tissue boxes', who: 'a college group' },
+  { what: '800 branded guest gifts', who: 'an international hotel' },
+  { what: '100 Ramadan gift boxes', who: 'prayer mats, attar and Ajwa dates, a climate-tech company' },
+  { what: '200 varsity jackets and welcome kits', who: 'a Lahore college' },
+  { what: 'A full inter-college games kit', who: '135 shields, 490 ID cards, 520 certificates' },
+  { what: '100+ grocery, cleaning and stationery lines', who: 'every month, a Lahore head office' },
+];
+---
+<section class="ticker" aria-label="Recently delivered">
+  <span class="ticker__label">Recently delivered</span>
+  <div class="ticker__viewport">
+    <ul class="ticker__track">
+      {[0, 1].map((copy) =>
+        items.map((i) => (
+          <li aria-hidden={copy === 1 ? 'true' : undefined}>
+            <span class="keystone" aria-hidden="true"></span>
+            <strong>{i.what}</strong> <span>{i.who}</span>
+          </li>
+        )),
+      )}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .ticker {
+    display: flex;
+    align-items: stretch;
+    background: var(--mx-limestone);
+    border-bottom: 1px solid var(--color-line);
+    overflow: hidden;
+  }
+  .ticker__label {
+    flex: none;
+    display: flex;
+    align-items: center;
+    padding: 0 1.25rem 0 var(--gutter);
+    background: var(--mx-lapis);
+    color: var(--mx-limestone);
+    font-size: 0.8125rem;
+    font-weight: var(--mx-weight-head);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 1;
+  }
+  .ticker__label::after {
+    content: '';
+    position: absolute;
+    right: -1.25rem;
+    top: 0;
+    bottom: 0;
+    width: 1.25rem;
+    background: linear-gradient(90deg, var(--mx-limestone), transparent);
+  }
+  .ticker__viewport {
+    overflow: hidden;
+    flex: 1;
+  }
+  .ticker__track {
+    display: flex;
+    width: max-content;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    animation: ticker 60s linear infinite;
+  }
+  .ticker:hover .ticker__track,
+  .ticker:focus-within .ticker__track {
+    animation-play-state: paused;
+  }
+  .ticker li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 1.1rem 2.25rem 1.1rem 0;
+    white-space: nowrap;
+    font-size: 1rem;
+  }
+  .ticker strong {
+    color: var(--mx-lapis);
+    font-weight: var(--mx-weight-head);
+  }
+  .ticker li span:last-child {
+    color: var(--color-text-muted);
+  }
+  .ticker .keystone {
+    font-size: 0.9rem;
+  }
+  @keyframes ticker {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ticker__viewport {
+      overflow-x: auto;
+    }
+    .ticker__track {
+      animation: none;
+    }
+  }
+  @media (max-width: 36rem) {
+    .ticker__label {
+      font-size: 0.6875rem;
+      padding-right: 0.9rem;
+    }
+    .ticker li {
+      font-size: 0.9375rem;
+    }
+  }
+</style>

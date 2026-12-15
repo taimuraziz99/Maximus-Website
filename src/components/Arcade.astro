@@ -1,0 +1,27 @@
+---
+// A row of true arches, the brand's graphic system. One may carry the keystone.
+interface Props {
+  count?: number;
+  color?: string;
+  keystoneAt?: number | null;
+  class?: string;
+  label?: string;
+}
+const { count = 6, color = 'var(--mx-arch-shade)', keystoneAt = null, class: cls, label } = Astro.props;
+const w = 100;
+const gap = 14;
+const h = 170;
+const r = w / 2;
+const total = count * w + (count - 1) * gap;
+const top = keystoneAt !== null ? 34 : 4;
+const arches = Array.from({ length: count }, (_, i) => i * (w + gap));
+const ksX = keystoneAt !== null ? keystoneAt * (w + gap) + r : 0;
+---
+<svg class={cls} viewBox={`0 0 ${total} ${h + top}`} preserveAspectRatio="xMidYMax meet" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}>
+  {arches.map((x) => (
+    <path d={`M${x} ${h + top} V${top + r} A${r} ${r} 0 0 1 ${x + w} ${top + r} V${h + top} Z`} fill={color} />
+  ))}
+  {keystoneAt !== null && (
+    <path d={`M${ksX - 15} 0 H${ksX + 15} L${ksX + 10} 24 H${ksX - 10} Z`} fill="var(--mx-terracotta)" />
+  )}
+</svg>

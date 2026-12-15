@@ -1,0 +1,165 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ArchFrame from '../components/ArchFrame.astro';
+import ClientLogos from '../components/ClientLogos.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site, stats } from '../data/site';
+---
+<Base title="About" description="Maximus was founded in Lahore in 2021 to replace the long list of vendors institutions manage with one accountable partner." headerTone="inverse">
+  <PageHero eyebrow="About Maximus" title="Founder-led. Network-scaled." lede="Lean by design. Scaled by network." />
+
+  <section class="section">
+    <div class="container story">
+      <div>
+        <h2>Why we exist</h2>
+        <p class="lede">Maximus was founded in Lahore in {site.founded} to fix a simple problem: large institutions waste time and money managing too many small vendors.</p>
+        <p>We built one door for all of it. Since then we have delivered 100+ orders for colleges, universities, foundations and corporates, from 410,497 textbooks in a single order to 155,000 branded bags across 11 cities.</p>
+        <p class="story__pull">The person you meet on the first call is the person accountable on day 100. No layers, no handoffs, no account managers reading from briefs.</p>
+        <p class="story__sig">Taimur Aziz, Founder and CEO</p>
+      </div>
+      <ArchFrame tone="lapis" class="story__visual" />
+    </div>
+  </section>
+
+  <section class="section section--inverse">
+    <div class="container">
+      <dl class="about-stats">
+        {stats.map((s) => (
+          <div>
+            <dt>{s.label}</dt>
+            <dd>{s.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Operating capacity</span>
+        <h2>How a lean team delivers at scale.</h2>
+      </div>
+      <div class="layout-grid grid--2">
+        <div class="card"><h3>Leadership</h3><p class="muted">Direct founder engagement on every account. Decisions get made on the call, not escalated.</p></div>
+        <div class="card"><h3>Operations</h3><p class="muted">An in-house delivery and logistics team handles pickup, consolidation, warehousing and last-mile delivery across Punjab.</p></div>
+        <div class="card"><h3>Supplier network</h3><p class="muted">50+ pre-qualified suppliers and manufacturers across all twelve categories, with pre-negotiated rate cards and proven track records.</p></div>
+        <div class="card"><h3>Quality control</h3><p class="muted">Dedicated QC on every order, regardless of size. We reject what does not meet spec before it reaches you.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="container coverage">
+      <div>
+        <span class="eyebrow">Coverage</span>
+        <h2>Lahore-based. Pakistan-wide.</h2>
+      </div>
+      <ul class="tiers">
+        <li><strong>Primary</strong><span>Lahore and Punjab, full coverage with our in-house team.</span></li>
+        <li><strong>Secondary</strong><span>Karachi, Islamabad, Faisalabad and Multan, through partner logistics.</span></li>
+        <li><strong>Nationwide</strong><span>Anywhere in Pakistan on a project basis.</span></li>
+        <li><strong>Compliance</strong><span>FBR Active Filer. Fully documented and audit-ready.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <ClientLogos />
+  <CtaBand />
+</Base>
+
+<style>
+  .story {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: center;
+  }
+  .story > div > p:not(.lede) {
+    max-width: 40rem;
+  }
+  .story__pull {
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
+    font-weight: var(--mx-weight-head);
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+    color: var(--mx-lapis);
+    border-left: 4px solid var(--mx-terracotta);
+    padding-left: 1.25rem;
+    margin-top: 2rem;
+  }
+  .story__sig {
+    font-weight: var(--mx-weight-ui);
+    color: var(--color-text-muted);
+  }
+  .story :global(.story__visual) {
+    max-width: 22rem;
+    width: 100%;
+    justify-self: end;
+  }
+  .about-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin: 0;
+  }
+  .about-stats div {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .about-stats dd {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: var(--mx-weight-head);
+    letter-spacing: var(--mx-tracking-head);
+  }
+  .about-stats dt {
+    color: var(--color-inverse-muted);
+  }
+  .muted {
+    color: var(--color-text-muted);
+    margin: 0;
+  }
+  .coverage {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: clamp(2rem, 6vw, 6rem);
+  }
+  .tiers {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--color-line);
+  }
+  .tiers li {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    gap: 1rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .tiers strong {
+    color: var(--mx-lapis);
+    font-weight: var(--mx-weight-head);
+  }
+  .tiers span {
+    color: var(--color-text-muted);
+  }
+  @media (max-width: 48rem) {
+    .story,
+    .coverage {
+      grid-template-columns: 1fr;
+    }
+    .story :global(.story__visual) {
+      display: none;
+    }
+    .about-stats {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .tiers li {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+    }
+  }
+</style>

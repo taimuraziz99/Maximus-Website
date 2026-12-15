@@ -1,0 +1,118 @@
+---
+import Logo from './Logo.astro';
+import Arcade from './Arcade.astro';
+import { site, nav } from '../data/site';
+import { pageCategories } from '../data/categories';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <Logo variant="reversed" width={170} />
+        <p>Single-window procurement for Pakistan's institutions. One vendor, one PO, one point of contact.</p>
+        <a href="/build-an-rfq/" class="btn btn--primary">Build an RFQ</a>
+      </div>
+      <div>
+        <h2 class="site-footer__h">Company</h2>
+        <ul>
+          {nav.map((i) => <li><a href={i.href}>{i.label}</a></li>)}
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer__h">Capabilities</h2>
+        <ul>
+          {pageCategories.map((c) => <li><a href={`/capabilities/${c.slug}/`}>{c.name}</a></li>)}
+          <li><a href="/capabilities/">All twelve categories</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer__h">Talk to us</h2>
+        <ul>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><a href={site.phoneHref}>{site.phoneDisplay}</a></li>
+          <li><a href={site.whatsappHref} rel="noopener">WhatsApp</a></li>
+          <li>{site.address.street}, {site.address.city}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-footer__base">
+      <p>&copy; {year} Maximus. FBR Active Filer.</p>
+      <a href="/privacy/">Privacy</a>
+    </div>
+  </div>
+  <Arcade count={12} class="site-footer__arcade" />
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--mx-lapis);
+    color: var(--mx-limestone);
+    padding-top: clamp(3.5rem, 7vw, 6rem);
+    overflow: hidden;
+  }
+  .site-footer__grid {
+    display: grid;
+    gap: 2.5rem;
+    grid-template-columns: 1.4fr 1fr 1.4fr 1.2fr;
+  }
+  .site-footer__brand p {
+    color: var(--color-inverse-muted);
+    max-width: 22rem;
+    margin: 1.25rem 0 1.5rem;
+  }
+  .site-footer__h {
+    font-size: 0.8125rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mx-sky);
+    margin-bottom: 1rem;
+  }
+  .site-footer ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.6rem;
+    font-size: 0.9875rem;
+  }
+  .site-footer ul a,
+  .site-footer__base a {
+    color: var(--mx-limestone);
+    text-decoration: none;
+  }
+  .site-footer ul a:hover,
+  .site-footer__base a:hover {
+    text-decoration: underline;
+  }
+  .site-footer__base {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-inverse-line);
+    font-size: 0.875rem;
+    color: var(--color-inverse-muted);
+  }
+  .site-footer__base p {
+    margin: 0;
+  }
+  .site-footer :global(.site-footer__arcade) {
+    width: 100%;
+    height: auto;
+    margin-top: 3rem;
+    margin-bottom: -2px;
+  }
+  @media (max-width: 64rem) {
+    .site-footer__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 36rem) {
+    .site-footer__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

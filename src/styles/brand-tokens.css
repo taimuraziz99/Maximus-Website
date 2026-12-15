@@ -1,0 +1,72 @@
+/* Maximus brand tokens, version 1.0 (December 2026) */
+/* Fonts: Manrope, self-hosted via @fontsource (see global.css). Weights: 500 body, 600 UI, 800 headlines. */
+
+:root {
+  /* Core palette */
+  --mx-lapis: #1E3A8F;       /* primary: backgrounds, logo, headlines */
+  --mx-limestone: #EFE7D8;   /* main light ground, replaces white */
+  --mx-terracotta: #C4552F;  /* keystone, buttons, big moments (text 24px+ only) */
+  --mx-brick: #A74828;       /* text-safe terracotta: small text, links */
+  --mx-basalt: #1C1E22;      /* body text, dark grounds */
+  --mx-sky: #A9BDEB;         /* support only: charts, tags, quiet panels */
+
+  /* Tints */
+  --mx-lapis-80: #4B61A5;
+  --mx-lapis-60: #7889BC;
+  --mx-lapis-40: #A5B0D2;
+  --mx-lapis-20: #D2D8E9;
+  --mx-terracotta-60: #DC9982;
+  --mx-terracotta-20: #F3DDD5;
+  --mx-arch-shade: #2A4BA8;  /* arcade pattern on lapis */
+
+  /* Type */
+  --mx-font: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mx-weight-body: 500;
+  --mx-weight-ui: 600;
+  --mx-weight-head: 800;
+  --mx-tracking-head: -0.025em;
+
+  /* Shape */
+  --mx-radius-pill: 999px;   /* buttons */
+  --mx-radius-card: 0;       /* cards and panels are square; arches are the only curves */
+}
+
+/* Contrast rules (WCAG 2.1)
+   Limestone on Lapis 8.3:1  all sizes
+   Basalt on Limestone 13.6:1 all sizes
+   Brick on Limestone 4.8:1   small text OK
+   Limestone on Terracotta 3.7:1  24px+ headlines and buttons only
+   Terracotta on Lapis 2.3:1  shapes only, never text */
+
+/* Arch crop for photos: width W gives a radius of W/2 at the top */
+.mx-arch { border-radius: 9999px 9999px 0 0 / 50% 50% 0 0; overflow: hidden; }
+
+/* ------------------------------------------------------------------
+   Semantic layer. Components only use these names, never raw brand
+   values, so a future refresh means editing the brand values above.
+   ------------------------------------------------------------------ */
+:root {
+  --color-bg: var(--mx-limestone);
+  --color-surface: #F6F1E7;          /* cards on limestone, a lift of limestone */
+  --color-text: var(--mx-basalt);
+  --color-text-muted: #4A4D55;       /* muted body text, 6.9:1 on limestone */
+  --color-heading: var(--mx-lapis);
+  --color-link: var(--mx-brick);
+  --color-accent: var(--mx-terracotta);
+  --color-line: #D9CFBD;
+
+  --color-inverse-bg: var(--mx-lapis);
+  --color-inverse-text: var(--mx-limestone);
+  --color-inverse-muted: var(--mx-lapis-20);
+  --color-inverse-line: var(--mx-lapis-80);
+
+  --color-dark-bg: var(--mx-basalt);
+
+  --btn-primary-bg: var(--mx-terracotta);
+  --btn-primary-text: var(--mx-limestone);
+  --btn-primary-hover: var(--mx-brick);
+
+  --space-section: clamp(4rem, 9vw, 8rem);
+  --container: 75rem;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+}

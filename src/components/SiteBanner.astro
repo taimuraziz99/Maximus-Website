@@ -1,0 +1,95 @@
+---
+// Top announcement bar promoting the health check. Dismissible; the choice is remembered on this device.
+const path = Astro.url.pathname;
+const show = !path.startsWith('/health-check');
+---
+{show && (
+  <div class="site-banner" id="site-banner" role="region" aria-label="Announcement">
+    <script is:inline>
+      try { if (localStorage.getItem('mx-banner-hc') === '1') document.getElementById('site-banner').hidden = true; } catch (e) {}
+    </script>
+    <div class="container site-banner__inner">
+      <span class="site-banner__key" aria-hidden="true"></span>
+      <p>
+        <span class="site-banner__new">New</span>
+        How fragmented is your purchasing? <a href="/health-check/">Take the 2-minute health check <span aria-hidden="true">&rarr;</span></a>
+      </p>
+      <button type="button" class="site-banner__close" aria-label="Dismiss announcement">&times;</button>
+    </div>
+    <script is:inline>
+      (function () {
+        var b = document.getElementById('site-banner');
+        b.querySelector('.site-banner__close').addEventListener('click', function () {
+          b.hidden = true;
+          try { localStorage.setItem('mx-banner-hc', '1'); } catch (e) {}
+        });
+      })();
+    </script>
+  </div>
+)}
+
+<style>
+  .site-banner {
+    background: var(--mx-basalt);
+    color: var(--mx-limestone);
+    font-size: 0.9375rem;
+  }
+  .site-banner[hidden] {
+    display: none;
+  }
+  .site-banner__inner {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    padding-block: 0.5rem;
+  }
+  .site-banner__key {
+    flex: none;
+    width: 1rem;
+    height: 0.7rem;
+    background: var(--mx-terracotta);
+    clip-path: polygon(0 0, 100% 0, 82% 100%, 18% 100%);
+  }
+  .site-banner p {
+    margin: 0;
+    flex: 1;
+  }
+  .site-banner__new {
+    display: inline-block;
+    margin-right: 0.5rem;
+    padding: 0.05rem 0.55rem;
+    border-radius: 999px;
+    background: var(--mx-limestone);
+    color: var(--mx-basalt);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .site-banner a {
+    color: var(--mx-limestone);
+    font-weight: 800;
+    text-underline-offset: 3px;
+  }
+  .site-banner__close {
+    flex: none;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--mx-limestone);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .site-banner__close:hover {
+    background: rgba(239, 231, 216, 0.12);
+  }
+  @media print {
+    .site-banner {
+      display: none;
+    }
+  }
+</style>

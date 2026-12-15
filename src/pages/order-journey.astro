@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { OrderJourney, type Stage } from '../components/ui/order-journey';
+import { site } from '../data/site';
+
+const stages: Stage[] = [
+  {
+    n: '01',
+    title: 'Your request lands with a person, not a portal.',
+    time: 'Day 1',
+    body: 'Send a rough list, a spec sheet or a BOQ through the RFQ builder, WhatsApp or email. The founder reads it, and if anything is unclear you get a call, not a ticket number.',
+    points: ['Every category on one request', 'Rough lists are fine; we help shape the spec', `Quotation within ${site.rfqTurnaround}`],
+  },
+  {
+    n: '02',
+    title: 'We turn the brief into a spec and a sample.',
+    time: 'Week 1',
+    body: 'We pick the right suppliers from a network of 50+ pre-qualified makers, then develop concepts and physical samples for each item so you can hold what you are buying before you commit.',
+    points: ['Supplier matched per item, not per order', 'Material, size and branding confirmed', 'Physical samples for every SKU'],
+  },
+  {
+    n: '03',
+    title: 'Nothing is produced until you sign off.',
+    time: 'Approval',
+    body: 'You review samples and the final spec with your team. Changes happen here, where they are cheap, not after thousands of units are made.',
+    points: ['Review cycles until it is right', 'Spec locked in writing', 'Delivery dates and locations agreed'],
+  },
+  {
+    n: '04',
+    title: 'Production runs in parallel, managed as one program.',
+    time: 'Production',
+    body: 'Large or multi-item orders are split across several presses and makers at once, so twelve SKUs or half a million books converge on the same delivery date. Large orders are self-financed, so no advance is needed from you.',
+    points: ['Multi-supplier coordination', 'Progress tracked against your deadline', 'No advance required on large orders'],
+  },
+  {
+    n: '05',
+    title: 'Every order is checked before it reaches you.',
+    time: 'Quality control',
+    body: 'Dedicated QC on every order, whatever its size. Paper grade, stitching, colour, branding and finish are checked against the approved sample. What does not meet spec is rejected at our end, not yours.',
+    points: ['Checked against the approved sample', 'Consistency across every unit', 'Rejects never reach your site'],
+  },
+  {
+    n: '06',
+    title: 'Consolidated, then delivered to every location.',
+    time: 'Delivery',
+    body: 'Our in-house team handles pickup, consolidation, warehousing and last-mile delivery across Punjab, with partner logistics for Karachi, Islamabad and beyond. One delivery schedule, with records per site.',
+    points: ['One consolidated delivery plan', 'Per-location delivery documentation', 'Lahore and Punjab in-house, nationwide by project'],
+  },
+  {
+    n: '07',
+    title: 'One invoice, full paperwork, and a quarterly review.',
+    time: 'After delivery',
+    body: 'You get one invoice and audit-ready tax documentation from an FBR Active Filer. For ongoing clients, a quarterly review shows where your spend went, where unit costs moved and the savings we documented.',
+    points: ['One invoice across categories', 'FBR-compliant documentation', 'Measurable savings, documented quarterly'],
+  },
+];
+---
+<Base title="How an order moves" description="Follow a Maximus order from request to delivery: spec and sampling, approval, multi-supplier production, quality control, consolidated delivery and one invoice." headerTone="inverse">
+  <PageHero eyebrow="Order journey" title="How an order moves through one door." lede="Seven stages, one point of contact the whole way. Scroll to follow an order from the first message to the quarterly review." />
+  <section class="section">
+    <div class="container">
+      <OrderJourney stages={stages} client:visible />
+    </div>
+  </section>
+  <CtaBand title="Start an order of your own." />
+</Base>

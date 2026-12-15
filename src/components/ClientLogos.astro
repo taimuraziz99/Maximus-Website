@@ -1,0 +1,70 @@
+---
+import { clients } from '../data/site';
+interface Props {
+  title?: string;
+}
+const { title = 'Trusted by institutions that do not take vendor selection lightly.' } = Astro.props;
+---
+<section class="clients section" aria-labelledby="clients-title">
+  <div class="container">
+    <h2 id="clients-title" class="clients__title">{title}</h2>
+    <ul class="clients__grid">
+      {clients.map((c) => (
+        <li>
+          <img src={c.logo} alt={c.name} loading="lazy" decoding="async" />
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .clients {
+    padding-block: clamp(3rem, 6vw, 5rem);
+  }
+  .clients__title {
+    font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
+    letter-spacing: -0.01em;
+    color: var(--color-text-muted);
+    font-weight: var(--mx-weight-ui);
+    max-width: 34rem;
+    margin-bottom: 2rem;
+  }
+  .clients__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--color-line);
+    border-left: 1px solid var(--color-line);
+  }
+  .clients__grid li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    border-right: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--color-line);
+    min-height: 8rem;
+  }
+  .clients__grid img {
+    max-height: 4.25rem;
+    max-width: 100%;
+    width: auto;
+    object-fit: contain;
+    filter: grayscale(1);
+    mix-blend-mode: multiply;
+    opacity: 0.8;
+    transition: filter 0.2s ease, opacity 0.2s ease;
+  }
+  .clients__grid li:hover img {
+    filter: none;
+    opacity: 1;
+  }
+  @media (max-width: 48rem) {
+    .clients__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

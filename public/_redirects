@@ -1,0 +1,22 @@
+# Old WordPress URLs to the new site (301 permanent)
+/index.php/corporate/            /                 301
+/index.php/corporate             /                 301
+/corporate/                      /                 301
+/index.php/about-us/             /about/           301
+/index.php/about-us              /about/           301
+/corporate/about-us/             /about/           301
+/index.php/our-products/         /capabilities/    301
+/index.php/our-products          /capabilities/    301
+/index.php/contact/              /contact/         301
+/index.php/contact               /contact/         301
+/corporate/contact/              /contact/         301
+/corporate/blog/                 /customer-stories/    301
+/index.php/author/*              /                 301
+/wp-admin/*                      /                 301
+/wp-login.php                    /                 301
+/index.php/*                     /                 301
+/index.php                       /                 301
+/request-a-quote/                /build-an-rfq/    301
+/request-a-quote                 /build-an-rfq/    301
+/case-studies/*                  /customer-stories/:splat    301
+/case-studies                    /customer-stories/    301
