@@ -21,7 +21,7 @@ export const site = {
   founded: '2021',
   rfqTurnaround: '1 to 3 working days',
   // Set to the public path of the rebranded capability statement PDF (in /public) to show download buttons.
-  capabilityPdf: '' as string,
+  capabilityPdf: '/downloads/Maximus-Capability-Statement-2026.pdf' as string,
   // Web3Forms access key (free, from web3forms.com). Forms post to hello@ once this is set.
   // Microsoft Clarity project ID (clarity.microsoft.com > Settings > Overview). Empty = Clarity off.
   clarityId: 'ztfaoqf09m',
