@@ -296,7 +296,7 @@ export function RfqBuilder({ categories, accessKey, redirect, turnaround }: { ca
     <div id="rfq-top" className="grid scroll-mt-24 gap-10 lg:grid-cols-[1.6fr_1fr] lg:gap-14">
       <div>
         {/* Honeypot for bots: humans never see or tick this. */}
-        <input ref={honeypot} type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
+        <input ref={honeypot} type="checkbox" name="botcheck" tabIndex={-1} className="hidden" aria-hidden="true" />
 
         {/* Step rail */}
         <ol className="m-0 mb-4 sm:mb-6 grid list-none grid-cols-4 gap-2 p-0" aria-label="Steps">

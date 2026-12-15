@@ -75,7 +75,10 @@ export function HealthCheck({ accessKey, variant = 'band' }: { accessKey: string
     window.setTimeout(
       () => {
         setS((p) => (qi === questions.length - 1 ? { ...p, answers, stage: 'result' } : { ...p, answers, q: qi + 1 }));
-        if (qi === questions.length - 1) top();
+        if (qi === questions.length - 1) {
+          top();
+          (window as any).clarity?.('event', 'health_check_completed');
+        }
       },
       reduce ? 0 : 220,
     );
@@ -133,6 +136,7 @@ export function HealthCheck({ accessKey, variant = 'band' }: { accessKey: string
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok || json.success === false) throw new Error('send');
+      (window as any).clarity?.('event', 'health_check_breakdown_sent');
     } catch {
       setSendNote('Your breakdown is below, but our copy did not send. Use Save as PDF to keep it, or email hello@maximuspk.com.');
     }
@@ -334,7 +338,7 @@ export function HealthCheck({ accessKey, variant = 'band' }: { accessKey: string
                   noValidate
                   className="relative z-10 -mt-20 max-w-2xl border border-[color:var(--color-line)] bg-limestone p-5 shadow-[0_18px_40px_rgba(28,30,34,0.14)] md:p-7"
                 >
-                  <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" checked={form.botcheck} onChange={(e) => setForm({ ...form, botcheck: e.target.checked })} />
+                  <input type="checkbox" name="botcheck" tabIndex={-1} className="hidden" aria-hidden="true" checked={form.botcheck} onChange={(e) => setForm({ ...form, botcheck: e.target.checked })} />
                   <span className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.14em] text-brick">
                     <Lock className="h-4 w-4" aria-hidden="true" /> Full breakdown
                   </span>

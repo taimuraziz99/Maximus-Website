@@ -23,7 +23,7 @@ const items = [
 ---
 <section class="ticker" aria-label="Recently delivered">
   <span class="ticker__label">Recently delivered</span>
-  <div class="ticker__viewport">
+  <div class="ticker__viewport" tabindex="0" role="region" aria-label="Recently delivered orders, scrolling. Focus to pause.">
     <ul class="ticker__track">
       {[0, 1].map((copy) =>
         items.map((i) => (
@@ -72,6 +72,10 @@ const items = [
     overflow: hidden;
     flex: 1;
   }
+  .ticker__viewport:focus-visible {
+    outline: 2px solid var(--mx-lapis);
+    outline-offset: -2px;
+  }
   .ticker__track {
     display: flex;
     width: max-content;
@@ -117,7 +121,7 @@ const items = [
   }
   @media (max-width: 36rem) {
     .ticker__label {
-      font-size: 0.6875rem;
+      font-size: 0.75rem;
       padding-right: 0.9rem;
     }
     .ticker li {

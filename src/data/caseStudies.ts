@@ -57,7 +57,7 @@ export const caseStudies: CaseStudy[] = [
     logo: '/logos/ucp.webp',
     logoW: 161,
     logoH: 160,
-    title: 'Corporate collateral program for University of Central Punjab',
+    title: 'Collateral program for University of Central Punjab',
     headline: '12 branded items. 60,000+ units. One delivery date.',
     summary:
       'An annual collateral program run end to end, from R&D and sampling to quality-checked delivery. Three engagements and counting.',
