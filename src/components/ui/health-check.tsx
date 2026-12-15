@@ -115,7 +115,7 @@ export function HealthCheck({ accessKey, variant = 'band' }: { accessKey: string
           institution: form.institution,
           institution_type: form.type,
           yearly_spend: form.spend || 'Not given',
-          whatsapp: form.whatsapp || 'Not given',
+          phone: form.whatsapp || 'Not given',
           score: `${result.health}/100, ${result.band.name}`,
           priority: lead,
           message: [
@@ -378,7 +378,7 @@ export function HealthCheck({ accessKey, variant = 'band' }: { accessKey: string
                       <input type="email" className={field} autoComplete="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
                     </label>
                     <label className="block">
-                      <span className={labelCls}>WhatsApp number</span>
+                      <span className={labelCls}>Phone</span>
                       <input type="tel" className={field} autoComplete="tel" value={form.whatsapp} onChange={(e) => setForm({ ...form, whatsapp: e.target.value })} placeholder="Optional" />
                     </label>
                   </div>

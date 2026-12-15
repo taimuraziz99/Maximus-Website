@@ -17,7 +17,6 @@ const year = new Date().getFullYear();
         <h2 class="site-footer__h">Company</h2>
         <ul>
           {nav.map((i) => <li><a href={i.href}>{i.label}</a></li>)}
-          <li><a href="/contact/">Contact</a></li>
         </ul>
       </div>
       <div>
@@ -31,8 +30,7 @@ const year = new Date().getFullYear();
         <h2 class="site-footer__h">Talk to us</h2>
         <ul>
           <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-          <li><a href={site.phoneHref}>{site.phoneDisplay}</a></li>
-          <li><a href={site.whatsappHref} rel="noopener">WhatsApp</a></li>
+          <li><a href={site.phoneHref} class="nowrap">{site.phoneDisplay}</a></li>
           <li>{site.address.street}, {site.address.city}</li>
         </ul>
       </div>

@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { nav } from '../data/site';
+import { nav, site } from '../data/site';
 interface Props {
   tone?: 'inverse' | 'light';
 }
@@ -28,29 +28,108 @@ const path = Astro.url.pathname;
         ))}
       </ul>
       <a href="/build-an-rfq/" class="btn btn--primary site-nav__cta">Build an RFQ</a>
+      <div class="site-nav__contact">
+        <a href={site.phoneHref} class="nowrap">Call {site.phoneDisplay}</a>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
     </nav>
-    <button class="site-header__toggle" aria-controls="site-nav" aria-expanded="false">
-      <span class="visually-hidden">Menu</span>
-      <span class="bar"></span><span class="bar"></span>
+    <button type="button" class="site-header__toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+      <span class="bar bar--top" aria-hidden="true"></span><span class="bar bar--bottom" aria-hidden="true"></span>
     </button>
   </div>
 </header>
 
 <script>
-  const btn = document.querySelector<HTMLButtonElement>('.site-header__toggle');
-  const header = document.querySelector('.site-header');
-  btn?.addEventListener('click', () => {
-    const open = btn.getAttribute('aria-expanded') === 'true';
-    btn.setAttribute('aria-expanded', String(!open));
-    header?.classList.toggle('is-open', !open);
-    document.body.style.overflow = open ? '' : 'hidden';
+  const header = document.querySelector<HTMLElement>('.site-header')!;
+  const btn = header.querySelector<HTMLButtonElement>('.site-header__toggle')!;
+  const nav = header.querySelector<HTMLElement>('#site-nav')!;
+  const mq = window.matchMedia('(max-width: 75rem)');
+
+  const setOpen = (open: boolean) => {
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    header.classList.toggle('is-open', open);
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    if (open) nav.querySelector<HTMLElement>('a')?.focus();
+  };
+  btn.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
+  nav.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('a')) setOpen(false);
   });
+  document.addEventListener('keydown', (e) => {
+    if (!header.classList.contains('is-open')) return;
+    if (e.key === 'Escape') {
+      setOpen(false);
+      btn.focus();
+    }
+    if (e.key === 'Tab') {
+      // Keep focus inside the open menu: the toggle plus every link in the panel.
+      const items = [btn, ...nav.querySelectorAll<HTMLElement>('a')].filter((el) => el.offsetParent !== null);
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+  mq.addEventListener('change', () => setOpen(false));
+
+  // Hide the header while scrolling down, bring it back on any scroll up.
+  let lastY = window.scrollY;
+  let ticking = false;
+  const onScroll = () => {
+    const y = window.scrollY;
+    // offsetTop moves with a sticky element, so measure the natural top from what sits above it.
+    const prev = document.getElementById('site-banner');
+    const top = prev && prev.offsetParent !== null ? prev.offsetTop + prev.offsetHeight : 0;
+    header.classList.toggle('is-stuck', y > top + 4);
+    if (!header.classList.contains('is-open')) {
+      if (y > lastY && y > top + 160) header.classList.add('is-hidden');
+      else if (y < lastY - 4 || y <= top) header.classList.remove('is-hidden');
+    }
+    lastY = y;
+    ticking = false;
+  };
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(onScroll);
+      }
+    },
+    { passive: true },
+  );
+  header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
 </script>
 
 <style>
   .site-header {
-    position: relative;
+    position: sticky;
+    top: 0;
     z-index: 50;
+    transition:
+      transform 0.28s ease,
+      box-shadow 0.28s ease,
+      background-color 0.28s ease;
+  }
+  .site-header.is-hidden {
+    transform: translateY(-100%);
+  }
+  .site-header--light {
+    background: var(--color-bg);
+  }
+  .site-header.is-stuck {
+    box-shadow: 0 6px 24px rgba(28, 30, 34, 0.12);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .site-header {
+      transition: none;
+    }
   }
   .site-header--inverse {
     background: var(--color-inverse-bg);
@@ -63,18 +142,26 @@ const path = Astro.url.pathname;
     gap: 2rem;
     min-height: 5.5rem;
   }
+  .is-stuck .site-header__inner {
+    min-height: 4.5rem;
+  }
+  .site-nav__contact {
+    display: none;
+  }
   .site-header__logo {
     display: block;
     flex: none;
   }
   .site-nav {
+    white-space: nowrap;
     display: flex;
     align-items: center;
     gap: 2rem;
   }
   .site-nav ul {
+    white-space: nowrap;
     display: flex;
-    gap: 1.75rem;
+    gap: 1.5rem;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -123,9 +210,19 @@ const path = Astro.url.pathname;
     display: none;
   }
 
-  @media (max-width: 64rem) {
+  @media (max-width: 75rem) {
     .site-header__toggle {
       display: inline-flex;
+    }
+    .site-header.is-open {
+      position: fixed;
+      inset: 0 0 auto 0;
+      transform: none;
+      background: var(--mx-lapis);
+      color: var(--mx-limestone);
+    }
+    .is-open .site-header__inner {
+      min-height: 5.5rem;
     }
     .site-nav {
       display: none;
@@ -163,11 +260,25 @@ const path = Astro.url.pathname;
       padding: 0.9rem 0;
       border-bottom: 1px solid var(--color-inverse-line);
     }
-    .is-open .bar:first-of-type {
+    .is-open .bar--top {
       transform: translateY(4px) rotate(45deg);
     }
-    .is-open .bar:last-of-type {
+    .is-open .bar--bottom {
       transform: translateY(-4px) rotate(-45deg);
+    }
+    .site-nav__cta {
+      align-self: flex-start;
+      max-width: 100%;
+    }
+    .site-nav__contact {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding-top: 0.5rem;
+      font-weight: var(--mx-weight-ui);
+    }
+    .site-nav__contact a {
+      color: var(--mx-limestone);
     }
   }
 </style>

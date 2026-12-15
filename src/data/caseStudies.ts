@@ -21,20 +21,20 @@ export const caseStudies: CaseStudy[] = [
       "One of Pakistan's largest private education networks, with 100+ campuses serving hundreds of thousands of students.",
     logo: '/logos/punjab-colleges.webp',
     title: 'Institutional book printing for Punjab Group of Colleges',
-    headline: '212 tonnes of paper. 410,497 textbooks. One order.',
+    headline: '200+ tonnes of paper. 400,000+ textbooks. One order.',
     summary:
-      'Paper was most of the cost, so the job was won or lost on paper buying. Four mills priced, 12,008 reams bought and 93 million pages tracked through printing and binding, self-financed.',
+      'Paper was most of the cost, so the job was won or lost on paper buying. Four mills priced, 12,000+ reams bought and 90 million+ pages tracked through printing and binding, self-financed.',
     category: 'printing-publishing',
     metrics: [
-      { value: '410,497', label: 'books in a single order' },
-      { value: '93M', label: 'pages printed and bound' },
-      { value: '12,008', label: 'reams of paper bought' },
+      { value: '400,000+', label: 'books in a single order' },
+      { value: '90M+', label: 'pages printed and bound' },
+      { value: '12,000+', label: 'reams of paper bought' },
       { value: '4', label: 'paper mills priced against each other' },
     ],
     challenge:
       'Printing, editing and digital typesetting for intermediate textbooks across the FSc and FA curriculum, delivered before term starts. Academic calendars do not move. And with paper making up most of the cost, every rupee saved or lost on paper buying showed up directly in the price per book.',
     delivered: [
-      'Paper priced across four mills, with 12,008 reams bought and tracked',
+      'Paper priced across four mills, with 12,000+ reams bought and tracked',
       'Coordination of multi-press production runs to meet academic-year deadlines',
       'Consistent paper grade, binding quality and finish across every unit',
       'Multi-location distribution across the campus network',
@@ -43,7 +43,7 @@ export const caseStudies: CaseStudy[] = [
       'Self-financed execution, with no advance required from the client',
     ],
     result:
-      '410,497 books and 93 million pages printed, bound and delivered in a single order, self-financed, with the same paper and finish on every copy and no academic-year disruption.',
+      '400,000+ books and 90 million+ pages printed, bound and delivered in a single order, self-financed, with the same paper and finish on every copy and no academic-year disruption.',
   },
   {
     slug: 'university-of-central-punjab',

@@ -8,7 +8,18 @@ import { site } from '../data/site';
     <div class="container">
       <span class="eyebrow">Request received</span>
       <h1>Consider it done.</h1>
-      <p class="lede">Your request is with us. Taimur or the team will get back to you within {site.rfqTurnaround}. If it is urgent, call <a href={site.phoneHref}>{site.phoneDisplay}</a> or <a href={site.whatsappHref} rel="noopener">WhatsApp us</a>.</p>
+      <p class="ty__ref" id="ty-ref" hidden>Your reference: <strong></strong></p>
+      <p class="lede">Your request is with us. Taimur will get back to you within {site.rfqTurnaround}. If it is urgent, call <a href={site.phoneHref} class="nowrap">{site.phoneDisplay}</a>.</p>
+      <script is:inline>
+        (function () {
+          var ref = new URLSearchParams(location.search).get('ref');
+          if (ref && /^MX-[0-9-]{4,12}$/.test(ref)) {
+            var el = document.getElementById('ty-ref');
+            el.querySelector('strong').textContent = ref;
+            el.hidden = false;
+          }
+        })();
+      </script>
       <div class="btn-row">
         <a href="/customer-stories/" class="btn btn--ghost">Read customer stories</a>
         {site.capabilityPdf && <a href={site.capabilityPdf} class="btn btn--ghost" download>Download the capability statement</a>}
@@ -19,6 +30,11 @@ import { site } from '../data/site';
 </Base>
 
 <style>
+  .ty__ref {
+    margin: 0 0 0.5rem;
+    font-size: 1.125rem;
+    color: var(--mx-limestone);
+  }
   .ty {
     padding-bottom: 0;
     overflow: hidden;

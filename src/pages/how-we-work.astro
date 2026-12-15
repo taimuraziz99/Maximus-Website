@@ -2,10 +2,12 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
+import { VendorCollapse } from '../components/ui/vendor-collapse';
+import { BenefitLoops } from '../components/ui/benefit-loops';
 
 const levers = [
   { title: 'Demand forecasting and bulk pre-buying', body: 'For recurring categories (uniforms at the start of the academic year, gifting at Eid, stationery every month) we forecast your annual demand and buy when supplier capacity is high and raw materials are cheapest. The savings show up in your invoices, not in our margin.' },
-  { title: 'Volume aggregation across categories', body: 'Spend spread across 6 to 10 vendors never reaches the volume thresholds for the best pricing tiers. We consolidate it, hit those thresholds and pass the savings back. Bulk economics on small orders.' },
+  { title: 'Volume aggregation across categories', body: 'Spend spread across dozens of small suppliers never reaches the volume thresholds for the best pricing tiers. We consolidate it, hit those thresholds and pass the savings back. Bulk economics on small orders.' },
   { title: 'Specification standardisation', body: 'We help your team cut SKU variety where it adds no value: one uniform spec across departments instead of three, standard notebook sizes, common gift items across regions. Less complexity, more volume per item, lower unit cost.' },
   { title: 'Spend analytics and insights', body: 'Quarterly reports show where your spend goes by category, which unit costs have crept up, where consumption is rising and where consolidation would pay off. Most clients see this analysis for the first time with us.' },
   { title: 'Tail-spend management', body: 'Most procurement effort goes on dozens of small orders that cost a fortune in admin. We absorb that long tail into consolidated invoicing so your team can focus on strategic spend.' },
@@ -22,7 +24,7 @@ const steps = [
 <Base title="How we work" description="The single-window procurement model: one vendor, one PO, one point of contact, plus six ways Maximus actively lowers what you spend." headerTone="inverse">
   <PageHero
     eyebrow="How we work"
-    title="One relationship instead of ten."
+    title="One relationship instead of dozens."
     lede="Maximus consolidates complex, multi-category procurement into a single relationship: one vendor, one PO, one point of contact and one set of tax documentation. You get the buying power of consolidated volume without managing a supplier base."
   />
 
@@ -40,6 +42,27 @@ const steps = [
         <li><strong>One set of paperwork</strong><span>FBR Active Filer, fully documented and audit-ready.</span></li>
         <li><strong>Self-financed execution</strong><span>We fund large orders ourselves. No advance required.</span></li>
       </ul>
+    </div>
+  </section>
+
+  <section class="section section--surface" aria-labelledby="benefits-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">What changes</span>
+        <h2 id="benefits-title">What changes when there is one door.</h2>
+      </div>
+      <BenefitLoops client:visible />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="problem-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Why it matters</span>
+        <h2 id="problem-title">Most of your suppliers handle a sliver of your spend.</h2>
+        <p class="lede">You keep your strategic suppliers. The long tail is the problem: dozens of small, occasional suppliers, and every one of them still needs a PO, an invoice, a tax file and a follow-up. Set your own numbers and watch what one partner does to them.</p>
+      </div>
+      <VendorCollapse client:visible />
     </div>
   </section>
 

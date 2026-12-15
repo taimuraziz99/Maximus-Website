@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'motion/react';
 
 /** Client wall: logos drift in scattered, then settle into a row of arches as you scroll. */
@@ -8,9 +8,9 @@ interface Client {
   logo: string;
 }
 
-function Tile({ c, i, progress, reduce }: { c: Client; i: number; progress: MotionValue<number>; reduce: boolean | null }) {
-  const dx = [-60, 40, -30, 70, -50, 30, -70, 50][i % 8];
-  const dy = [80, -40, 120, -70, 60, -90, 100, -30][i % 8];
+function Tile({ c, i, progress, reduce, k }: { c: Client; i: number; progress: MotionValue<number>; reduce: boolean | null; k: number }) {
+  const dx = [-60, 40, -30, 70, -50, 30, -70, 50][i % 8] * k;
+  const dy = [80, -40, 120, -70, 60, -90, 100, -30][i % 8] * k;
   const rot = [-8, 6, -4, 9, -6, 5, -9, 7][i % 8];
   const x = useTransform(progress, [0, 0.55], [dx, 0]);
   const y = useTransform(progress, [0, 0.55], [dy, 0]);
@@ -36,10 +36,19 @@ export function ClientWall({ clients }: { clients: Client[] }) {
   const ref = useRef<HTMLUListElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'center center'] });
+  // Smaller scatter on phones so tiles never push past the screen edge.
+  const [k, setK] = useState(1);
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 40rem)');
+    const set = () => setK(mq.matches ? 0.25 : 1);
+    set();
+    mq.addEventListener('change', set);
+    return () => mq.removeEventListener('change', set);
+  }, []);
   return (
-    <ul ref={ref} className="m-0 grid grid-cols-2 gap-4 p-0 sm:grid-cols-3 md:grid-cols-5 md:gap-6">
+    <ul ref={ref} className="m-0 grid grid-cols-2 gap-4 p-0 sm:grid-cols-3 md:grid-cols-5 md:gap-6" style={{ overflowX: 'clip', overflowY: 'visible', paddingBlock: '0.5rem' }}>
       {clients.map((c, i) => (
-        <Tile key={c.name} c={c} i={i} progress={scrollYProgress} reduce={reduce} />
+        <Tile key={c.name} c={c} i={i} progress={scrollYProgress} reduce={reduce} k={k} />
       ))}
     </ul>
   );

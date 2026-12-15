@@ -54,7 +54,7 @@ export const categories: Category[] = [
     page: true,
     headline: 'Printing at the scale of a whole campus network.',
     intro:
-      'From 410,000 textbooks in one order to a single run of company profiles, Maximus coordinates the presses, holds the quality line and delivers to every location on time. One brief, one PO, consistent paper, binding and finish on every copy.',
+      'From 400,000+ textbooks in one order to a single run of company profiles, Maximus coordinates the presses, holds the quality line and delivers to every location on time. One brief, one PO, consistent paper, binding and finish on every copy.',
     seoTitle: 'Printing and publishing supplier in Lahore',
     seoDescription:
       'Institutional book printing, marketing collateral, branded stationery and large-format printing for universities, schools and corporates across Pakistan.',
@@ -74,7 +74,7 @@ export const categories: Category[] = [
     ],
     proof: {
       caseStudy: 'punjab-group-of-colleges',
-      line: '410,497 books, 93 million pages, printed and bound for Punjab Group of Colleges in a single order.',
+      line: '400,000+ books, 90 million+ pages, printed and bound for Punjab Group of Colleges in a single order.',
     },
     faqs: [
       {

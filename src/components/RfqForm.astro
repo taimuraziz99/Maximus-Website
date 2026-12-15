@@ -39,7 +39,7 @@ const redirect = new URL('/thank-you/', site.url).href;
       </div>
     )}
     <div class="field">
-      <label for={`phone-${variant}`}>Phone or WhatsApp <span aria-hidden="true">*</span></label>
+      <label for={`phone-${variant}`}>Phone <span aria-hidden="true">*</span></label>
       <input id={`phone-${variant}`} name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="03xx xxxxxxx" required />
     </div>
     {full && (
@@ -120,6 +120,9 @@ const redirect = new URL('/thank-you/', site.url).href;
 
 <script>
   document.querySelectorAll<HTMLFormElement>('form[data-rfq]').forEach((form) => {
+    // Send people back to the thank-you page on whichever host they are on (preview or live).
+    const redirect = form.querySelector<HTMLInputElement>('input[name="redirect"]');
+    if (redirect) redirect.value = `${location.origin}/thank-you/`;
     const pre = new URLSearchParams(location.search).get('category');
     if (pre) {
       const box = form.querySelector<HTMLInputElement>(`input[data-slug="${CSS.escape(pre)}"]`);
