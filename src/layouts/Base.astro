@@ -67,6 +67,7 @@ const ld = [organization, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd
     <meta name="twitter:card" content="summary_large_image" />
 
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+    {site.clarityId && <script is:inline src="/js/clarity.js" data-id={site.clarityId} defer></script>}
   </head>
   <body id="top">
     <a class="skip-link" href="#main">Skip to content</a>
