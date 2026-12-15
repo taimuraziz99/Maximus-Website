@@ -24,7 +24,7 @@ export const site = {
   capabilityPdf: '' as string,
   // Web3Forms access key (free, from web3forms.com). Forms post to hello@ once this is set.
   // Microsoft Clarity project ID (clarity.microsoft.com > Settings > Overview). Empty = Clarity off.
-  clarityId: '',
+  clarityId: 'ztfaoqf09m',
   web3formsKey: 'b7ed8ba3-c5c2-4414-b7d3-16a54fec0172',
 };
 
