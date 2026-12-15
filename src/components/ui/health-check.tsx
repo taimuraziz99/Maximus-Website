@@ -8,13 +8,11 @@ import {
   chips,
   disclaimer,
   fixFirst,
-  institutionTypes,
   nothingUrgent,
   priority,
   questions,
   scopeLine,
   score,
-  spendBands,
   strongLine,
   type AreaKey,
 } from '@/data/health-check';
@@ -44,7 +42,7 @@ const areaName = (k: AreaKey) => areas.find((a) => a.key === k)!.name;
 
 export function HealthCheck({ accessKey, variant = 'band' }: { accessKey: string; variant?: 'band' | 'page' }) {
   const [s, setS] = useState<Saved>(fresh);
-  const [form, setForm] = useState({ name: '', institution: '', type: '', spend: '', email: '', whatsapp: '', consent: false, botcheck: false });
+  const [form, setForm] = useState({ name: '', institution: '', email: '', botcheck: false });
   const [formError, setFormError] = useState('');
   const [sending, setSending] = useState(false);
   const [sendNote, setSendNote] = useState('');
@@ -93,13 +91,11 @@ export function HealthCheck({ accessKey, variant = 'band' }: { accessKey: string
     e.preventDefault();
     if (!result) return;
     if (!form.name.trim()) return setFormError('Please add your name.');
-    if (!form.institution.trim()) return setFormError('Please add your institution.');
-    if (!form.type) return setFormError('Please pick your institution type.');
+    if (!form.institution.trim()) return setFormError('Please add your organisation.');
     if (!/^\S+@\S+\.\S+$/.test(form.email)) return setFormError('Please add a valid work email.');
-    if (!form.consent) return setFormError('Please tick the consent box so we can email your results.');
     setFormError('');
     setSending(true);
-    const lead = priority(result, form.spend);
+    const lead = priority(result, '');
     const answersText = questions.map((q, i) => `Q${i + 1}. ${q.text}\n    ${q.answers[s.answers[q.id]]?.label ?? 'Not answered'}`).join('\n');
     const areasText = areas.map((a) => `${a.name}: ${result.areaStatus[a.key]} (${result.areaPoints[a.key]} of 6 leak points)`).join('\n');
     try {
@@ -109,14 +105,11 @@ export function HealthCheck({ accessKey, variant = 'band' }: { accessKey: string
         body: JSON.stringify({
           access_key: accessKey,
           botcheck: form.botcheck,
-          subject: `${lead} lead: ${form.institution} (${form.type}), ${result.health}/100`,
+          subject: `${lead} lead: ${form.institution}, ${result.health}/100`,
           from_name: 'Maximus health check',
           name: form.name,
           email: form.email,
           institution: form.institution,
-          institution_type: form.type,
-          yearly_spend: form.spend || 'Not given',
-          phone: form.whatsapp || 'Not given',
           score: `${result.health}/100, ${result.band.name}`,
           priority: lead,
           message: [
@@ -316,7 +309,7 @@ export function HealthCheck({ accessKey, variant = 'band' }: { accessKey: string
                     <div key={a.key} className="border border-[color:var(--color-line)] bg-[#FBF8F2] p-5">
                       <div className="flex items-baseline justify-between gap-3">
                         <span className="font-extrabold text-lapis">{a.name}</span>
-                        <span className={cn('text-sm font-extrabold uppercase tracking-[0.12em]', st === 'Strong' ? 'text-lapis' : st === 'Watch' ? 'text-brick' : 'text-terracotta')}>
+                        <span className={cn('text-sm font-extrabold uppercase tracking-[0.12em]', st === 'Strong' ? 'text-lapis' : st === 'Watch' ? 'text-basalt' : 'text-brick')}>
                           {st}
                         </span>
                       </div>
@@ -348,52 +341,27 @@ export function HealthCheck({ accessKey, variant = 'band' }: { accessKey: string
                   <p className="m-0 mt-2 font-semibold text-basalt">
                     See all four areas now, and get a copy by email to forward to your finance head.
                   </p>
-                  <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                  <div className="mt-4 grid gap-3 sm:grid-cols-3">
                     <label className="block">
                       <span className={labelCls}>Name *</span>
                       <input className={field} autoComplete="name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
                     </label>
                     <label className="block">
-                      <span className={labelCls}>Institution *</span>
+                      <span className={labelCls}>Organisation *</span>
                       <input className={field} autoComplete="organization" value={form.institution} onChange={(e) => setForm({ ...form, institution: e.target.value })} />
-                    </label>
-                    <label className="block">
-                      <span className={labelCls}>Institution type *</span>
-                      <select className={field} value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })}>
-                        <option value="">Choose one</option>
-                        {institutionTypes.map((t) => (
-                          <option key={t}>{t}</option>
-                        ))}
-                      </select>
-                    </label>
-                    <label className="block">
-                      <span className={labelCls}>Yearly spend on these items</span>
-                      <select className={field} value={form.spend} onChange={(e) => setForm({ ...form, spend: e.target.value })}>
-                        <option value="">Optional</option>
-                        {spendBands.map((t) => (
-                          <option key={t}>{t}</option>
-                        ))}
-                      </select>
                     </label>
                     <label className="block">
                       <span className={labelCls}>Work email *</span>
                       <input type="email" className={field} autoComplete="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
                     </label>
-                    <label className="block">
-                      <span className={labelCls}>Phone</span>
-                      <input type="tel" className={field} autoComplete="tel" value={form.whatsapp} onChange={(e) => setForm({ ...form, whatsapp: e.target.value })} placeholder="Optional" />
-                    </label>
                   </div>
-                  <label className="mt-4 flex items-start gap-3 text-[0.9375rem] text-basalt">
-                    <input type="checkbox" className="mt-1 h-5 w-5 accent-[var(--mx-lapis)]" checked={form.consent} onChange={(e) => setForm({ ...form, consent: e.target.checked })} />
-                    Maximus can email me my results and follow up once.
-                  </label>
                   <p role="alert" className={cn('mt-3 font-semibold text-brick', !formError && 'hidden')}>
                     {formError}
                   </p>
                   <button type="submit" className="btn btn--primary mt-4" disabled={sending}>
                     {sending ? 'Sending...' : 'Send me the full breakdown'}
                   </button>
+                  <p className="m-0 mt-3 text-sm text-[color:var(--color-text-muted)]">We email your results and follow up once. No newsletter.</p>
                 </form>
               )}
             </div>

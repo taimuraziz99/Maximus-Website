@@ -98,7 +98,7 @@ function SpecArt({ play }: { play: boolean }) {
         ))}
       </div>
       <motion.span
-        className="absolute left-[34%] top-[52%] -rotate-12 border-2 border-terracotta px-2 py-0.5 text-sm font-extrabold uppercase tracking-wider text-terracotta"
+        className="absolute left-[34%] top-[52%] -rotate-12 border-2 border-brick px-2 py-0.5 text-sm font-extrabold uppercase tracking-wider text-brick"
         initial={false}
         animate={play ? { scale: [2.2, 2.2, 1, 1, 1], opacity: [0, 0, 1, 1, 0] } : { scale: 1, opacity: 1 }}
         transition={play ? { ...loop(), times: [0, 0.3, 0.4, 0.82, 0.95] } : { duration: 0 }}

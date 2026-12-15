@@ -42,7 +42,8 @@ const mxTallies = [
 const STEP = 0.42;
 
 function Count({ to, run, reduce }: { to: number; run: boolean; reduce: boolean | null }) {
-  const [v, setV] = useState(reduce ? to : 0);
+  // Start at 0 on both server and client so hydration matches; the effect jumps to the end for reduced motion.
+  const [v, setV] = useState(0);
   useEffect(() => {
     if (reduce) return setV(to);
     if (!run) return setV(0);
@@ -57,8 +58,8 @@ export function UniformStory() {
   const reduce = useReducedMotion();
   const inView = useInView(ref, { once: true, margin: '0px 0px -30% 0px' });
   const [run, setRun] = useState(0);
-  const [shown, setShown] = useState(reduce ? log.length : 0);
-  const [mx, setMx] = useState(reduce ? withMx.length : 0);
+  const [shown, setShown] = useState(0);
+  const [mx, setMx] = useState(0);
 
   useEffect(() => {
     if (reduce) {

@@ -22,9 +22,11 @@ const stats: Stat[] = [
 const fmt = (n: number) => Math.round(n).toLocaleString('en-US');
 
 function Counter({ stat, run, reduce }: { stat: Stat; run: boolean; reduce: boolean | null }) {
-  const [value, setValue] = useState(reduce ? stat.to : 0);
+  // Start at 0 on both server and client so hydration matches; reduced motion jumps to the end.
+  const [value, setValue] = useState(0);
   useEffect(() => {
-    if (!run || reduce) return;
+    if (reduce) return setValue(stat.to);
+    if (!run) return;
     const c = animate(0, stat.to, { duration: 1.8, ease: [0.16, 1, 0.3, 1], onUpdate: setValue });
     return () => c.stop();
   }, [run, reduce, stat.to]);
@@ -57,7 +59,7 @@ export function ProofAtScale() {
             className="relative flex min-h-[15rem] flex-col justify-end rounded-t-full p-5 pt-16 md:min-h-[22rem]"
             style={{
               height: heights[i],
-              background: i === 0 ? 'var(--mx-terracotta)' : 'var(--mx-arch-shade)',
+              background: i === 0 ? 'var(--mx-brick)' : 'var(--mx-arch-shade)',
             }}
           >
             <span className="block text-[clamp(1.6rem,2.6vw,2.4rem)] font-extrabold leading-none tracking-tight text-limestone">
