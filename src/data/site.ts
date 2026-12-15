@@ -44,14 +44,14 @@ export const stats = [
 ];
 
 export const clients = [
-  { name: 'Punjab Group of Colleges', logo: '/logos/punjab-colleges.webp' },
-  { name: 'University of Central Punjab', logo: '/logos/ucp.webp' },
-  { name: 'Allied School', logo: '/logos/allied-school.webp' },
-  { name: 'Kingston College', logo: '/logos/kingston.webp' },
-  { name: 'National Institute of Technology', logo: '/logos/nit.webp' },
-  { name: 'Shalamar Hospital', logo: '/logos/shalamar.webp' },
-  { name: 'Four Points by Sheraton', logo: '/logos/four-points.webp' },
-  { name: 'Al-Fatah', logo: '/logos/al-fatah.webp' },
-  { name: 'Stylo', logo: '/logos/stylo.webp' },
-  { name: 'Noon Academy', logo: '/logos/noon.webp' },
+  { name: 'Punjab Group of Colleges', logo: '/logos/punjab-colleges.webp', w: 625, h: 320 },
+  { name: 'University of Central Punjab', logo: '/logos/ucp.webp', w: 161, h: 160 },
+  { name: 'Allied School', logo: '/logos/allied-school.webp', w: 161, h: 160 },
+  { name: 'Kingston College', logo: '/logos/kingston.webp', w: 329, h: 320 },
+  { name: 'National Institute of Technology', logo: '/logos/nit.webp', w: 255, h: 160 },
+  { name: 'Shalamar Hospital', logo: '/logos/shalamar.webp', w: 353, h: 160 },
+  { name: 'Four Points by Sheraton', logo: '/logos/four-points.webp', w: 360, h: 67 },
+  { name: 'Al-Fatah', logo: '/logos/al-fatah.webp', w: 360, h: 79 },
+  { name: 'Stylo', logo: '/logos/stylo.webp', w: 849, h: 320 },
+  { name: 'Noon Academy', logo: '/logos/noon.webp', w: 1475, h: 320 },
 ];

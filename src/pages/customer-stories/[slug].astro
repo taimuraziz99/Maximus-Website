@@ -40,7 +40,7 @@ const jsonLd = {
   <section class="section">
     <div class="container cs">
       <aside class="cs__client">
-        <img src={study.logo} alt={study.client} width="160" loading="lazy" />
+        <img src={study.logo} alt={study.client} width="160" height={Math.round((160 * (study.logoH ?? 1)) / (study.logoW ?? 1))} loading="lazy" />
         <p>{study.clientNote}</p>
         {category && <p><a href={`/capabilities/${category.slug}/`}>{category.name}</a></p>}
       </aside>

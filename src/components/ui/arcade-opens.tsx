@@ -31,13 +31,18 @@ function Arch({ i, open, item, keystone, reduce }: { i: number; open: boolean; i
           className="pointer-events-none absolute left-1/2 top-[-2.25rem] z-10 -ml-5 h-7 w-10 bg-terracotta [clip-path:polygon(0_0,100%_0,82%_100%,18%_100%)] md:top-[-3rem] md:-ml-7 md:h-10 md:w-14"
         />
       )}
-      <motion.a
+      <a
         href={item.href}
-        initial={reduce ? false : { backgroundColor: 'var(--mx-arch-shade)' }}
-        animate={open ? { backgroundColor: 'var(--mx-limestone)' } : undefined}
-        transition={t}
         className="group relative flex aspect-[1/2] flex-col justify-end overflow-hidden rounded-t-full bg-limestone p-4 text-basalt no-underline transition-transform hover:-translate-y-1 md:p-5"
       >
+        {/* Closed state: a lapis shade over the limestone arch that fades away, so the text always sits on limestone. */}
+        <motion.span
+          aria-hidden="true"
+          initial={reduce ? false : { opacity: 1 }}
+          animate={open ? { opacity: 0 } : undefined}
+          transition={t}
+          className="pointer-events-none absolute inset-0 z-10 bg-[color:var(--mx-arch-shade)]"
+        />
         <motion.span
           initial={reduce ? false : { opacity: 0, y: 10 }}
           animate={open ? { opacity: 1, y: 0 } : undefined}
@@ -48,7 +53,7 @@ function Arch({ i, open, item, keystone, reduce }: { i: number; open: boolean; i
           <span className="text-[0.95rem] font-extrabold leading-tight tracking-tight text-lapis md:text-lg">{item.name}</span>
           <span className="hidden text-sm text-[color:var(--color-text-muted)] md:block">{item.line}</span>
         </motion.span>
-      </motion.a>
+      </a>
     </motion.div>
   );
 }

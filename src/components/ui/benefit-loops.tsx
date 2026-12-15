@@ -47,7 +47,7 @@ function InvoicesArt({ play }: { play: boolean }) {
         </motion.div>
       ))}
       <motion.span
-        className="absolute left-[50%] top-[22%] flex h-9 w-9 items-center justify-center rounded-full bg-terracotta text-base font-extrabold text-limestone"
+        className="absolute left-[50%] top-[22%] flex h-9 w-9 items-center justify-center rounded-full bg-brick text-base font-extrabold text-limestone"
         initial={false}
         animate={play ? { scale: [0, 0, 1, 1, 0], opacity: [0, 0, 1, 1, 0] } : { scale: 1, opacity: 1 }}
         transition={play ? { ...loop(), times: [0, 0.36, 0.45, 0.78, 0.86] } : { duration: 0 }}
