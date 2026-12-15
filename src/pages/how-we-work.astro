@@ -73,7 +73,18 @@ const steps = [
         <h2>Six ways we lower what you spend.</h2>
         <p class="lede">A vendor delivers what you order. A procurement partner reduces what you need to order, finds savings you did not know existed and gives you the data to decide better. Measurable savings, documented quarterly.</p>
       </div>
-      <div class="layout-grid grid--3">
+      <div class="levers-list">
+        {levers.map((l, i) => (
+          <details class="lever-item">
+            <summary>
+              <span class="lever__n">{String(i + 1).padStart(2, '0')}</span>
+              <span class="lever-item__title">{l.title}</span>
+            </summary>
+            <p>{l.body}</p>
+          </details>
+        ))}
+      </div>
+      <div class="layout-grid grid--3 levers-grid">
         {levers.map((l, i) => (
           <div class="card lever">
             <span class="lever__n">{String(i + 1).padStart(2, '0')}</span>
@@ -144,6 +155,56 @@ const steps = [
     color: var(--color-text-muted);
     margin: 0;
   }
+  .levers-list {
+    display: none;
+    border-top: 1px solid var(--color-line);
+  }
+  .lever-item {
+    border-bottom: 1px solid var(--color-line);
+  }
+  .lever-item summary {
+    display: grid;
+    grid-template-columns: 2rem 1fr 1.25rem;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding: 1rem 0;
+    cursor: pointer;
+    list-style: none;
+  }
+  .lever-item summary::-webkit-details-marker {
+    display: none;
+  }
+  .lever-item summary::after {
+    content: '+';
+    font-weight: var(--mx-weight-head);
+    font-size: 1.25rem;
+    color: var(--mx-lapis);
+    text-align: right;
+  }
+  .lever-item[open] summary::after {
+    content: '\2212';
+  }
+  .lever-item .lever__n {
+    margin: 0;
+  }
+  .lever-item__title {
+    font-weight: var(--mx-weight-head);
+    color: var(--mx-lapis);
+    font-size: 1.0625rem;
+    line-height: 1.3;
+  }
+  .lever-item p {
+    color: var(--color-text-muted);
+    margin: 0 0 1.25rem 2.5rem;
+  }
+  @media (max-width: 48rem) {
+    .levers-list {
+      display: block;
+    }
+    .levers-grid {
+      display: none;
+    }
+  }
   .steps {
     list-style: none;
     margin: 0;
@@ -188,7 +249,10 @@ const steps = [
   }
   @media (max-width: 30rem) {
     .steps {
-      grid-template-columns: 1fr;
+      gap: 1.25rem 1rem;
+    }
+    .steps p {
+      font-size: 0.9375rem;
     }
   }
 </style>
