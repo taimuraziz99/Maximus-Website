@@ -33,11 +33,12 @@ export const nav = [
   { label: 'Industries', href: '/industries/' },
   { label: 'Customer stories', href: '/customer-stories/' },
   { label: 'About', href: '/about/' },
+  { label: 'Contact', href: '/contact/' },
 ];
 
 export const stats = [
-  { value: '410,000+', label: 'books printed and bound in one order' },
-  { value: '155,000', label: 'branded bags to 11 cities' },
+  { value: '400,000+', label: 'books printed and bound in one order' },
+  { value: '150,000+', label: 'branded bags to 11 cities' },
   { value: '100+', label: 'orders delivered since 2021' },
   { value: '50+', label: 'pre-qualified suppliers' },
 ];

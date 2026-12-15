@@ -31,7 +31,7 @@ export function Hero({ quoteHref, talkHref }: Props) {
     <div className="section--inverse relative isolate overflow-hidden bg-lapis text-limestone">
       <WebGLShader className="-z-10" />
       <div className="container relative pb-28 pt-14 md:pb-40 md:pt-24">
-        <span className="eyebrow">Single-window procurement, Pakistan</span>
+        <span className="eyebrow">For Pakistan's schools, universities, hospitals and corporates</span>
         <h1 className="m-0 max-w-[14ch] text-[clamp(2rem,8.6vw,5.75rem)] leading-[1.02] text-limestone">
           <span className="block">One PO for</span>
           <span className="relative block h-[1.1em] overflow-hidden" aria-live="off">

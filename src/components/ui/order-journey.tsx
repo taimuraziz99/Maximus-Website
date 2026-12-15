@@ -185,10 +185,9 @@ export function OrderJourney({ stages }: { stages: Stage[] }) {
             }}
             className="flex min-h-[62vh] flex-col justify-center border-t border-[color:var(--color-line)] py-10 first:border-t-0 md:min-h-[78vh]"
           >
-            <motion.div
-              initial={reduce ? false : { opacity: 0.25 }}
-              animate={{ opacity: active === i ? 1 : 0.35 }}
-              transition={{ duration: 0.4 }}
+            <div
+              className={`border-l-4 pl-5 transition-colors duration-300 md:pl-7 ${active === i ? 'border-terracotta' : 'border-transparent'}`}
+              aria-current={active === i ? 'step' : undefined}
             >
               <span className="eyebrow">
                 {s.n} &middot; {s.time}
@@ -200,7 +199,7 @@ export function OrderJourney({ stages }: { stages: Stage[] }) {
                   <li key={p}>{p}</li>
                 ))}
               </ul>
-            </motion.div>
+            </div>
           </li>
         ))}
       </ol>

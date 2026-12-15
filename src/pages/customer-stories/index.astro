@@ -5,14 +5,26 @@ import CaseCard from '../../components/CaseCard.astro';
 import ClientLogos from '../../components/ClientLogos.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { caseStudies } from '../../data/caseStudies';
+import { ProofAtScale } from '../../components/ui/proof-at-scale';
 ---
-<Base title="Customer stories" description="How Maximus printed 410,497 textbooks in one order for Punjab Group of Colleges and a repeat collateral program for University of Central Punjab." headerTone="inverse">
+<Base title="Customer stories" description="How Maximus printed 400,000+ textbooks in one order for Punjab Group of Colleges and a repeat collateral program for University of Central Punjab." headerTone="inverse">
   <PageHero eyebrow="Customer stories" title="Programs that had no room for a missed date." lede="Engagements range from single-program execution to multi-year supply partnerships. Here are two of them in detail." />
   <section class="section">
     <div class="container layout-grid grid--2">
       {caseStudies.map((cs) => <CaseCard study={cs} />)}
     </div>
   </section>
+  <section class="section section--inverse" aria-labelledby="scale-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Proof at scale</span>
+        <h2 id="scale-title">Big numbers, delivered by a lean team.</h2>
+        <p class="lede">Every number below is one real order, not a lifetime total.</p>
+      </div>
+      <ProofAtScale client:visible />
+    </div>
+  </section>
+
   <ClientLogos title="Selected clients" />
   <CtaBand />
 </Base>

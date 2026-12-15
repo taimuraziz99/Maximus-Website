@@ -151,14 +151,16 @@ export function BenefitLoops() {
   return (
     <div ref={ref} className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
       {items.map(({ title, body, Art }) => (
-        <div key={title}>
+        <div key={title} className="grid grid-cols-[6.5rem_1fr] items-start gap-4 sm:block">
           <div className="relative aspect-[4/5] overflow-hidden rounded-t-full bg-lapis" aria-hidden="true">
             <div className="absolute inset-x-0 bottom-0 top-[14%]">
               <Art play={play} />
             </div>
           </div>
-          <h3 className="mt-5 text-xl">{title}</h3>
-          <p className="m-0 mt-2 text-[color:var(--color-text-muted)]">{body}</p>
+          <div>
+            <h3 className="mt-0 text-lg sm:mt-5 sm:text-xl">{title}</h3>
+            <p className="m-0 mt-1.5 text-[0.9375rem] text-[color:var(--color-text-muted)] sm:mt-2 sm:text-base">{body}</p>
+          </div>
         </div>
       ))}
     </div>

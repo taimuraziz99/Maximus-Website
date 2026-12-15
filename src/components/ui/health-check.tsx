@@ -44,7 +44,7 @@ const areaName = (k: AreaKey) => areas.find((a) => a.key === k)!.name;
 
 export function HealthCheck({ accessKey, variant = 'band' }: { accessKey: string; variant?: 'band' | 'page' }) {
   const [s, setS] = useState<Saved>(fresh);
-  const [form, setForm] = useState({ name: '', institution: '', type: '', spend: '', email: '', whatsapp: '', consent: false });
+  const [form, setForm] = useState({ name: '', institution: '', type: '', spend: '', email: '', whatsapp: '', consent: false, botcheck: false });
   const [formError, setFormError] = useState('');
   const [sending, setSending] = useState(false);
   const [sendNote, setSendNote] = useState('');
@@ -108,6 +108,7 @@ export function HealthCheck({ accessKey, variant = 'band' }: { accessKey: string
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           access_key: accessKey,
+          botcheck: form.botcheck,
           subject: `${lead} lead: ${form.institution} (${form.type}), ${result.health}/100`,
           from_name: 'Maximus health check',
           name: form.name,
@@ -115,7 +116,7 @@ export function HealthCheck({ accessKey, variant = 'band' }: { accessKey: string
           institution: form.institution,
           institution_type: form.type,
           yearly_spend: form.spend || 'Not given',
-          whatsapp: form.whatsapp || 'Not given',
+          phone: form.whatsapp || 'Not given',
           score: `${result.health}/100, ${result.band.name}`,
           priority: lead,
           message: [
@@ -340,6 +341,7 @@ export function HealthCheck({ accessKey, variant = 'band' }: { accessKey: string
                   noValidate
                   className="relative z-10 -mt-20 max-w-2xl border border-[color:var(--color-line)] bg-limestone p-5 shadow-[0_18px_40px_rgba(28,30,34,0.14)] md:p-7"
                 >
+                  <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" checked={form.botcheck} onChange={(e) => setForm({ ...form, botcheck: e.target.checked })} />
                   <span className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.14em] text-brick">
                     <Lock className="h-4 w-4" aria-hidden="true" /> Full breakdown
                   </span>
@@ -378,7 +380,7 @@ export function HealthCheck({ accessKey, variant = 'band' }: { accessKey: string
                       <input type="email" className={field} autoComplete="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
                     </label>
                     <label className="block">
-                      <span className={labelCls}>WhatsApp number</span>
+                      <span className={labelCls}>Phone</span>
                       <input type="tel" className={field} autoComplete="tel" value={form.whatsapp} onChange={(e) => setForm({ ...form, whatsapp: e.target.value })} placeholder="Optional" />
                     </label>
                   </div>

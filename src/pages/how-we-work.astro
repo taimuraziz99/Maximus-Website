@@ -2,10 +2,12 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
+import { VendorCollapse } from '../components/ui/vendor-collapse';
+import { BenefitLoops } from '../components/ui/benefit-loops';
 
 const levers = [
   { title: 'Demand forecasting and bulk pre-buying', body: 'For recurring categories (uniforms at the start of the academic year, gifting at Eid, stationery every month) we forecast your annual demand and buy when supplier capacity is high and raw materials are cheapest. The savings show up in your invoices, not in our margin.' },
-  { title: 'Volume aggregation across categories', body: 'Spend spread across 6 to 10 vendors never reaches the volume thresholds for the best pricing tiers. We consolidate it, hit those thresholds and pass the savings back. Bulk economics on small orders.' },
+  { title: 'Volume aggregation across categories', body: 'Spend spread across dozens of small suppliers never reaches the volume thresholds for the best pricing tiers. We consolidate it, hit those thresholds and pass the savings back. Bulk economics on small orders.' },
   { title: 'Specification standardisation', body: 'We help your team cut SKU variety where it adds no value: one uniform spec across departments instead of three, standard notebook sizes, common gift items across regions. Less complexity, more volume per item, lower unit cost.' },
   { title: 'Spend analytics and insights', body: 'Quarterly reports show where your spend goes by category, which unit costs have crept up, where consumption is rising and where consolidation would pay off. Most clients see this analysis for the first time with us.' },
   { title: 'Tail-spend management', body: 'Most procurement effort goes on dozens of small orders that cost a fortune in admin. We absorb that long tail into consolidated invoicing so your team can focus on strategic spend.' },
@@ -22,7 +24,7 @@ const steps = [
 <Base title="How we work" description="The single-window procurement model: one vendor, one PO, one point of contact, plus six ways Maximus actively lowers what you spend." headerTone="inverse">
   <PageHero
     eyebrow="How we work"
-    title="One relationship instead of ten."
+    title="One relationship instead of dozens."
     lede="Maximus consolidates complex, multi-category procurement into a single relationship: one vendor, one PO, one point of contact and one set of tax documentation. You get the buying power of consolidated volume without managing a supplier base."
   />
 
@@ -43,6 +45,27 @@ const steps = [
     </div>
   </section>
 
+  <section class="section section--surface" aria-labelledby="benefits-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">What changes</span>
+        <h2 id="benefits-title">What changes when there is one door.</h2>
+      </div>
+      <BenefitLoops client:visible />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="problem-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Why it matters</span>
+        <h2 id="problem-title">Most of your suppliers handle a sliver of your spend.</h2>
+        <p class="lede">You keep your strategic suppliers. The long tail is the problem: dozens of small, occasional suppliers, and every one of them still needs a PO, an invoice, a tax file and a follow-up. Set your own numbers and watch what one partner does to them.</p>
+      </div>
+      <VendorCollapse client:visible />
+    </div>
+  </section>
+
   <section class="section section--surface">
     <div class="container">
       <div class="section-head">
@@ -50,7 +73,18 @@ const steps = [
         <h2>Six ways we lower what you spend.</h2>
         <p class="lede">A vendor delivers what you order. A procurement partner reduces what you need to order, finds savings you did not know existed and gives you the data to decide better. Measurable savings, documented quarterly.</p>
       </div>
-      <div class="layout-grid grid--3">
+      <div class="levers-list">
+        {levers.map((l, i) => (
+          <details class="lever-item">
+            <summary>
+              <span class="lever__n">{String(i + 1).padStart(2, '0')}</span>
+              <span class="lever-item__title">{l.title}</span>
+            </summary>
+            <p>{l.body}</p>
+          </details>
+        ))}
+      </div>
+      <div class="layout-grid grid--3 levers-grid">
         {levers.map((l, i) => (
           <div class="card lever">
             <span class="lever__n">{String(i + 1).padStart(2, '0')}</span>
@@ -121,6 +155,56 @@ const steps = [
     color: var(--color-text-muted);
     margin: 0;
   }
+  .levers-list {
+    display: none;
+    border-top: 1px solid var(--color-line);
+  }
+  .lever-item {
+    border-bottom: 1px solid var(--color-line);
+  }
+  .lever-item summary {
+    display: grid;
+    grid-template-columns: 2rem 1fr 1.25rem;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding: 1rem 0;
+    cursor: pointer;
+    list-style: none;
+  }
+  .lever-item summary::-webkit-details-marker {
+    display: none;
+  }
+  .lever-item summary::after {
+    content: '+';
+    font-weight: var(--mx-weight-head);
+    font-size: 1.25rem;
+    color: var(--mx-lapis);
+    text-align: right;
+  }
+  .lever-item[open] summary::after {
+    content: '\2212';
+  }
+  .lever-item .lever__n {
+    margin: 0;
+  }
+  .lever-item__title {
+    font-weight: var(--mx-weight-head);
+    color: var(--mx-lapis);
+    font-size: 1.0625rem;
+    line-height: 1.3;
+  }
+  .lever-item p {
+    color: var(--color-text-muted);
+    margin: 0 0 1.25rem 2.5rem;
+  }
+  @media (max-width: 48rem) {
+    .levers-list {
+      display: block;
+    }
+    .levers-grid {
+      display: none;
+    }
+  }
   .steps {
     list-style: none;
     margin: 0;
@@ -165,7 +249,10 @@ const steps = [
   }
   @media (max-width: 30rem) {
     .steps {
-      grid-template-columns: 1fr;
+      gap: 1.25rem 1rem;
+    }
+    .steps p {
+      font-size: 0.9375rem;
     }
   }
 </style>
