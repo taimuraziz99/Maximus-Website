@@ -1,8 +1,26 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ArrowLeft, ArrowRight, Check, ChevronUp, Paperclip, X } from 'lucide-react';
+import { Armchair, ArrowLeft, ArrowRight, BookOpen, Check, ChevronUp, ConciergeBell, Gift, PenLine, HardHat, Laptop, Megaphone, Package, Paperclip, Shirt, ShoppingBag, Ticket, X, type LucideIcon } from 'lucide-react';
+
 import { cn } from '@/lib/utils';
 import { rfqCategories } from '@/data/rfq';
+
+const catIcons: Record<string, LucideIcon> = {
+  'printing-publishing': BookOpen,
+  'corporate-gifting': Gift,
+  'promotional-print-pos': Megaphone,
+  'uniforms-apparel': Shirt,
+  'office-consumables': PenLine,
+  packaging: Package,
+  'it-equipment': Laptop,
+  'furniture-fit-out': Armchair,
+  'hospitality-amenity': ConciergeBell,
+  'event-activation': Ticket,
+  'bags-accessories': ShoppingBag,
+  'safety-ppe': HardHat,
+};
+// TEMP: ?tiles=a shows the card variant for comparison screenshots.
+const tileVariant = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('tiles') === 'a' ? 'a' : 'b';
 
 /**
  * Build an RFQ: one RFQ is about one thing. Step 1 is a single tap on a
@@ -283,7 +301,7 @@ export function RfqBuilder({ categories, accessKey, redirect, turnaround }: { ca
         <input ref={honeypot} type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
 
         {/* Step rail */}
-        <ol className="m-0 mb-6 grid list-none grid-cols-4 gap-2 p-0" aria-label="Steps">
+        <ol className="m-0 mb-4 sm:mb-6 grid list-none grid-cols-4 gap-2 p-0" aria-label="Steps">
           {steps.map((s, i) => (
             <li key={s}>
               <button
@@ -301,7 +319,7 @@ export function RfqBuilder({ categories, accessKey, redirect, turnaround }: { ca
             </li>
           ))}
         </ol>
-        <p className="mb-2 text-sm font-extrabold uppercase tracking-[0.12em] text-brick sm:hidden">
+        <p className={cn("mb-2 text-sm font-extrabold uppercase tracking-[0.12em] text-brick sm:hidden", step === 0 && "sr-only")}>
           Step {step + 1} of 4: {steps[step]}
         </p>
 
@@ -310,25 +328,58 @@ export function RfqBuilder({ categories, accessKey, redirect, turnaround }: { ca
             {step === 0 && (
               <fieldset className="m-0 border-0 p-0">
                 <legend className="sr-only">Pick a category</legend>
-                <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 sm:gap-3" id="rfq-cat" tabIndex={-1}>
-                  {categories.map((c) => {
-                    const on = d.cat === c.slug;
-                    return (
-                      <button
-                        key={c.slug}
-                        type="button"
-                        aria-pressed={on}
-                        onClick={() => pickCategory(c.slug)}
-                        className={cn(
-                          'relative flex aspect-[16/10] flex-col justify-end rounded-t-[999px] border-[1.5px] px-2.5 pb-2.5 pt-4 text-left transition-colors sm:aspect-[5/3] sm:px-3.5 lg:aspect-[2/1]',
-                          on ? 'border-lapis bg-lapis text-limestone' : 'border-[#B9AE9A] bg-[#FBF8F2] text-basalt hover:border-lapis hover:bg-[#F3EDE2]',
-                        )}
-                      >
-                        <span className={cn('text-[0.875rem] font-extrabold leading-tight sm:text-base', on ? 'text-limestone' : 'text-lapis')}>{label(c.slug)}</span>
-                      </button>
-                    );
-                  })}
-                </div>
+                {tileVariant === 'a' ? (
+                  <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3" id="rfq-cat" tabIndex={-1}>
+                    {categories.map((c) => {
+                      const on = d.cat === c.slug;
+                      const Icon = catIcons[c.slug] ?? Package;
+                      return (
+                        <button
+                          key={c.slug}
+                          type="button"
+                          aria-pressed={on}
+                          onClick={() => pickCategory(c.slug)}
+                          className={cn(
+                            'group flex flex-col items-center gap-1.5 rounded-lg border px-2 pb-2.5 pt-2.5 text-center transition-colors sm:gap-2 sm:pb-3 sm:pt-4',
+                            on ? 'border-lapis bg-lapis' : 'border-[#D9D0BF] bg-[#FBF8F2] hover:border-lapis hover:bg-white',
+                          )}
+                        >
+                          <span className={cn('grid h-10 w-9 place-items-center rounded-t-full pt-1 transition-colors sm:h-12 sm:w-11', on ? 'bg-terracotta text-limestone' : 'bg-[#E8EDF9] text-lapis group-hover:bg-lapis group-hover:text-limestone')}>
+                            <Icon className="h-[18px] w-[18px] sm:h-5 sm:w-5" strokeWidth={1.75} aria-hidden="true" />
+                          </span>
+                          <span className={cn('text-[0.8125rem] font-bold leading-tight sm:text-[0.9375rem]', on ? 'text-limestone' : 'text-basalt')}>{label(c.slug)}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-4 gap-x-2 gap-y-3 sm:grid-cols-6 sm:gap-x-3" id="rfq-cat" tabIndex={-1}>
+                    {categories.map((c) => {
+                      const on = d.cat === c.slug;
+                      const Icon = catIcons[c.slug] ?? Package;
+                      return (
+                        <button
+                          key={c.slug}
+                          type="button"
+                          aria-pressed={on}
+                          onClick={() => pickCategory(c.slug)}
+                          className="group relative flex flex-col items-center border-0 bg-transparent p-0 text-center"
+                        >
+                          <span
+                            className={cn(
+                              'relative grid aspect-square sm:aspect-[5/6] w-full place-items-center rounded-t-full border transition-colors',
+                              on ? 'border-lapis bg-lapis text-limestone' : 'border-[#D9D0BF] bg-[#FBF8F2] text-lapis group-hover:border-lapis group-hover:bg-[#E8EDF9]',
+                            )}
+                          >
+                            <span className={cn('absolute left-1/2 top-0 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full transition-opacity', on ? 'bg-terracotta opacity-100' : 'bg-terracotta opacity-0 group-hover:opacity-100')} aria-hidden="true" />
+                            <Icon className="mt-2 h-6 w-6 sm:h-7 sm:w-7" strokeWidth={1.6} aria-hidden="true" />
+                          </span>
+                          <span className={cn('mt-1.5 text-[0.75rem] font-bold leading-tight sm:text-sm', on ? 'text-lapis' : 'text-basalt')}>{label(c.slug)}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
                 {errText('cat')}
                 <p className="m-0 mt-3 text-sm text-[color:var(--color-text-muted)]">One RFQ per item. Tap a category to continue.</p>
               </fieldset>
