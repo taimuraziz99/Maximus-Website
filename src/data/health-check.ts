@@ -248,7 +248,8 @@ export function score(answers: Record<string, number>) {
 export function priority(result: ReturnType<typeof score>, spend: string) {
   const bigSpend = spend === 'PKR 10M to 50M' || spend === 'Over PKR 50M';
   const bad = result.band.name === 'Fragmented' || result.band.name === 'Running on goodwill';
-  if (bad && bigSpend) return 'Hot';
+  // Spend is no longer asked on the form; without it, a weak score alone makes the lead hot.
+  if (bad && (bigSpend || !spend)) return 'Hot';
   if (result.band.name !== 'Tight ship' || bigSpend) return 'Warm';
   return 'Nurture';
 }

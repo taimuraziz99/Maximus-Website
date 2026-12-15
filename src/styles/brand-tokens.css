@@ -62,9 +62,9 @@
 
   --color-dark-bg: var(--mx-basalt);
 
-  --btn-primary-bg: var(--mx-terracotta);
+  --btn-primary-bg: var(--mx-brick);         /* limestone on brick is 5.4:1; terracotta was 3.65:1 and failed AA for button text */
   --btn-primary-text: var(--mx-limestone);
-  --btn-primary-hover: var(--mx-brick);
+  --btn-primary-hover: #8E3C21;
 
   --space-section: clamp(4rem, 9vw, 8rem);
   --container: 75rem;

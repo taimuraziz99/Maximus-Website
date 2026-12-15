@@ -42,7 +42,8 @@ const mxTallies = [
 const STEP = 0.42;
 
 function Count({ to, run, reduce }: { to: number; run: boolean; reduce: boolean | null }) {
-  const [v, setV] = useState(reduce ? to : 0);
+  // Start at 0 on both server and client so hydration matches; the effect jumps to the end for reduced motion.
+  const [v, setV] = useState(0);
   useEffect(() => {
     if (reduce) return setV(to);
     if (!run) return setV(0);
@@ -57,8 +58,8 @@ export function UniformStory() {
   const reduce = useReducedMotion();
   const inView = useInView(ref, { once: true, margin: '0px 0px -30% 0px' });
   const [run, setRun] = useState(0);
-  const [shown, setShown] = useState(reduce ? log.length : 0);
-  const [mx, setMx] = useState(reduce ? withMx.length : 0);
+  const [shown, setShown] = useState(0);
+  const [mx, setMx] = useState(0);
 
   useEffect(() => {
     if (reduce) {
@@ -94,7 +95,7 @@ export function UniformStory() {
               <motion.li
                 key={i}
                 initial={false}
-                animate={{ opacity: on ? 1 : 0.12, x: on || reduce ? 0 : -8 }}
+                animate={{ opacity: on ? 1 : 0, x: on || reduce ? 0 : -8 }}
                 transition={{ duration: 0.3 }}
                 className="grid grid-cols-[3.25rem_1.5rem_1fr] items-start gap-2 border-b border-dashed border-[#D9CFBD] py-2.5 last:border-b-0"
               >
@@ -135,7 +136,7 @@ export function UniformStory() {
                 <motion.li
                   key={w}
                   initial={false}
-                  animate={{ opacity: i < mx ? 1 : 0.18 }}
+                  animate={{ opacity: i < mx ? 1 : 0 }}
                   transition={{ duration: 0.35 }}
                   className="flex items-start gap-3 border-b border-[color:var(--mx-lapis-80)] py-2.5 last:border-b-0"
                 >

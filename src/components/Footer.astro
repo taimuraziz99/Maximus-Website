@@ -1,4 +1,5 @@
 ---
+import ToTop from './ToTop.astro';
 import Logo from './Logo.astro';
 import Arcade from './Arcade.astro';
 import { site, nav } from '../data/site';
@@ -41,6 +42,7 @@ const year = new Date().getFullYear();
     </div>
   </div>
   <Arcade count={12} class="site-footer__arcade" />
+  <ToTop />
 </footer>
 
 <style>

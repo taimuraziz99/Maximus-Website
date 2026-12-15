@@ -11,7 +11,7 @@ const { title = 'Trusted by institutions that do not take vendor selection light
     <ul class="clients__grid">
       {clients.map((c) => (
         <li>
-          <img src={c.logo} alt={c.name} loading="lazy" decoding="async" />
+          <img src={c.logo} alt={c.name} width={c.w} height={c.h} loading="lazy" decoding="async" />
         </li>
       ))}
     </ul>

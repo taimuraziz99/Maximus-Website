@@ -3,6 +3,8 @@ export interface CaseStudy {
   client: string;
   clientNote: string;
   logo: string;
+  logoW?: number;
+  logoH?: number;
   title: string;
   headline: string;
   summary: string;
@@ -20,6 +22,8 @@ export const caseStudies: CaseStudy[] = [
     clientNote:
       "One of Pakistan's largest private education networks, with 100+ campuses serving hundreds of thousands of students.",
     logo: '/logos/punjab-colleges.webp',
+    logoW: 625,
+    logoH: 320,
     title: 'Institutional book printing for Punjab Group of Colleges',
     headline: '200+ tonnes of paper. 400,000+ textbooks. One order.',
     summary:
@@ -51,6 +55,8 @@ export const caseStudies: CaseStudy[] = [
     clientNote:
       "One of Lahore's largest private universities, with 16,000+ students and 9 faculties.",
     logo: '/logos/ucp.webp',
+    logoW: 161,
+    logoH: 160,
     title: 'Corporate collateral program for University of Central Punjab',
     headline: '12 branded items. 60,000+ units. One delivery date.',
     summary:

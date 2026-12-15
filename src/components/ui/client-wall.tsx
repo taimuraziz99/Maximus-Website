@@ -6,6 +6,8 @@ import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } f
 interface Client {
   name: string;
   logo: string;
+  w?: number;
+  h?: number;
 }
 
 function Tile({ c, i, progress, reduce, k }: { c: Client; i: number; progress: MotionValue<number>; reduce: boolean | null; k: number }) {
@@ -25,7 +27,7 @@ function Tile({ c, i, progress, reduce, k }: { c: Client; i: number; progress: M
         style={reduce ? { borderTopLeftRadius: '999px', borderTopRightRadius: '999px' } : { borderTopLeftRadius: radius, borderTopRightRadius: radius }}
         className="flex aspect-[4/5] items-center justify-center border border-[color:var(--color-line)] bg-[#FBF8F2] p-5 pt-10 md:p-8 md:pt-14"
       >
-        <img src={c.logo} alt={c.name} loading="lazy" decoding="async" className="max-h-20 w-auto max-w-[88%] object-contain mix-blend-multiply md:max-h-28" />
+        <img src={c.logo} alt="" width={c.w} height={c.h} loading="lazy" decoding="async" className="max-h-20 w-auto max-w-[88%] object-contain mix-blend-multiply md:max-h-28" />
       </motion.div>
       <span className="mt-3 block text-center text-sm font-semibold text-[color:var(--color-text-muted)]">{c.name}</span>
     </motion.li>
