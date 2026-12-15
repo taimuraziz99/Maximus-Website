@@ -19,8 +19,6 @@ const catIcons: Record<string, LucideIcon> = {
   'bags-accessories': ShoppingBag,
   'safety-ppe': HardHat,
 };
-// TEMP: ?tiles=a shows the card variant for comparison screenshots.
-const tileVariant = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('tiles') === 'a' ? 'a' : 'b';
 
 /**
  * Build an RFQ: one RFQ is about one thing. Step 1 is a single tap on a
@@ -328,31 +326,6 @@ export function RfqBuilder({ categories, accessKey, redirect, turnaround }: { ca
             {step === 0 && (
               <fieldset className="m-0 border-0 p-0">
                 <legend className="sr-only">Pick a category</legend>
-                {tileVariant === 'a' ? (
-                  <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3" id="rfq-cat" tabIndex={-1}>
-                    {categories.map((c) => {
-                      const on = d.cat === c.slug;
-                      const Icon = catIcons[c.slug] ?? Package;
-                      return (
-                        <button
-                          key={c.slug}
-                          type="button"
-                          aria-pressed={on}
-                          onClick={() => pickCategory(c.slug)}
-                          className={cn(
-                            'group flex flex-col items-center gap-1.5 rounded-lg border px-2 pb-2.5 pt-2.5 text-center transition-colors sm:gap-2 sm:pb-3 sm:pt-4',
-                            on ? 'border-lapis bg-lapis' : 'border-[#D9D0BF] bg-[#FBF8F2] hover:border-lapis hover:bg-white',
-                          )}
-                        >
-                          <span className={cn('grid h-10 w-9 place-items-center rounded-t-full pt-1 transition-colors sm:h-12 sm:w-11', on ? 'bg-terracotta text-limestone' : 'bg-[#E8EDF9] text-lapis group-hover:bg-lapis group-hover:text-limestone')}>
-                            <Icon className="h-[18px] w-[18px] sm:h-5 sm:w-5" strokeWidth={1.75} aria-hidden="true" />
-                          </span>
-                          <span className={cn('text-[0.8125rem] font-bold leading-tight sm:text-[0.9375rem]', on ? 'text-limestone' : 'text-basalt')}>{label(c.slug)}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                ) : (
                   <div className="grid grid-cols-4 gap-x-2 gap-y-3 sm:grid-cols-6 sm:gap-x-3" id="rfq-cat" tabIndex={-1}>
                     {categories.map((c) => {
                       const on = d.cat === c.slug;
@@ -379,7 +352,6 @@ export function RfqBuilder({ categories, accessKey, redirect, turnaround }: { ca
                       );
                     })}
                   </div>
-                )}
                 {errText('cat')}
                 <p className="m-0 mt-3 text-sm text-[color:var(--color-text-muted)]">One RFQ per item. Tap a category to continue.</p>
               </fieldset>
