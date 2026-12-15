@@ -8,7 +8,7 @@ export const site = {
     "Maximus is Pakistan's single-window procurement partner for universities, schools, hospitals, hotels and corporates. One vendor, one PO, one point of contact across twelve categories.",
   email: 'hello@maximuspk.com',
   // Interim public number. Swap for the 0316 MAXIMUS line once it is live.
-  phoneDisplay: '0345 4757833',
+  phoneDisplay: '0345\u00A04757833',
   phoneHref: 'tel:+923454757833',
   whatsappHref: 'https://wa.me/923454757833',
   address: {
