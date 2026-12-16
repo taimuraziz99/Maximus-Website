@@ -55,7 +55,7 @@ const jsonLd = [
     <div class="container supply">
       <div>
         <span class="eyebrow">What we supply</span>
-        <h2>One order, every line item.</h2>
+        <h2>Every line item, handled.</h2>
         <ul class="check-list supply__list">
           {category.items.map((i) => <li>{i}</li>)}
         </ul>
@@ -101,7 +101,7 @@ const jsonLd = [
 
   <section class="section section--surface">
     <div class="container">
-      <h2 class="others__h">Add another category to the same PO</h2>
+      <h2 class="others__h">Pair it with another category</h2>
       <ul class="others">
         {others.map((o) => <li><a href={`/capabilities/${o.slug}/`}>{o.name}</a></li>)}
         <li><a href="/capabilities/">All twelve categories</a></li>
