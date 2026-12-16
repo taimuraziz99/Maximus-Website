@@ -10,8 +10,8 @@ const redirect = new URL('/thank-you/', site.url).href;
 ---
 <form class="rfq" action="https://api.web3forms.com/submit" method="POST" data-rfq>
   <input type="hidden" name="access_key" value={site.web3formsKey} />
-  <input type="hidden" name="subject" value={full ? 'New RFQ from maximuspk.com' : 'New contact request from maximuspk.com'} />
-  <input type="hidden" name="from_name" value="Maximus website" />
+  <input type="hidden" name="subject" value={full ? 'New RFQ from maximuspk.com' : 'Call-back request from maximuspk.com'} data-subject-prefix={full ? 'New RFQ' : 'Call-back request'} />
+  <input type="hidden" name="from_name" value={full ? 'Maximus RFQ form' : 'Maximus call-back'} />
   <input type="hidden" name="redirect" value={redirect} />
   <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" aria-hidden="true" />
 
@@ -136,6 +136,13 @@ const redirect = new URL('/thank-you/', site.url).href;
         if (err) err.hidden = false;
         boxes[0].focus();
         return;
+      }
+      // Put who is asking in the email subject so the inbox shows the request type and name at a glance.
+      const subject = form.querySelector<HTMLInputElement>('input[name="subject"]');
+      if (subject?.dataset.subjectPrefix) {
+        const val = (n: string) => (form.querySelector<HTMLInputElement>(`[name="${n}"]`)?.value || '').trim();
+        const who = [val('name'), val('organisation') || val('phone')].filter(Boolean).join(', ');
+        subject.value = who ? `${subject.dataset.subjectPrefix}: ${who}` : subject.value;
       }
       // Web3Forms takes one value per field name, so join the selected categories.
       if (boxes.length) {
