@@ -16,7 +16,7 @@ interface Props {
 const { title, description = site.description, noindex = false, jsonLd, headerTone = 'light' } = Astro.props;
 const fullTitle = title === site.name ? `${site.name} | Single-window procurement in Pakistan` : `${title} | ${site.name}`;
 const canonical = new URL(Astro.url.pathname, site.url).href;
-const ogImage = new URL('/og-image.png', site.url).href;
+const ogImage = new URL('/og-image-v2.png', site.url).href;
 
 const organization = {
   '@context': 'https://schema.org',
@@ -63,8 +63,10 @@ const ld = [organization, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Maximus: One partner for everything you buy." />
     <meta property="og:locale" content="en_PK" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
 
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
     {site.clarityId && <script is:inline src="/js/clarity.js" data-id={site.clarityId} defer></script>}
