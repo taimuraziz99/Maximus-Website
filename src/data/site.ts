@@ -41,7 +41,7 @@ export const nav = [
 export const stats = [
   { value: '400,000+', label: 'books printed and bound in one order' },
   { value: '150,000+', label: 'branded bags to 11 cities' },
-  { value: '100+', label: 'orders delivered since 2021' },
+  { value: '250+', label: 'orders delivered since 2021' },
   { value: '50+', label: 'pre-qualified suppliers' },
 ];
 

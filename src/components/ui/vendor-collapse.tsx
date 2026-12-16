@@ -34,27 +34,26 @@ function layout(n: number) {
 
 export function VendorCollapse() {
   const [suppliers, setSuppliers] = useState(120);
-  const [orders, setOrders] = useState(4);
   const [merged, setMerged] = useState(false);
   const reduce = useReducedMotion();
 
   const shownSuppliers = suppliers >= MAX ? '200+' : String(suppliers);
   const today = {
-    pos: suppliers * orders,
-    invoices: suppliers * orders,
     contacts: suppliers,
+    registrations: suppliers,
     tax: suppliers,
+    chase: suppliers,
   };
-  const withMx = { pos: 12, invoices: 12, contacts: 1, tax: 1 };
+  const withMx = { contacts: 1, registrations: 1, tax: 1, chase: 1 };
   const shown = merged ? withMx : today;
   const atMax = suppliers >= MAX;
   const fmt = (n: number) => n.toLocaleString('en-US');
 
   const rows: { label: string; key: keyof typeof today }[] = [
-    { label: 'Purchase orders a year', key: 'pos' },
-    { label: 'Invoices to process a year', key: 'invoices' },
     { label: 'Supplier contacts to manage', key: 'contacts' },
+    { label: 'Supplier registrations to maintain', key: 'registrations' },
     { label: 'Tax and compliance files', key: 'tax' },
+    { label: 'Places to chase an order', key: 'chase' },
   ];
 
   const dots = useMemo(() => layout(suppliers), [suppliers]);
@@ -80,26 +79,10 @@ export function VendorCollapse() {
             className="mt-3 w-full accent-[var(--mx-terracotta)]"
           />
         </label>
-        <label className="block">
-          <span className="flex justify-between text-[0.95rem] font-semibold text-basalt">
-            Orders a year with each <strong className="text-lapis">{orders}</strong>
-          </span>
-          <input
-            type="range"
-            min={1}
-            max={12}
-            value={orders}
-            onChange={(e) => {
-              setOrders(+e.target.value);
-              setMerged(false);
-            }}
-            className="mt-3 w-full accent-[var(--mx-terracotta)]"
-          />
-        </label>
 
         <dl className="m-0 grid grid-cols-2 gap-px border border-[color:var(--color-line)] bg-[color:var(--color-line)]">
           {rows.map((r) => (
-            <div key={r.key} className="flex flex-col-reverse bg-[color:var(--color-surface)] p-4">
+            <div key={r.key} className="flex flex-col-reverse justify-end bg-[color:var(--color-surface)] p-4">
               <dt className="text-sm text-[color:var(--color-text-muted)]">{r.label}</dt>
               <dd className="m-0 text-3xl font-extrabold tracking-tight text-lapis">
                 <AnimatePresence mode="popLayout" initial={false}>
@@ -121,7 +104,7 @@ export function VendorCollapse() {
             </div>
           ))}
         </dl>
-        <p className="m-0 text-sm text-[color:var(--color-text-muted)]">With Maximus: one consolidated PO and one invoice a month, across every category.</p>
+        <p className="m-0 text-sm text-[color:var(--color-text-muted)]">With Maximus: your POs and invoices work as usual, but every one of them runs through one partner, one contact and one supplier file.</p>
 
         <div className="flex flex-wrap gap-3">
           <button type="button" className="btn btn--primary" onClick={() => setMerged((m) => !m)} aria-pressed={merged}>
@@ -195,7 +178,7 @@ export function VendorCollapse() {
                 <div className="flex aspect-[3/4] flex-col items-center justify-end rounded-t-full bg-lapis p-6 text-center">
                   <span className="text-xs font-extrabold uppercase tracking-wider text-sky">One partner</span>
                   <span className="mt-1 text-2xl font-extrabold tracking-tight text-limestone">Maximus</span>
-                  <span className="mt-1 text-sm text-[color:var(--mx-lapis-20)]">One PO, one invoice a month</span>
+                  <span className="mt-1 text-sm text-[color:var(--mx-lapis-20)]">Every order, one relationship</span>
                 </div>
               </div>
             </motion.div>

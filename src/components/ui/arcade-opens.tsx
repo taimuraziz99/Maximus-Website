@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { motion, useInView, useReducedMotion } from 'motion/react';
-import { BookOpen, Gift, Megaphone, Shirt, Package, ClipboardList } from 'lucide-react';
+import { BookOpen, Gift, Shirt, Package, Armchair, ClipboardList } from 'lucide-react';
 
 /**
  * "The arcade opens": a row of closed arches rises, each one opens to reveal
@@ -10,9 +10,9 @@ import { BookOpen, Gift, Megaphone, Shirt, Package, ClipboardList } from 'lucide
 const items = [
   { name: 'Printing and publishing', line: 'Textbooks, brochures, annual reports, stationery', href: '/capabilities/printing-publishing/', Icon: BookOpen },
   { name: 'Corporate gifting', line: 'Premium gifts, event giveaways, branded merchandise', href: '/capabilities/corporate-gifting/', Icon: Gift },
-  { name: 'Promotional print and POS', line: 'Flexes, standees, signage, retail displays', href: '/capabilities/promotional-print-pos/', Icon: Megaphone },
   { name: 'Uniforms and apparel', line: 'Staff uniforms, school wear, branded apparel', href: '/capabilities/uniforms-apparel/', Icon: Shirt },
   { name: 'Packaging at scale', line: 'Cartons, mailer boxes, retail and food packaging', href: '/capabilities/packaging/', Icon: Package },
+  { name: 'Furniture and fit-out', line: 'Workstations, conference rooms, classroom and hostel furniture', href: '/capabilities/furniture-fit-out/', Icon: Armchair },
   { name: 'Monthly consumables', line: 'Stationery, pantry, cleaning, monthly restock', href: '/capabilities/office-consumables/', Icon: ClipboardList },
 ];
 

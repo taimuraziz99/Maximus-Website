@@ -4,7 +4,7 @@ import PageHero from '../../components/PageHero.astro';
 import ArchFrame from '../../components/ArchFrame.astro';
 import Faq from '../../components/Faq.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { pageCategories, type Category } from '../../data/categories';
+import { pageCategories, coreCategories, type Category } from '../../data/categories';
 import { caseStudies } from '../../data/caseStudies';
 
 export function getStaticPaths() {
@@ -13,7 +13,7 @@ export function getStaticPaths() {
 
 const { category } = Astro.props as { category: Category };
 const study = category.proof ? caseStudies.find((s) => s.slug === category.proof!.caseStudy) : undefined;
-const others = pageCategories.filter((c) => c.slug !== category.slug);
+const others = coreCategories.filter((c) => c.slug !== category.slug);
 
 const jsonLd = [
   {

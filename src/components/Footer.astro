@@ -3,7 +3,7 @@ import ToTop from './ToTop.astro';
 import Logo from './Logo.astro';
 import Arcade from './Arcade.astro';
 import { site, nav } from '../data/site';
-import { pageCategories } from '../data/categories';
+import { coreCategories } from '../data/categories';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
@@ -23,7 +23,7 @@ const year = new Date().getFullYear();
       <div>
         <h2 class="site-footer__h">Capabilities</h2>
         <ul>
-          {pageCategories.map((c) => <li><a href={`/capabilities/${c.slug}/`}>{c.name}</a></li>)}
+          {coreCategories.map((c) => <li><a href={`/capabilities/${c.slug}/`}>{c.name}</a></li>)}
           <li><a href="/capabilities/">All twelve categories</a></li>
         </ul>
       </div>
