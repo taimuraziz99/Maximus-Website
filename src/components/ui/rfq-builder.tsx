@@ -703,7 +703,7 @@ function Slip({
         <div className={cn('mt-3 pt-4', rule)}>
           <div className="flex items-center justify-between text-sm">
             <span className="font-semibold text-basalt">Step {step + 1} of 4</span>
-            <span className={muted}>One PO, one invoice</span>
+            <span className={muted}>One point of contact</span>
           </div>
           <div className="mt-2 grid grid-cols-4 gap-1" aria-hidden="true">
             {[0, 1, 2, 3].map((i) => (

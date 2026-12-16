@@ -41,7 +41,7 @@ import { site, stats } from '../data/site';
         <span class="eyebrow">Operating capacity</span>
         <h2>How a lean team delivers at scale.</h2>
       </div>
-      <div class="layout-grid grid--2">
+      <div class="layout-grid cap-2x2">
         <div class="card"><h3>Leadership</h3><p class="muted">Direct founder engagement on every account. Decisions get made on the call, not escalated.</p></div>
         <div class="card"><h3>Operations</h3><p class="muted">An in-house delivery and logistics team handles pickup, consolidation, warehousing and last-mile delivery across Punjab.</p></div>
         <div class="card"><h3>Supplier network</h3><p class="muted">50+ pre-qualified suppliers and manufacturers across all twelve categories, with pre-negotiated rate cards and proven track records.</p></div>
@@ -107,6 +107,15 @@ import { site, stats } from '../data/site';
   .about-stats div {
     display: flex;
     flex-direction: column-reverse;
+    justify-content: flex-end;
+  }
+  .cap-2x2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @media (max-width: 40rem) {
+    .cap-2x2 {
+      grid-template-columns: 1fr;
+    }
   }
   .about-stats dd {
     margin: 0;
