@@ -14,7 +14,7 @@ interface Stat {
 const stats: Stat[] = [
   { to: 400000, suffix: '+', label: 'books in a single order', note: '90 million+ pages, printed and bound' },
   { to: 650000, suffix: '+', label: 'exam answer sheets', note: 'Serial-numbered, for one university' },
-  { to: 150000, suffix: '+', label: 'branded bags, 11 cities', note: 'The first 16,000+ reached 10 campuses in 4 days' },
+  { to: 150000, suffix: '+', label: 'branded bags, 11 cities', note: 'The first 16,000+ reached 10 cities in 4 days' },
   { to: 130000, suffix: '+', label: 'branded items in one order', note: '15 different products' },
   { to: 4, suffix: ' years', label: 'of monthly supply', note: 'One head office, one invoice a month' },
 ];

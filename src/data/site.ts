@@ -57,3 +57,11 @@ export const clients = [
   { name: 'Stylo', logo: '/logos/stylo.webp', w: 849, h: 320 },
   { name: 'Noon Academy', logo: '/logos/noon.webp', w: 1475, h: 320 },
 ];
+
+/** The four steps from first call to first order. One source for every page. */
+export const startSteps = [
+  { n: '01', title: 'Discovery call', time: '30 minutes', body: 'Your current procurement, priority categories, pain points and timing.' },
+  { n: '02', title: 'Tailored proposal', time: 'Within 7 days', body: 'A specific program for one or two priority categories. Real numbers, timelines and samples.' },
+  { n: '03', title: 'Pilot order', time: '2 to 4 weeks', body: 'A small first order so you see exactly how we work before you commit volume.' },
+  { n: '04', title: 'Scale and expand', time: 'Month 2 onwards', body: 'Multi-category supply or higher-volume programs once trust is earned.' },
+];

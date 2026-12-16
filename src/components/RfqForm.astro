@@ -113,7 +113,7 @@ const redirect = new URL('/thank-you/', site.url).href;
       {full ? (
         <>Have a spec sheet or BOQ? Email it to <a href={`mailto:${site.email}`}>{site.email}</a> after sending this form. </>
       ) : null}
-      We reply within {site.rfqTurnaround}. See our <a href="/privacy/">privacy policy</a>.
+      {full ? <>We reply within {site.rfqTurnaround}.</> : <>We call back within one working day.</>} See our <a href="/privacy/">privacy policy</a>.
     </p>
   </div>
 </form>

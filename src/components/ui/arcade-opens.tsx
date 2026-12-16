@@ -33,7 +33,7 @@ function Arch({ i, open, item, keystone, reduce }: { i: number; open: boolean; i
       )}
       <a
         href={item.href}
-        className="group relative flex aspect-[1/2] flex-col justify-end overflow-hidden rounded-t-full bg-limestone p-4 text-basalt no-underline transition-transform hover:-translate-y-1 md:p-5"
+        className="group relative flex aspect-[4/5] flex-col justify-end md:aspect-[1/2] overflow-hidden rounded-t-full bg-limestone p-4 text-basalt no-underline transition-transform hover:-translate-y-1 md:p-5"
       >
         {/* Closed state: a lapis shade over the limestone arch that fades away, so the text always sits on limestone. */}
         <motion.span
@@ -50,8 +50,8 @@ function Arch({ i, open, item, keystone, reduce }: { i: number; open: boolean; i
           className="flex flex-col gap-2"
         >
           <Icon className="h-6 w-6 text-brick md:h-7 md:w-7" aria-hidden="true" />
-          <span className="min-h-[2.5em] text-[0.95rem] font-extrabold leading-tight tracking-tight text-lapis md:text-lg">{item.name}</span>
-          <span className="hidden min-h-[6em] text-sm leading-normal text-[color:var(--color-text-muted)] md:block">{item.line}</span>
+          <span className="text-[0.95rem] md:min-h-[2.5em] font-extrabold leading-tight tracking-tight text-lapis md:text-lg">{item.name}</span>
+          <span className="block text-[0.8125rem] leading-snug text-[color:var(--color-text-muted)] md:min-h-[6em] md:text-sm md:leading-normal">{item.line}</span>
         </motion.span>
       </a>
     </motion.div>
@@ -79,7 +79,7 @@ export function ArcadeOpens() {
             Different products, different specs. One relationship. <a href="/capabilities/" className="font-bold">See all twelve categories</a>
           </p>
         </div>
-        <div ref={ref} className="mt-12 grid grid-cols-3 gap-3 md:mt-16 md:grid-cols-6 md:gap-5">
+        <div ref={ref} className="mt-12 grid grid-cols-2 gap-3 md:mt-16 md:grid-cols-6 md:gap-5">
           {items.map((item, i) => (
             <Arch key={item.href} i={i} open={open} item={item} keystone={i === 1} reduce={reduce} />
           ))}

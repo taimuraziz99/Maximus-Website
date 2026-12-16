@@ -139,8 +139,8 @@ function TrailArt({ play }: { play: boolean }) {
 const items = [
   { title: 'Every invoice, easy to trace', body: 'Separate invoices for separate orders, all from one registered supplier and matched to your POs. Finance always knows what is paid and what is pending.', Art: InvoicesArt },
   { title: 'One number to call', body: 'No vendor list to manage. One person knows your order, your specs and your deadline.', Art: ContactsArt },
-  { title: 'Specs that remember', body: 'Approved specs are kept on file, so next term’s order is a reorder, not a fresh brief.', Art: SpecArt },
-  { title: 'A paper trail that is audit-ready', body: 'PO, sales tax invoice and delivery note for every order, filed together and ready when audit asks.', Art: TrailArt },
+  { title: 'Specs that remember', body: 'Approved specs are kept on file, so next term\'s order is a reorder, not a fresh brief.', Art: SpecArt },
+  { title: 'Audit-ready paper trail', body: 'PO, sales tax invoice and delivery note for every order, filed together and ready when audit asks.', Art: TrailArt },
 ];
 
 export function BenefitLoops() {

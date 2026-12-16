@@ -43,8 +43,10 @@ import { coreCategories, hubOnlyCategories } from '../../data/categories';
             <ul class="check-list">
               {c.items.map((i) => <li>{i}</li>)}
             </ul>
-            {c.page && <a href={`/capabilities/${c.slug}/`}>See the full category</a>}
-            <a href={`/build-an-rfq/?category=${c.slug}`}>Build an RFQ for this category</a>
+            <p class="more__links">
+              {c.page && <a href={`/capabilities/${c.slug}/`}>See the full category</a>}
+              <a href={`/build-an-rfq/?category=${c.slug}`}>Build an RFQ for this category</a>
+            </p>
           </article>
         ))}
       </div>
@@ -105,5 +107,11 @@ import { coreCategories, hubOnlyCategories } from '../../data/categories';
   .more__item a {
     font-weight: var(--mx-weight-ui);
     font-size: 0.9375rem;
+  }
+  .more__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin: 0;
   }
 </style>

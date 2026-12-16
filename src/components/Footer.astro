@@ -135,4 +135,10 @@ const year = new Date().getFullYear();
       grid-template-columns: 1fr;
     }
   }
+  /* Keep the base line clear of the back-to-top button on phones. */
+  @media (max-width: 47.99rem) {
+    .site-footer__base {
+      padding-right: 4rem;
+    }
+  }
 </style>
