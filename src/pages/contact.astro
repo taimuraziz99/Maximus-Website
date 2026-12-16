@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import RfqForm from '../components/RfqForm.astro';
+import PdfButton from '../components/PdfButton.astro';
 import { site } from '../data/site';
 ---
 <Base title="Contact" description="Call or email Maximus, or visit us in Gulberg III, Lahore." headerTone="inverse">
@@ -15,6 +16,13 @@ import { site } from '../data/site';
           <div><dt>Office</dt><dd>{site.address.street}<br />{site.address.city}, Pakistan<br /><a href={site.mapsHref} rel="noopener">Open in Google Maps</a></dd></div>
         </dl>
         <p class="contact__rfq">Have a specific requirement? The <a href="/build-an-rfq/">RFQ builder</a> gets you a faster, more accurate answer.</p>
+        {site.capabilityPdf && (
+          <div class="contact__pdf">
+            <h2 class="contact__pdf-h">Want the full picture first?</h2>
+            <p>Our capability statement covers all twelve categories, how we work and who we work with. Share it with your team.</p>
+            <PdfButton />
+          </div>
+        )}
       </div>
       <div class="card">
         <h2 class="contact__h">Ask for a call back</h2>
@@ -25,6 +33,21 @@ import { site } from '../data/site';
 </Base>
 
 <style>
+  .contact__pdf {
+    margin-top: 2.5rem;
+    padding: 1.75rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-left: 4px solid var(--mx-terracotta);
+  }
+  .contact__pdf-h {
+    font-size: 1.25rem;
+    margin: 0 0 0.5rem;
+  }
+  .contact__pdf p {
+    color: var(--color-text-muted);
+    margin: 0 0 1.25rem;
+  }
   .contact__grid {
     display: grid;
     grid-template-columns: 1fr 1.2fr;

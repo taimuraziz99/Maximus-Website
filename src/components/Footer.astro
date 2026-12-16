@@ -2,6 +2,7 @@
 import ToTop from './ToTop.astro';
 import Logo from './Logo.astro';
 import Arcade from './Arcade.astro';
+import PdfButton from './PdfButton.astro';
 import { site, nav } from '../data/site';
 import { coreCategories } from '../data/categories';
 const year = new Date().getFullYear();
@@ -12,7 +13,10 @@ const year = new Date().getFullYear();
       <div class="site-footer__brand">
         <Logo variant="reversed" width={170} />
         <p>Single-window procurement for Pakistan's institutions. One partner for everything you buy.</p>
-        <a href="/build-an-rfq/" class="btn btn--primary">Build an RFQ</a>
+        <div class="site-footer__ctas">
+          <a href="/build-an-rfq/" class="btn btn--primary">Build an RFQ</a>
+          <PdfButton class="site-footer__pdf" />
+        </div>
       </div>
       <div>
         <h2 class="site-footer__h">Company</h2>
@@ -33,7 +37,6 @@ const year = new Date().getFullYear();
           <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
           <li><a href={site.phoneHref} class="nowrap">{site.phoneDisplay}</a></li>
           <li>{site.address.street}, {site.address.city}</li>
-          {site.capabilityPdf && <li><a href={site.capabilityPdf} download>Capability statement (PDF)</a></li>}
         </ul>
       </div>
     </div>
@@ -47,6 +50,20 @@ const year = new Date().getFullYear();
 </footer>
 
 <style>
+  .site-footer__ctas {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  .site-footer :global(.site-footer__pdf) {
+    color: var(--mx-limestone);
+  }
+  .site-footer :global(.site-footer__pdf:hover) {
+    background: var(--mx-limestone);
+    border-color: var(--mx-limestone);
+    color: var(--mx-lapis);
+  }
   .site-footer {
     background: var(--mx-lapis);
     color: var(--mx-limestone);
