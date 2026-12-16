@@ -1,0 +1,33 @@
+---
+import { site } from '../data/site';
+interface Props {
+  class?: string;
+  label?: string;
+}
+const { class: cls = '', label = 'Capability statement' } = Astro.props;
+---
+{site.capabilityPdf && (
+  <a href={site.capabilityPdf} class:list={['btn btn--ghost pdf-btn', cls]} download>
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3" /><path d="m7 10 5 5 5-5" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></svg>
+    <span>{label}</span>
+    <span class="pdf-btn__meta">PDF</span>
+  </a>
+)}
+
+<style>
+  .pdf-btn {
+    white-space: nowrap;
+  }
+  .pdf-btn svg {
+    flex: none;
+  }
+  .pdf-btn__meta {
+    font-size: 0.75rem;
+    font-weight: var(--mx-weight-head);
+    letter-spacing: 0.08em;
+    padding: 0.15rem 0.4rem;
+    border: 1px solid currentColor;
+    border-radius: 0.25rem;
+    opacity: 0.8;
+  }
+</style>
