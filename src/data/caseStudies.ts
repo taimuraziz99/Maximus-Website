@@ -27,7 +27,7 @@ export const caseStudies: CaseStudy[] = [
     title: 'Institutional book printing for Punjab Group of Colleges',
     headline: '200+ tonnes of paper. 400,000+ textbooks. One order.',
     summary:
-      'Paper was most of the cost, so the job was won or lost on paper buying. Four mills priced, 12,000+ reams bought and 90 million+ pages tracked through printing and binding, self-financed.',
+      'Paper was most of the cost, so the job was won or lost on paper buying. Four mills priced, 12,000+ reams bought and 90 million+ pages tracked through printing and binding.',
     category: 'printing-publishing',
     metrics: [
       { value: '400,000+', label: 'books in a single order' },
@@ -44,10 +44,10 @@ export const caseStudies: CaseStudy[] = [
       'Multi-location distribution across the campus network',
       'Full inventory tracking and delivery documentation per campus',
       'Direct coordination with the academic team on content changes and reprints',
-      'Self-financed execution, with no advance required from the client',
+      'Production funded by Maximus',
     ],
     result:
-      '400,000+ books and 90 million+ pages printed, bound and delivered in a single order, self-financed, with the same paper and finish on every copy and no academic-year disruption.',
+      '400,000+ books and 90 million+ pages printed, bound and delivered in a single order, with the same paper and finish on every copy and no academic-year disruption.',
   },
   {
     slug: 'university-of-central-punjab',
@@ -66,7 +66,7 @@ export const caseStudies: CaseStudy[] = [
       { value: '60,000+', label: 'branded units per cycle' },
       { value: '12', label: 'distinct SKUs' },
       { value: 'PKR 26M', label: 'in repeat business' },
-      { value: '3', label: 'repeat engagements over 5 years' },
+      { value: '3', label: 'programs since 2022' },
     ],
     challenge:
       'An annual program of 12 branded items, including notebooks, notepads, gift bags in three variants, wall clocks, mugs and pens, at 5,000 units per item. Each SKU has its own supplier, material spec, branding requirement and production timeline, and all of them converge on a single delivery date. One item wrong means the program is incomplete.',
@@ -78,6 +78,6 @@ export const caseStudies: CaseStudy[] = [
       'On-time, consolidated delivery of the complete program',
     ],
     result:
-      'Three annual programs completed, 60,000+ branded units per cycle and PKR 26M in repeat business from a single institutional client. Zero failed deliveries.',
+      'Three programs completed since 2022, 60,000+ branded units per cycle and PKR 26M in repeat business from a single institutional client. Zero failed deliveries.',
   },
 ];

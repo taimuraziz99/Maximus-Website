@@ -4,22 +4,17 @@ import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { VendorCollapse } from '../components/ui/vendor-collapse';
 import { BenefitLoops } from '../components/ui/benefit-loops';
+import { startSteps as steps } from '../data/site';
 
 const levers = [
   { title: 'Demand forecasting and bulk pre-buying', body: 'For recurring categories (uniforms at the start of the academic year, gifting at Eid, stationery every month) we forecast your annual demand and buy when supplier capacity is high and raw materials are cheapest. The savings show up in your invoices, not in our margin.' },
   { title: 'Volume aggregation across categories', body: 'Spend spread across dozens of small suppliers never reaches the volume thresholds for the best pricing tiers. We consolidate it, hit those thresholds and pass the savings back. Bulk economics on small orders.' },
   { title: 'Specification standardisation', body: 'We help your team cut SKU variety where it adds no value: one uniform spec across departments instead of three, standard notebook sizes, common gift items across regions. Less complexity, more volume per item, lower unit cost.' },
-  { title: 'Spend analytics and insights', body: 'Quarterly reports show where your spend goes by category, which unit costs have crept up, where consumption is rising and where consolidation would pay off. Most clients see this analysis for the first time with us.' },
+  { title: 'Spend analytics and insights', body: 'On long-term contracts, quarterly reports show where your spend goes by category, which unit costs have crept up, where consumption is rising and where consolidation would pay off. Most clients see this analysis for the first time with us.' },
   { title: 'Tail-spend management', body: 'Most procurement effort goes on dozens of small orders that cost a fortune in admin. We absorb that long tail into one managed program so your team can focus on strategic spend.' },
   { title: 'Cost avoidance, made visible', body: 'Price hikes that did not happen, stock-outs that did not disrupt operations and compliance penalties that never arrived do not show up on a P&L. We document them in your quarterly review so leadership can see the value.' },
 ];
 
-const steps = [
-  { n: '01', title: 'Discovery call', time: '30 minutes', body: 'We learn your current procurement landscape, priority categories, pain points and timing.' },
-  { n: '02', title: 'Tailored proposal', time: 'Within 7 days', body: 'A specific program for your needs in one or two priority categories. Real numbers, real timelines, real samples.' },
-  { n: '03', title: 'Pilot order', time: '2 to 4 weeks', body: 'A small first order to prove execution before you scale. Low commitment, high signal.' },
-  { n: '04', title: 'Scale and expand', time: 'Month 2 onwards', body: 'Once trust is established, we expand into multi-category supply or higher-volume programs.' },
-];
 ---
 <Base title="How we work" description="The single-window procurement model: one partner, one point of contact, one quality standard, plus six ways Maximus actively lowers what you spend." headerTone="inverse">
   <PageHero
@@ -70,7 +65,7 @@ const steps = [
       <div class="section-head">
         <span class="eyebrow">Beyond fulfilment</span>
         <h2>Six ways we lower what you spend.</h2>
-        <p class="lede">A vendor delivers what you order. A procurement partner reduces what you need to order, finds savings you did not know existed and gives you the data to decide better. Measurable savings, documented quarterly.</p>
+        <p class="lede">A vendor delivers what you order. A procurement partner reduces what you need to order, finds savings you did not know existed and gives you the data to decide better. Measurable savings, documented quarterly on long-term contracts.</p>
       </div>
       <div class="levers-list">
         {levers.map((l, i) => (

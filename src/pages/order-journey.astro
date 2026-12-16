@@ -11,28 +11,28 @@ const stages: Stage[] = [
     title: 'Your request lands with a person, not a portal.',
     time: 'Day 1',
     body: 'Send a rough list, a spec sheet or a BOQ through the RFQ builder, a call or an email. The founder reads it, and if anything is unclear you get a call, not a ticket number.',
-    points: ['Every category on one request', 'Rough lists are fine; we help shape the spec', `Quotation within ${site.rfqTurnaround}`],
+    points: ['Mixed lists welcome: send the whole BOQ', 'Rough lists are fine; we help shape the spec', `Quotation within ${site.rfqTurnaround}`],
   },
   {
     n: '02',
     title: 'We turn the brief into a spec and a sample.',
     time: 'Week 1',
     body: 'We pick the right suppliers from a network of 50+ pre-qualified makers, then develop concepts and physical samples for each item so you can hold what you are buying before you commit.',
-    points: ['Supplier matched per item, not per order', 'Material, size and branding confirmed', 'Physical samples for every SKU'],
+    points: ['Supplier matched per item, not per order', 'Material, size and branding confirmed', 'A sample or proof for every item'],
   },
   {
     n: '03',
     title: 'Nothing is produced until you sign off.',
     time: 'Approval',
     body: 'You review samples and the final spec with your team. Changes happen here, where they are cheap, not after thousands of units are made.',
-    points: ['Review cycles until it is right', 'Spec locked in writing', 'Delivery dates and locations agreed'],
+    points: ['Review rounds agreed up front', 'Spec locked in writing', 'Delivery dates and locations agreed'],
   },
   {
     n: '04',
     title: 'Production runs in parallel, managed as one program.',
     time: 'Production',
     body: 'Large or multi-item orders are split across several presses and makers at once, so fifteen SKUs or 400,000+ books converge on the same delivery date. Where it helps, we can fund large orders ourselves, so production starts before your payment cycle does.',
-    points: ['Multi-supplier coordination', 'Progress tracked against your deadline', 'Self-funding available on large orders'],
+    points: ['Multi-supplier coordination', 'Progress tracked against your deadline', 'Funding available on large orders'],
   },
   {
     n: '05',
@@ -45,20 +45,20 @@ const stages: Stage[] = [
     n: '06',
     title: 'Consolidated, then delivered to every location.',
     time: 'Delivery',
-    body: 'Our in-house team handles pickup, consolidation, warehousing and last-mile delivery across Punjab, with partner logistics for Karachi, Islamabad and beyond. One delivery schedule, with records per site.',
+    body: 'Our in-house team handles pickup, consolidation and last-mile delivery across Punjab, with storage available on long-term contracts and with partner logistics for Karachi, Islamabad and beyond. One delivery schedule, with records per site.',
     points: ['One consolidated delivery plan', 'Per-location delivery documentation', 'Lahore and Punjab in-house, nationwide by project'],
   },
   {
     n: '07',
-    title: 'Clean invoices, full paperwork, and a quarterly review.',
+    title: 'Clean invoices and full paperwork, every time.',
     time: 'After delivery',
-    body: 'Every order is invoiced with audit-ready tax documentation from an FBR Active Filer. For ongoing clients, a quarterly review shows where your spend went, where unit costs moved and the savings we documented.',
-    points: ['An invoice for every order, easy to reconcile', 'FBR-compliant documentation', 'Measurable savings, documented quarterly'],
+    body: 'Every order is invoiced with audit-ready tax documentation from an FBR Active Filer. On long-term contracts, a quarterly review shows where your spend went, where unit costs moved and the savings we documented.',
+    points: ['An invoice for every order, easy to reconcile', 'FBR-compliant documentation', 'Quarterly savings review on long-term contracts'],
   },
 ];
 ---
 <Base title="How an order moves" description="Follow a Maximus order from request to delivery: spec and sampling, approval, multi-supplier production, quality control, consolidated delivery and full paperwork." headerTone="inverse">
-  <PageHero eyebrow="Order journey" title="How an order moves through one door." lede="Seven stages, one point of contact the whole way. Scroll to follow an order from the first message to the quarterly review." />
+  <PageHero eyebrow="Order journey" title="How an order moves through one door." lede="Seven stages, one point of contact the whole way. Scroll to follow an order from the first message to the final paperwork." />
   <section class="section">
     <div class="container">
       <OrderJourney stages={stages} client:visible />

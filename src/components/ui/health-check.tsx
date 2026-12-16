@@ -156,7 +156,7 @@ export function HealthCheck({ accessKey, variant = 'band' }: { accessKey: string
       <AnimatePresence mode="wait" initial={false}>
         {s.stage === 'intro' && (
           <motion.div key="intro" {...fade}>
-            <span className="eyebrow">Procurement health check</span>
+            {variant === 'band' && <span className="eyebrow">Procurement health check</span>}
             <h2 className="max-w-[20ch]">What eats your team's time?</h2>
             <p className="lede">Tap everything that sounds familiar.</p>
             <div className="mt-6 flex flex-wrap gap-2.5" role="group" aria-label="What eats your team's time">

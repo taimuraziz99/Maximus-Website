@@ -12,7 +12,7 @@ const show = !path.startsWith('/health-check');
       <span class="site-banner__key" aria-hidden="true"></span>
       <p>
         <span class="site-banner__new">New</span>
-        How fragmented is your purchasing? <a href="/health-check/">Take the 2-minute health check <span aria-hidden="true">&rarr;</span></a>
+        <span class="site-banner__q">How fragmented is your purchasing? </span><a href="/health-check/">Take the 2-minute health check <span aria-hidden="true">&rarr;</span></a>
       </p>
       <button type="button" class="site-banner__close" aria-label="Dismiss announcement">&times;</button>
     </div>
@@ -89,6 +89,15 @@ const show = !path.startsWith('/health-check');
   }
   @media print {
     .site-banner {
+      display: none;
+    }
+  }
+  @media (max-width: 40rem) {
+    .site-banner {
+      font-size: 0.875rem;
+    }
+    .site-banner__q,
+    .site-banner__key {
       display: none;
     }
   }

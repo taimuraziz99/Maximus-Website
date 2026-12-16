@@ -19,7 +19,7 @@ export const rfqCategories: Record<string, { label: string; buy: string[] }> = {
     buy: ['Staff uniforms', 'School uniforms', 'Hospital scrubs', 'Polos and T-shirts', 'Jackets and hoodies', 'Sportswear', 'Caps'],
   },
   'office-consumables': {
-    label: 'Office supplies',
+    label: 'Consumables',
     buy: ['Stationery', 'Paper and toner', 'Cleaning supplies', 'Pantry and groceries', 'A monthly bundle'],
   },
   packaging: {

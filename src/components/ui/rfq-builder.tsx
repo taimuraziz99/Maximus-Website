@@ -353,7 +353,7 @@ export function RfqBuilder({ categories, accessKey, redirect, turnaround }: { ca
                     })}
                   </div>
                 {errText('cat')}
-                <p className="m-0 mt-3 text-sm text-[color:var(--color-text-muted)]">One RFQ per item. Tap a category to continue.</p>
+                <p className="m-0 mt-3 text-sm text-[color:var(--color-text-muted)]">Start with one category. Got a mixed list? Attach it in step 2.</p>
               </fieldset>
             )}
 

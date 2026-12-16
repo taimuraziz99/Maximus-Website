@@ -4,6 +4,13 @@ interface Props {
   title?: string;
 }
 const { title = "Trusted by institutions that don't take procurement lightly." } = Astro.props;
+// Optical sizing: give every logo roughly the same visual area, so wide wordmarks
+// don't shout and square crests don't shrink to a smudge.
+const size = (w = 1, h = 1) => {
+  const aspect = w / h;
+  const width = 6 * Math.sqrt(aspect);
+  return `width:min(${width.toFixed(2)}rem,100%);height:auto`;
+};
 ---
 <section class="clients section" aria-labelledby="clients-title">
   <div class="container">
@@ -11,7 +18,7 @@ const { title = "Trusted by institutions that don't take procurement lightly." }
     <ul class="clients__grid">
       {clients.map((c) => (
         <li>
-          <img src={c.logo} alt={c.name} width={c.w} height={c.h} loading="lazy" decoding="async" />
+          <img src={c.logo} alt={c.name} width={c.w} height={c.h} style={size(c.w, c.h)} loading="lazy" decoding="async" />
         </li>
       ))}
     </ul>
@@ -35,7 +42,7 @@ const { title = "Trusted by institutions that don't take procurement lightly." }
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     border-top: 1px solid var(--color-line);
     border-left: 1px solid var(--color-line);
   }
@@ -49,13 +56,11 @@ const { title = "Trusted by institutions that don't take procurement lightly." }
     min-height: 8rem;
   }
   .clients__grid img {
-    max-height: 4.25rem;
     max-width: 100%;
-    width: auto;
     object-fit: contain;
     filter: grayscale(1);
     mix-blend-mode: multiply;
-    opacity: 0.8;
+    opacity: 0.9;
     transition: filter 0.2s ease, opacity 0.2s ease;
   }
   .clients__grid li:hover img {

@@ -51,7 +51,7 @@ export const categories: Category[] = [
       'Branded stationery and letterheads',
       'Notebooks and notepads',
       'Large-format printing',
-      'Signage and point-of-sale design',
+      'Book design and layout',
     ],
     page: true,
     headline: 'Printing at the scale of a whole campus network.',
@@ -107,7 +107,7 @@ export const categories: Category[] = [
     page: true,
     headline: 'Branded merchandise, from first sample to final carton.',
     intro:
-      'We run the whole collateral program: concept, sampling, approval, mass production across several suppliers and a consolidated, quality-checked delivery. Twelve SKUs arrive together, on brand, on the date you set.',
+      'We run the whole collateral program: concept, sampling, approval, mass production across several suppliers and a consolidated, quality-checked delivery. Every SKU arrives together, on brand, on the date you set.',
     seoTitle: 'Corporate gifts and branded merchandise supplier',
     seoDescription:
       'Corporate gifting, branded merchandise and collateral programs for institutions and corporates in Pakistan. Concept, sampling, production and delivery through one partner.',
@@ -127,7 +127,7 @@ export const categories: Category[] = [
     ],
     proof: {
       caseStudy: 'university-of-central-punjab',
-      line: 'PKR 26M in repeat business from University of Central Punjab over three annual programs.',
+      line: 'PKR 26M in repeat business from University of Central Punjab across three programs since 2022.',
     },
     faqs: [
       {
@@ -159,7 +159,7 @@ export const categories: Category[] = [
     core: false,
     headline: 'Marketing collateral that shows up everywhere at once.',
     intro:
-      'Campaign launches, branch rollouts and admissions seasons need the same materials in many places on the same day. We produce, check and install promotional print and POS across your locations under one order.',
+      'Campaign launches, branch rollouts and admissions seasons need the same materials in many places on the same day. We produce, check and install it at every location, on one rollout plan.',
     seoTitle: 'Promotional print, signage and POS supplier',
     seoDescription:
       'Flexes, standees, banners, neon signage and retail POS materials for campaigns and branch rollouts across Pakistan, through one partner.',
@@ -240,7 +240,7 @@ export const categories: Category[] = [
       },
       {
         title: 'Consumption tracked',
-        body: 'Quarterly reports show where usage is rising and where unit costs have crept up.',
+        body: 'On long-term programs, quarterly reports show where usage is rising and where unit costs have crept up.',
       },
       {
         title: 'Never run out',
@@ -287,7 +287,7 @@ export const categories: Category[] = [
   {
     slug: 'it-equipment',
     name: 'IT equipment and devices',
-    short: 'Laptops, desktops, mobile devices, peripherals and accessories, with vendor coordination and delivery.',
+    short: 'Laptops, desktops, mobile devices, peripherals and accessories, with supplier coordination and delivery.',
     items: ['Laptops and desktops', 'Mobile devices', 'Peripherals', 'Accessories'],
   },
   {
