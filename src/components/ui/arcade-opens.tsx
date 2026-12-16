@@ -8,12 +8,12 @@ import { BookOpen, Gift, Megaphone, Shirt, Package, ClipboardList } from 'lucide
  */
 
 const items = [
-  { name: 'Printing and publishing', line: 'Textbooks to company profiles', href: '/capabilities/printing-publishing/', Icon: BookOpen },
-  { name: 'Corporate gifting', line: 'Sampled, branded, delivered', href: '/capabilities/corporate-gifting/', Icon: Gift },
-  { name: 'Promotional print and POS', line: 'Every branch, same day', href: '/capabilities/promotional-print-pos/', Icon: Megaphone },
-  { name: 'Uniforms and apparel', line: 'One spec for every department', href: '/capabilities/uniforms-apparel/', Icon: Shirt },
-  { name: 'Packaging at scale', line: 'Cartons to retail boxes', href: '/capabilities/packaging/', Icon: Package },
-  { name: 'Monthly consumables', line: 'One recurring order', href: '/capabilities/office-consumables/', Icon: ClipboardList },
+  { name: 'Printing and publishing', line: 'Textbooks, brochures, annual reports, stationery', href: '/capabilities/printing-publishing/', Icon: BookOpen },
+  { name: 'Corporate gifting', line: 'Premium gifts, event giveaways, branded merchandise', href: '/capabilities/corporate-gifting/', Icon: Gift },
+  { name: 'Promotional print and POS', line: 'Flexes, standees, signage, retail displays', href: '/capabilities/promotional-print-pos/', Icon: Megaphone },
+  { name: 'Uniforms and apparel', line: 'Staff uniforms, school wear, branded apparel', href: '/capabilities/uniforms-apparel/', Icon: Shirt },
+  { name: 'Packaging at scale', line: 'Cartons, mailer boxes, retail and food packaging', href: '/capabilities/packaging/', Icon: Package },
+  { name: 'Monthly consumables', line: 'Stationery, pantry, cleaning, monthly restock', href: '/capabilities/office-consumables/', Icon: ClipboardList },
 ];
 
 function Arch({ i, open, item, keystone, reduce }: { i: number; open: boolean; item: (typeof items)[number]; keystone?: boolean; reduce: boolean | null }) {
@@ -50,8 +50,8 @@ function Arch({ i, open, item, keystone, reduce }: { i: number; open: boolean; i
           className="flex flex-col gap-2"
         >
           <Icon className="h-6 w-6 text-brick md:h-7 md:w-7" aria-hidden="true" />
-          <span className="text-[0.95rem] font-extrabold leading-tight tracking-tight text-lapis md:text-lg">{item.name}</span>
-          <span className="hidden text-sm text-[color:var(--color-text-muted)] md:block">{item.line}</span>
+          <span className="min-h-[2.5em] text-[0.95rem] font-extrabold leading-tight tracking-tight text-lapis md:text-lg">{item.name}</span>
+          <span className="hidden min-h-[6em] text-sm leading-normal text-[color:var(--color-text-muted)] md:block">{item.line}</span>
         </motion.span>
       </a>
     </motion.div>
@@ -76,7 +76,7 @@ export function ArcadeOpens() {
             Behind one door, twelve categories.
           </h2>
           <p className="lede">
-            One PO, one point of contact and one invoice for all of them. <a href="/capabilities/" className="font-bold">See all twelve categories</a>
+            Different products, different specs. One relationship. <a href="/capabilities/" className="font-bold">See all twelve categories</a>
           </p>
         </div>
         <div ref={ref} className="mt-12 grid grid-cols-3 gap-3 md:mt-16 md:grid-cols-6 md:gap-5">
