@@ -2,13 +2,13 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { pageCategories, hubOnlyCategories } from '../../data/categories';
+import { coreCategories, hubOnlyCategories } from '../../data/categories';
 ---
-<Base title="Capabilities" description="Twelve procurement categories under one PO: printing, corporate gifting, uniforms, consumables, packaging, IT equipment, furniture and more." headerTone="inverse">
+<Base title="Capabilities" description="Twelve procurement categories, one partner: printing, corporate gifting, uniforms, consumables, packaging, IT equipment, furniture and more." headerTone="inverse">
   <PageHero
     eyebrow="Capabilities"
     title="Twelve categories. One relationship."
-    lede="Built around what large institutions actually buy. Order one category or all twelve: the PO, the point of contact and the paperwork stay the same."
+    lede="Built around what large institutions actually buy. Order one category or all twelve: the point of contact, the quality checks and the paperwork stay the same."
   />
 
   <section class="section">
@@ -17,7 +17,7 @@ import { pageCategories, hubOnlyCategories } from '../../data/categories';
         <h2>Core categories</h2>
       </div>
       <div class="layout-grid grid--3">
-        {pageCategories.map((c) => (
+        {coreCategories.map((c) => (
           <a class="cap-card" href={`/capabilities/${c.slug}/`} id={c.slug}>
             <span class="keystone" aria-hidden="true"></span>
             <h3>{c.name}</h3>
@@ -32,8 +32,8 @@ import { pageCategories, hubOnlyCategories } from '../../data/categories';
   <section class="section section--surface">
     <div class="container">
       <div class="section-head">
-        <h2>Also on one PO</h2>
-        <p class="lede">The same network, quality checks and consolidated invoicing apply here too.</p>
+        <h2>Also through one door</h2>
+        <p class="lede">The same network, quality checks and paperwork apply here too.</p>
       </div>
       <div class="more">
         {hubOnlyCategories.map((c) => (
@@ -43,6 +43,7 @@ import { pageCategories, hubOnlyCategories } from '../../data/categories';
             <ul class="check-list">
               {c.items.map((i) => <li>{i}</li>)}
             </ul>
+            {c.page && <a href={`/capabilities/${c.slug}/`}>See the full category</a>}
             <a href={`/build-an-rfq/?category=${c.slug}`}>Build an RFQ for this category</a>
           </article>
         ))}

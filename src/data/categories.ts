@@ -12,6 +12,8 @@ export interface Category {
   short: string;
   items: string[];
   page?: boolean;
+  /** false keeps the page live but lists it under "Also through one door" instead of the core six. */
+  core?: boolean;
   headline?: string;
   intro?: string;
   seoTitle?: string;
@@ -27,8 +29,8 @@ const commonFaqs: Faq[] = [
     a: 'Within 1 to 3 working days, depending on how detailed the request is. A clear spec or BOQ gets the fastest answer.',
   },
   {
-    q: 'Can you invoice this together with our other categories?',
-    a: 'Yes. That is the point of a single window: one PO process and consolidated invoicing across every category you buy from us.',
+    q: 'Can you handle this alongside our other categories?',
+    a: 'Yes. That is the point of a single window: one point of contact and one quality standard across every category you buy from us, with clear paperwork for every order.',
   },
   {
     q: 'Do you deliver outside Lahore?',
@@ -54,7 +56,7 @@ export const categories: Category[] = [
     page: true,
     headline: 'Printing at the scale of a whole campus network.',
     intro:
-      'From 400,000+ textbooks in one order to a single run of company profiles, Maximus coordinates the presses, holds the quality line and delivers to every location on time. One brief, one PO, consistent paper, binding and finish on every copy.',
+      'From 400,000+ textbooks in one order to a single run of company profiles, Maximus coordinates the presses, holds the quality line and delivers to every location on time. One brief, one point of contact, consistent paper, binding and finish on every copy.',
     seoTitle: 'Printing and publishing supplier in Lahore',
     seoDescription:
       'Institutional book printing, marketing collateral, branded stationery and large-format printing for universities, schools and corporates across Pakistan.',
@@ -108,7 +110,7 @@ export const categories: Category[] = [
       'We run the whole collateral program: concept, sampling, approval, mass production across several suppliers and a consolidated, quality-checked delivery. Twelve SKUs arrive together, on brand, on the date you set.',
     seoTitle: 'Corporate gifts and branded merchandise supplier',
     seoDescription:
-      'Corporate gifting, branded merchandise and collateral programs for institutions and corporates in Pakistan. Concept, sampling, production and delivery under one PO.',
+      'Corporate gifting, branded merchandise and collateral programs for institutions and corporates in Pakistan. Concept, sampling, production and delivery through one partner.',
     how: [
       {
         title: 'R&D and sampling first',
@@ -154,12 +156,13 @@ export const categories: Category[] = [
       'Shop and branch branding',
     ],
     page: true,
+    core: false,
     headline: 'Marketing collateral that shows up everywhere at once.',
     intro:
       'Campaign launches, branch rollouts and admissions seasons need the same materials in many places on the same day. We produce, check and install promotional print and POS across your locations under one order.',
     seoTitle: 'Promotional print, signage and POS supplier',
     seoDescription:
-      'Flexes, standees, banners, neon signage and retail POS materials for campaigns and branch rollouts across Pakistan, under one PO.',
+      'Flexes, standees, banners, neon signage and retail POS materials for campaigns and branch rollouts across Pakistan, through one partner.',
     how: [
       {
         title: 'One rollout plan',
@@ -292,6 +295,28 @@ export const categories: Category[] = [
     name: 'Furniture and workspace fit-out',
     short: 'Office furniture, workstations, conference rooms, classroom and hostel furniture.',
     items: ['Office furniture', 'Workstations', 'Conference rooms', 'Classroom furniture', 'Hostel and dorm furniture'],
+    page: true,
+    headline: 'Furniture and fit-out, delivered ready to use.',
+    intro:
+      'Office workstations, conference rooms, classroom and hostel furniture, built to your spec by vetted makers, then delivered and installed on site. One point of contact from brief to final fitting.',
+    seoTitle: 'Office, classroom and hostel furniture supplier',
+    seoDescription:
+      'Office furniture, workstations, conference rooms, classroom and hostel furniture for institutions and corporates in Pakistan. Built to spec, delivered and installed.',
+    how: [
+      {
+        title: 'Built to your spec',
+        body: 'Materials, finishes and dimensions agreed and sampled before a single piece goes into production.',
+      },
+      {
+        title: 'Planned around your site',
+        body: 'Quantities mapped room by room and campus by campus, with delivery timed around classes and working hours.',
+      },
+      {
+        title: 'Delivered and installed',
+        body: 'Our team delivers across Punjab and coordinates assembly and installation on site.',
+      },
+    ],
+    faqs: commonFaqs,
   },
   {
     slug: 'hospitality-amenity',
@@ -320,4 +345,5 @@ export const categories: Category[] = [
 ];
 
 export const pageCategories = categories.filter((c) => c.page);
-export const hubOnlyCategories = categories.filter((c) => !c.page);
+export const coreCategories = pageCategories.filter((c) => c.core !== false);
+export const hubOnlyCategories = categories.filter((c) => !c.page || c.core === false);

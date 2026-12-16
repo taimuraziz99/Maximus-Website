@@ -187,7 +187,7 @@ export function HealthCheck({ accessKey, variant = 'band' }: { accessKey: string
                   That points to {pickedAreas.join(' and ').toLowerCase()}. Eight quick questions will put a number on it.
                 </p>
               ) : (
-                <p className="m-0 text-[color:var(--color-text-muted)]">8 questions, about 2 minutes. You see your score straight away, no email needed.</p>
+                <p className="m-0 text-[color:var(--color-text-muted)]">8 questions. 2 minutes. Instant score, full report by email.</p>
               )}
             </div>
             <div className="btn-row">

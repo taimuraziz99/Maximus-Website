@@ -3,9 +3,9 @@ export const site = {
   name: 'Maximus',
   legalName: 'Maximus',
   url: 'https://maximuspk.com',
-  tagline: 'One PO for everything you buy.',
+  tagline: 'One partner for everything you buy.',
   description:
-    "Maximus is Pakistan's single-window procurement partner for universities, schools, hospitals, hotels and corporates. One vendor, one PO, one point of contact across twelve categories.",
+    "Maximus is Pakistan's single-window procurement partner for universities, schools, hospitals, hotels and corporates. Twelve categories, one point of contact. Sourced, made, perfected and delivered.",
   email: 'hello@maximuspk.com',
   // Interim public number. Swap for the 0316 MAXIMUS line once it is live.
   phoneDisplay: '0345\u00A04757833',
@@ -41,7 +41,7 @@ export const nav = [
 export const stats = [
   { value: '400,000+', label: 'books printed and bound in one order' },
   { value: '150,000+', label: 'branded bags to 11 cities' },
-  { value: '100+', label: 'orders delivered since 2021' },
+  { value: '250+', label: 'orders delivered since 2021' },
   { value: '50+', label: 'pre-qualified suppliers' },
 ];
 

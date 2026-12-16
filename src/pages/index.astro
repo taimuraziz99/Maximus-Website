@@ -4,7 +4,6 @@ import { Hero } from '../components/ui/animated-hero';
 import { ClientWall } from '../components/ui/client-wall';
 import { ArcadeOpens } from '../components/ui/arcade-opens';
 import { HealthCheck } from '../components/ui/health-check';
-import { UniformStory } from '../components/ui/uniform-story';
 import CtaBand from '../components/CtaBand.astro';
 import DeliveredTicker from '../components/DeliveredTicker.astro';
 import { site, stats, clients } from '../data/site';
@@ -38,22 +37,12 @@ const steps = [
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Selected clients</span>
-        <h2 id="clients-title">Trusted by institutions that do not take vendor selection lightly.</h2>
+        <h2 id="clients-title">Trusted by institutions that don't take procurement lightly.</h2>
       </div>
       <ClientWall clients={clients} client:visible />
     </div>
   </section>
 
-  <section class="section" aria-labelledby="uniform-title">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">One order, up close</span>
-        <h2 id="uniform-title">What one uniform order looks like today.</h2>
-        <p class="lede">120 staff uniforms before term starts. Here is how that usually goes, pieced together from how institutions describe it to us, and what the same order looks like through one door.</p>
-      </div>
-      <UniformStory client:visible />
-    </div>
-  </section>
 
   <ArcadeOpens client:visible />
 
@@ -123,6 +112,7 @@ const steps = [
   .proof div {
     display: flex;
     flex-direction: column-reverse;
+    justify-content: flex-end;
   }
   .proof dd {
     margin: 0;

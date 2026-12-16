@@ -33,7 +33,7 @@ export function Hero({ quoteHref, talkHref }: Props) {
       <div className="container relative pb-28 pt-14 md:pb-40 md:pt-24">
         <span className="eyebrow">For Pakistan's schools, universities, hospitals and corporates</span>
         <h1 className="m-0 max-w-[14ch] text-[clamp(2rem,8.6vw,5.75rem)] leading-[1.02] text-limestone">
-          <span className="block">One PO for</span>
+          <span className="block">One partner for</span>
           <span className="relative block h-[1.1em] overflow-hidden" aria-live="off">
             <span className="sr-only">{words[0]}</span>
             {words.map((w, i) => (
@@ -55,8 +55,7 @@ export function Hero({ quoteHref, talkHref }: Props) {
           </span>
         </h1>
         <p className="lede mt-6">
-          Maximus takes the long tail of your buying off your desk. The uniforms, gifts, print runs and event kits that eat
-          admin time out of all proportion to their spend, run by one partner. One PO, one point of contact, one invoice.
+          Sourced. Made. Perfected. Delivered.
         </p>
         <div className="btn-row">
           <a href={quoteHref} className="btn btn--primary">

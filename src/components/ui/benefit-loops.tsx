@@ -21,7 +21,7 @@ function Slip({ className = '', children }: { className?: string; children?: Rea
   );
 }
 
-/** 1. Invoices that consolidate themselves: four slips fly in and stack into one. */
+/** 1. Every invoice, easy to trace: four slips fly in and stack in order, then get a tick. */
 function InvoicesArt({ play }: { play: boolean }) {
   const from = [
     { x: '-70%', y: '-60%', r: -14 },
@@ -52,7 +52,7 @@ function InvoicesArt({ play }: { play: boolean }) {
         animate={play ? { scale: [0, 0, 1, 1, 0], opacity: [0, 0, 1, 1, 0] } : { scale: 1, opacity: 1 }}
         transition={play ? { ...loop(), times: [0, 0.36, 0.45, 0.78, 0.86] } : { duration: 0 }}
       >
-        1
+        ✓
       </motion.span>
     </div>
   );
@@ -137,7 +137,7 @@ function TrailArt({ play }: { play: boolean }) {
 }
 
 const items = [
-  { title: 'Invoices that consolidate themselves', body: 'Every category on one invoice a month, from one registered vendor. Finance processes one document, not forty.', Art: InvoicesArt },
+  { title: 'Every invoice, easy to trace', body: 'Separate invoices for separate orders, all from one registered supplier and matched to your POs. Finance always knows what is paid and what is pending.', Art: InvoicesArt },
   { title: 'One number to call', body: 'No vendor list to manage. One person knows your order, your specs and your deadline.', Art: ContactsArt },
   { title: 'Specs that remember', body: 'Approved specs are kept on file, so next term’s order is a reorder, not a fresh brief.', Art: SpecArt },
   { title: 'A paper trail that is audit-ready', body: 'PO, sales tax invoice and delivery note for every order, filed together and ready when audit asks.', Art: TrailArt },
