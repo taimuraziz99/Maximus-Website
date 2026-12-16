@@ -29,5 +29,5 @@
 /maximus-app-icon-*
   Cache-Control: public, max-age=604800
 
-/og-image.png
+/og-image-v2.png
   Cache-Control: public, max-age=604800
