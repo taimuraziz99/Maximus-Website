@@ -147,7 +147,7 @@ export const bands: Band[] = [
   {
     min: 55,
     name: 'Leaking at the edges',
-    headline: 'Solid core. Leaky edges.',
+    headline: 'Your main purchases are fine. The small orders are not.',
     body: "Your main purchases are under control, but the small, frequent orders slip through: extra vendors, slower turnarounds, invoices that need chasing. That's where most organisations leak, and it rarely shows up in one big number.",
     research: 'BCG finds small "tail" purchases are about 80% of transactions for only 20% of spend. Effort, not size, is what makes them expensive.',
   },

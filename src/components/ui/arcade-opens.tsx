@@ -73,7 +73,7 @@ export function ArcadeOpens() {
         <div className="section-head">
           <span className="eyebrow">Capabilities</span>
           <h2 id="arcade-title" className="max-w-[18ch] text-limestone">
-            Behind one door, twelve categories.
+            What we supply
           </h2>
           <p className="lede">
             Different products, different specs. One relationship. <a href="/capabilities/" className="font-bold">See all twelve categories</a>

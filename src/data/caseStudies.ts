@@ -25,7 +25,7 @@ export const caseStudies: CaseStudy[] = [
     logoW: 625,
     logoH: 320,
     title: 'Institutional book printing for Punjab Group of Colleges',
-    headline: '200+ tonnes of paper. 400,000+ textbooks. One order.',
+    headline: 'How we printed 400,000+ textbooks in one order',
     summary:
       'Paper was most of the cost, so the job was won or lost on paper buying. Four mills priced, 12,000+ reams bought and 90 million+ pages tracked through printing and binding.',
     category: 'printing-publishing',
@@ -58,7 +58,7 @@ export const caseStudies: CaseStudy[] = [
     logoW: 161,
     logoH: 160,
     title: 'Collateral program for University of Central Punjab',
-    headline: '12 branded items. 60,000+ units. One delivery date.',
+    headline: '60,000+ branded items, delivered together',
     summary:
       'An annual collateral program run end to end, from R&D and sampling to quality-checked delivery. Three engagements and counting.',
     category: 'corporate-gifting',
