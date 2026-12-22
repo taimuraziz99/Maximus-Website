@@ -27,7 +27,7 @@
   --mx-tracking-head: -0.025em;
 
   /* Shape */
-  --mx-radius-pill: 0;       /* buttons are square, like cards */
+  --mx-radius-pill: 999px;   /* buttons */
   --mx-radius-card: 0;       /* cards and panels are square; arches are the only curves */
 }
 

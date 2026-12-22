@@ -30,7 +30,8 @@ import { site, stats, clients, startSteps as steps } from '../data/site';
   <section class="section clients" aria-labelledby="clients-title">
     <div class="container">
       <div class="section-head">
-        <h2 id="clients-title">Clients we have delivered for</h2>
+        <span class="eyebrow">Selected clients</span>
+        <h2 id="clients-title">Trusted by institutions that don't take procurement lightly.</h2>
       </div>
       <ClientWall clients={clients} client:visible />
     </div>
@@ -48,6 +49,7 @@ import { site, stats, clients, startSteps as steps } from '../data/site';
   <section class="section section--surface" aria-labelledby="steps-title">
     <div class="container">
       <div class="section-head">
+        <span class="eyebrow">How to start</span>
         <h2 id="steps-title">How a first order works</h2>
       </div>
       <ol class="steps">
@@ -61,7 +63,7 @@ import { site, stats, clients, startSteps as steps } from '../data/site';
         ))}
       </ol>
       <div class="btn-row">
-        <a href="/order-journey/" class="text-link">See how an order moves</a>
+        <a href="/order-journey/" class="btn btn--ghost">Follow an order from request to delivery</a>
       </div>
     </div>
   </section>

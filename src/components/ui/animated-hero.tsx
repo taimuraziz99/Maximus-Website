@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { MoveRight } from 'lucide-react';
+import { MessageCircle, MoveRight } from 'lucide-react';
 import { WebGLShader } from '@/components/ui/web-gl-shader';
 
 /**
  * Brand version of the 21st.dev "animated-hero" (tommyjepsen).
  * Keeps the rotating headline word with the same spring, adapted to Arcade v1.0:
  * left aligned, Manrope 800, Lapis ground with the brand shader behind it,
- * square buttons, and the rotating word cycles through what Maximus buys.
+ * pill buttons, and the rotating word cycles through what Maximus buys.
  */
 
 const words = ['everything you buy.', 'textbooks.', 'uniforms.', 'corporate gifts.', 'laptops.', 'packaging.', 'event kits.'];
@@ -31,6 +31,7 @@ export function Hero({ quoteHref, talkHref }: Props) {
     <div className="section--inverse relative isolate overflow-hidden bg-lapis text-limestone">
       <WebGLShader className="-z-10" />
       <div className="container relative pb-28 pt-14 md:pb-40 md:pt-24">
+        <span className="eyebrow">For Pakistan's schools, universities, hospitals and corporates</span>
         <h1 className="m-0 max-w-[14ch] text-[clamp(2rem,8.6vw,5.75rem)] leading-[1.02] text-limestone">
           <span className="block">One partner for</span>
           <span className="relative block h-[1.1em] overflow-hidden" aria-live="off">
@@ -54,14 +55,14 @@ export function Hero({ quoteHref, talkHref }: Props) {
           </span>
         </h1>
         <p className="lede mt-6">
-          We handle procurement for schools, universities, hospitals and corporates across Pakistan.
+          Sourced. Made. Perfected. Delivered.
         </p>
         <div className="btn-row">
           <a href={quoteHref} className="btn btn--primary">
             Build an RFQ <MoveRight className="h-5 w-5" aria-hidden="true" />
           </a>
-          <a href={talkHref} className="text-link">
-            or ask us a question first
+          <a href={talkHref} className="btn btn--ghost">
+            Start a conversation <MessageCircle className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>
       </div>

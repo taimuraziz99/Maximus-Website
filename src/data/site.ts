@@ -60,8 +60,8 @@ export const clients = [
 
 /** The four steps from first call to first order. One source for every page. */
 export const startSteps = [
-  { n: '1', title: 'First call', time: '30 minutes', body: 'We go through what you buy now, what is causing trouble and when you need it.' },
-  { n: '2', title: 'Written proposal', time: 'Within 7 days', body: 'We pick one or two categories to start with, then send you prices and delivery dates along with samples.' },
-  { n: '3', title: 'Pilot order', time: '2 to 4 weeks', body: 'You place a small order and check our quality and delivery before giving us more.' },
-  { n: '4', title: 'Regular supply', time: 'Month 2 onwards', body: 'If the pilot went well, we add categories or take on bigger volumes.' },
+  { n: '01', title: 'First call', time: '30 minutes', body: 'We go through what you buy now, what is causing trouble and when you need it.' },
+  { n: '02', title: 'Written proposal', time: 'Within 7 days', body: 'We pick one or two categories to start with, then send you prices and delivery dates along with samples.' },
+  { n: '03', title: 'Pilot order', time: '2 to 4 weeks', body: 'You place a small order and check our quality and delivery before giving us more.' },
+  { n: '04', title: 'Regular supply', time: 'Month 2 onwards', body: 'If the pilot went well, we add categories or take on bigger volumes.' },
 ];

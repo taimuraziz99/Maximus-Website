@@ -5,8 +5,8 @@ interface Props {
   body?: string;
 }
 const {
-  title = 'Send your list to Taimur.',
-  body = 'Taimur Aziz founded Maximus and is on every account. Send what you need and you will have a quote within ' + site.rfqTurnaround + '.',
+  title = 'Talk to the founder, not an account manager.',
+  body = 'Every engagement has direct founder access, from the first call to day 100. Send us what you need and we will come back within ' + site.rfqTurnaround + '.',
 } = Astro.props;
 ---
 <section class="cta-band">
@@ -17,7 +17,7 @@ const {
     </div>
     <div class="cta-band__actions">
       <a href="/build-an-rfq/" class="btn btn--primary">Build an RFQ</a>
-      <a href={site.phoneHref} class="text-link">or call {site.phoneDisplay}</a>
+      <a href="/contact/" class="btn btn--ghost">Start a conversation</a>
     </div>
   </div>
 </section>
