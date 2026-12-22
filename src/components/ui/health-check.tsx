@@ -156,9 +156,8 @@ export function HealthCheck({ accessKey, variant = 'band' }: { accessKey: string
       <AnimatePresence mode="wait" initial={false}>
         {s.stage === 'intro' && (
           <motion.div key="intro" {...fade}>
-            {variant === 'band' && <span className="eyebrow">Procurement health check</span>}
             <h2 className="max-w-[20ch]">What eats your team's time?</h2>
-            <p className="lede">Tap everything that sounds familiar.</p>
+            <p className="lede">Tap everything that sounds familiar to start a free procurement health check.</p>
             <div className="mt-6 flex flex-wrap gap-2.5" role="group" aria-label="What eats your team's time">
               {chips.map((c) => {
                 const on = s.picked.includes(c.label);
@@ -169,7 +168,7 @@ export function HealthCheck({ accessKey, variant = 'band' }: { accessKey: string
                     aria-pressed={on}
                     onClick={() => setS((p) => ({ ...p, picked: on ? p.picked.filter((x) => x !== c.label) : [...p.picked, c.label] }))}
                     className={cn(
-                      'min-h-[2.875rem] rounded-full border-[1.5px] px-4 py-2 text-[0.9375rem] font-semibold transition-colors',
+                      'min-h-[2.875rem] border-[1.5px] px-4 py-2 text-[0.9375rem] font-semibold transition-colors',
                       on ? 'border-lapis bg-lapis text-limestone' : 'border-[#B9AE9A] bg-[#FBF8F2] text-basalt hover:border-lapis',
                     )}
                   >
@@ -187,7 +186,7 @@ export function HealthCheck({ accessKey, variant = 'band' }: { accessKey: string
                   That points to {pickedAreas.join(' and ').toLowerCase()}. Eight quick questions will put a number on it.
                 </p>
               ) : (
-                <p className="m-0 text-[color:var(--color-text-muted)]">8 questions. 2 minutes. Instant score, full report by email.</p>
+                <p className="m-0 text-[color:var(--color-text-muted)]">It is 8 questions and takes about 2 minutes. You see your score straight away and we email you the full report.</p>
               )}
             </div>
             <div className="btn-row">

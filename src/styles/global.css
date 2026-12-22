@@ -161,7 +161,7 @@ a:hover {
   margin-bottom: clamp(2.5rem, 5vw, 4rem);
 }
 
-/* Buttons: pills. Primary text is 19px bold so Limestone on Terracotta (3.7:1) meets WCAG large-text contrast. */
+/* Buttons: square. Primary text is 19px bold so Limestone on Terracotta (3.7:1) meets WCAG large-text contrast. */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -205,6 +205,18 @@ a:hover {
   background: var(--mx-limestone);
   border-color: var(--mx-limestone);
   color: var(--mx-lapis);
+}
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: var(--mx-weight-ui);
+  color: var(--mx-lapis);
+  text-decoration: underline;
+}
+.section--inverse .text-link,
+.cta-band .text-link {
+  color: var(--mx-limestone);
 }
 .btn-row {
   display: flex;
@@ -293,7 +305,19 @@ a:hover {
   .cta-band,
   .ticker,
   .btn,
-  .btn-row {
+  .text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: var(--mx-weight-ui);
+  color: var(--mx-lapis);
+  text-decoration: underline;
+}
+.section--inverse .text-link,
+.cta-band .text-link {
+  color: var(--mx-limestone);
+}
+.btn-row {
     display: none !important;
   }
   body {

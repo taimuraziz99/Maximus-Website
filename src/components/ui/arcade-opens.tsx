@@ -71,12 +71,11 @@ export function ArcadeOpens() {
     <section className="section section--inverse bg-lapis text-limestone" aria-labelledby="arcade-title">
       <div className="container">
         <div className="section-head">
-          <span className="eyebrow">Capabilities</span>
           <h2 id="arcade-title" className="max-w-[18ch] text-limestone">
-            Behind one door, twelve categories.
+            What we supply
           </h2>
           <p className="lede">
-            Different products, different specs. One relationship. <a href="/capabilities/" className="font-bold">See all twelve categories</a>
+            Six of our twelve categories. <a href="/capabilities/" className="font-bold">See all twelve</a>
           </p>
         </div>
         <div ref={ref} className="mt-12 grid grid-cols-2 gap-3 md:mt-16 md:grid-cols-6 md:gap-5">
